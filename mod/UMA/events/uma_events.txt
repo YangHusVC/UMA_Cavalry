@@ -523,3 +523,70 @@ uma.306 = {
 	option = { name = uma.306.a }
 	option = { name = uma.306.b add_character_flag = uma_training_reports_disabled }
 }
+
+uma.307 = {
+	type = character_event
+	title = uma.307.title
+	desc = uma.307.desc
+	theme = education
+	left_portrait = { character = scope:uma_story_trainee animation = personality_bold }
+	option = { name = uma.307.a }
+}
+
+uma.308 = {
+	type = character_event
+	title = uma.308.title
+	desc = uma.308.desc
+	theme = education
+	left_portrait = { character = scope:uma_story_trainee animation = personality_rational }
+
+	option = {
+		name = uma.308.discipline
+		scope:uma_story_trainee = {
+			change_variable = { name = uma_motivation subtract = 5 }
+			random_list = {
+				20 = { change_variable = { name = uma_speed add = 10 } }
+				20 = { change_variable = { name = uma_stamina add = 10 } }
+				20 = { change_variable = { name = uma_power add = 10 } }
+				20 = { change_variable = { name = uma_guts add = 10 } }
+				20 = { change_variable = { name = uma_wisdom add = 10 } }
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_teacher_route_points add = 1 }
+	}
+	option = {
+		name = uma.308.listen
+		scope:uma_story_trainee = {
+			change_variable = { name = uma_motivation add = 5 }
+			change_variable = { name = uma_heart add = 5 }
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 1 }
+	}
+	option = { name = uma.308.routine }
+}
+
+uma.309 = {
+	type = character_event
+	title = uma.309.title
+	desc = {
+		desc = uma.309.desc
+		triggered_desc = {
+			trigger = { scope:uma_story_trainee = { has_character_flag = uma_heart_maxed_before_adult } }
+			desc = uma.309.desc.too_early
+		}
+		triggered_desc = {
+			trigger = {
+				scope:uma_story_trainee = {
+					NOT = { has_character_flag = uma_heart_maxed_before_adult }
+					var:uma_heart >= 80
+				}
+			}
+			desc = uma.309.desc.close
+		}
+	}
+	theme = education
+	left_portrait = { character = scope:uma_story_trainee animation = personality_bold }
+	option = { name = uma.309.a }
+}

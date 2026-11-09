@@ -1,0 +1,88 @@
+﻿uma_trainee_story_cycle = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_mystical_creature.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+	}
+
+	visualization = {
+		character = {
+			variable_name = "uma_trainee"
+			label = "UMA_TRAINEE_STORY_CHARACTER"
+		}
+		basic_counter = {
+			variable_name = "uma_story_motivation"
+			min = 0
+			max = 100
+			label = "UMA_TRAINEE_STORY_MOTIVATION"
+		}
+		basic_counter = {
+			variable_name = "uma_story_heart"
+			min = 0
+			max = 100
+			label = "UMA_TRAINEE_STORY_HEART"
+		}
+		custom_string_key = "UMA_TRAINEE_STORY_INFORMATION"
+	}
+
+	on_end = {
+		if = {
+			limit = { exists = var:uma_trainee }
+			var:uma_trainee = { remove_character_flag = uma_visible_trainee_story_member }
+		}
+	}
+
+	on_owner_death = { end_story = yes }
+
+	# 只有玩家担当才运行可见故事节点；普通马娘仍由生日 on_action 静默成长。
+	effect_group = {
+		months = 1
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					OR = {
+						NOT = { exists = var:uma_trainee }
+						story_owner = { is_ai = yes }
+						var:uma_trainee = {
+							OR = {
+								is_alive = no
+								NOT = { has_court_position = uma_trainee_court_position }
+							}
+						}
+					}
+				}
+				effect = { end_story = yes }
+			}
+		}
+	}
+
+	effect_group = {
+		months = 12
+		trigger = {
+			story_owner = { is_ai = no }
+			exists = var:uma_trainee
+			exists = var:uma_story_motivation
+			exists = var:uma_story_heart
+			var:uma_story_motivation >= 0
+			var:uma_story_heart >= 0
+			var:uma_trainee = {
+				is_alive = yes
+				age >= 6
+				age < 16
+				has_court_position = uma_trainee_court_position
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					var:uma_trainee = { save_scope_as = uma_story_trainee }
+					story_owner = { trigger_event = { id = uma.308 } }
+				}
+			}
+		}
+	}
+}

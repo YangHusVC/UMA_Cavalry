@@ -38,6 +38,70 @@ uma_clamp_training_state_effect = {
 		limit = { var:uma_heart > 100 }
 		set_variable = { name = uma_heart value = 100 }
 	}
+	if = {
+		limit = { age < 16 var:uma_heart >= 100 }
+		add_character_flag = uma_heart_maxed_before_adult
+	}
+	uma_sync_trainee_story_effect = yes
+}
+
+uma_sync_trainee_story_effect = {
+	if = {
+		limit = {
+			exists = employer
+			employer = { any_owned_story = { type = uma_trainee_story_cycle } }
+		}
+		employer = {
+			every_owned_story = {
+				limit = {
+						story_type = uma_trainee_story_cycle
+					var:uma_trainee = root
+				}
+				set_variable = { name = uma_story_motivation value = root.var:uma_motivation }
+				set_variable = { name = uma_story_heart value = root.var:uma_heart }
+			}
+		}
+	}
+}
+
+uma_start_trainee_story_effect = {
+	if = {
+		limit = { scope:liege = { is_ai = no } }
+		scope:liege = {
+			every_owned_story = {
+					limit = { story_type = uma_trainee_story_cycle }
+				end_story = yes
+			}
+			create_story = {
+				type = uma_trainee_story_cycle
+				save_scope_as = uma_trainee_story
+			}
+		}
+		scope:uma_trainee_story = {
+			set_variable = { name = uma_trainee value = root }
+			set_variable = { name = uma_story_motivation value = root.var:uma_motivation }
+			set_variable = { name = uma_story_heart value = root.var:uma_heart }
+		}
+		add_character_flag = uma_visible_trainee_story_member
+		save_scope_as = uma_story_trainee
+		scope:liege = { trigger_event = { id = uma.307 } }
+	}
+}
+
+uma_end_trainee_story_effect = {
+	if = {
+		limit = { exists = scope:liege }
+		scope:liege = {
+			every_owned_story = {
+				limit = {
+						story_type = uma_trainee_story_cycle
+					var:uma_trainee = root
+				}
+				end_story = yes
+			}
+		}
+	}
+	remove_character_flag = uma_visible_trainee_story_member
 }
 
 uma_teacher_yearly_training_effect = {

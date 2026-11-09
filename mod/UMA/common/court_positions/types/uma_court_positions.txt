@@ -49,6 +49,7 @@
 
 	revoke_cost = { prestige = { value = 0 } }
 	salary = { gold = { value = 0 } }
+
 	ai_position_score = { value = 0 }
 	ai_candidate_score = { value = 0 }
 }
@@ -100,6 +101,25 @@ uma_trainee_court_position = {
 
 	revoke_cost = { prestige = { value = 0 } }
 	salary = { gold = { value = 0 } }
+
+	on_court_position_received = { uma_start_trainee_story_effect = yes }
+	on_court_position_revoked = { uma_end_trainee_story_effect = yes }
+	on_court_position_invalidated = {
+		if = {
+			limit = {
+				age >= 16
+				scope:liege = { is_ai = no has_trait = uma_trainer }
+			}
+			save_scope_as = uma_story_trainee
+			scope:liege = {
+				change_variable = { name = uma_teacher_route_points add = 10 }
+				trigger_event = { id = uma.309 }
+			}
+		}
+		uma_end_trainee_story_effect = yes
+	}
+	on_court_position_vacated = { uma_end_trainee_story_effect = yes }
+
 	ai_position_score = { value = 0 }
 	ai_candidate_score = { value = 0 }
 }
