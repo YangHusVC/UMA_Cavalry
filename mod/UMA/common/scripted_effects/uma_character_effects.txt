@@ -49,9 +49,11 @@ uma_inherit_maternal_factors_effect = {
 			40 = {}
 			35 = { set_variable = { name = uma_speed_factor_stars value = scope:mother.var:uma_speed_factor_stars } }
 			25 = {
-				trigger = { scope:mother.var:uma_speed_factor_stars > 1 }
-				set_variable = { name = uma_speed_factor_stars value = scope:mother.var:uma_speed_factor_stars }
-				change_variable = { name = uma_speed_factor_stars subtract = 1 }
+				if = {
+					limit = { scope:mother.var:uma_speed_factor_stars > 1 }
+					set_variable = { name = uma_speed_factor_stars value = scope:mother.var:uma_speed_factor_stars }
+					change_variable = { name = uma_speed_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -61,9 +63,11 @@ uma_inherit_maternal_factors_effect = {
 			40 = {}
 			35 = { set_variable = { name = uma_stamina_factor_stars value = scope:mother.var:uma_stamina_factor_stars } }
 			25 = {
-				trigger = { scope:mother.var:uma_stamina_factor_stars > 1 }
-				set_variable = { name = uma_stamina_factor_stars value = scope:mother.var:uma_stamina_factor_stars }
-				change_variable = { name = uma_stamina_factor_stars subtract = 1 }
+				if = {
+					limit = { scope:mother.var:uma_stamina_factor_stars > 1 }
+					set_variable = { name = uma_stamina_factor_stars value = scope:mother.var:uma_stamina_factor_stars }
+					change_variable = { name = uma_stamina_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -73,9 +77,11 @@ uma_inherit_maternal_factors_effect = {
 			40 = {}
 			35 = { set_variable = { name = uma_power_factor_stars value = scope:mother.var:uma_power_factor_stars } }
 			25 = {
-				trigger = { scope:mother.var:uma_power_factor_stars > 1 }
-				set_variable = { name = uma_power_factor_stars value = scope:mother.var:uma_power_factor_stars }
-				change_variable = { name = uma_power_factor_stars subtract = 1 }
+				if = {
+					limit = { scope:mother.var:uma_power_factor_stars > 1 }
+					set_variable = { name = uma_power_factor_stars value = scope:mother.var:uma_power_factor_stars }
+					change_variable = { name = uma_power_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -85,9 +91,11 @@ uma_inherit_maternal_factors_effect = {
 			40 = {}
 			35 = { set_variable = { name = uma_guts_factor_stars value = scope:mother.var:uma_guts_factor_stars } }
 			25 = {
-				trigger = { scope:mother.var:uma_guts_factor_stars > 1 }
-				set_variable = { name = uma_guts_factor_stars value = scope:mother.var:uma_guts_factor_stars }
-				change_variable = { name = uma_guts_factor_stars subtract = 1 }
+				if = {
+					limit = { scope:mother.var:uma_guts_factor_stars > 1 }
+					set_variable = { name = uma_guts_factor_stars value = scope:mother.var:uma_guts_factor_stars }
+					change_variable = { name = uma_guts_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -97,9 +105,11 @@ uma_inherit_maternal_factors_effect = {
 			40 = {}
 			35 = { set_variable = { name = uma_wisdom_factor_stars value = scope:mother.var:uma_wisdom_factor_stars } }
 			25 = {
-				trigger = { scope:mother.var:uma_wisdom_factor_stars > 1 }
-				set_variable = { name = uma_wisdom_factor_stars value = scope:mother.var:uma_wisdom_factor_stars }
-				change_variable = { name = uma_wisdom_factor_stars subtract = 1 }
+				if = {
+					limit = { scope:mother.var:uma_wisdom_factor_stars > 1 }
+					set_variable = { name = uma_wisdom_factor_stars value = scope:mother.var:uma_wisdom_factor_stars }
+					change_variable = { name = uma_wisdom_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -107,11 +117,17 @@ uma_inherit_maternal_factors_effect = {
 		limit = { scope:mother ?= { exists = var:uma_skill_factor_stars } }
 		random_list = {
 			40 = {}
-			35 = { set_variable = { name = uma_skill_factor_stars value = scope:mother.var:uma_skill_factor_stars } }
-			25 = {
-				trigger = { scope:mother.var:uma_skill_factor_stars > 1 }
+			35 = {
 				set_variable = { name = uma_skill_factor_stars value = scope:mother.var:uma_skill_factor_stars }
-				change_variable = { name = uma_skill_factor_stars subtract = 1 }
+				set_variable = { name = uma_skill_factor_type value = scope:mother.var:uma_skill_factor_type }
+			}
+			25 = {
+				if = {
+					limit = { scope:mother.var:uma_skill_factor_stars > 1 }
+					set_variable = { name = uma_skill_factor_stars value = scope:mother.var:uma_skill_factor_stars }
+					set_variable = { name = uma_skill_factor_type value = scope:mother.var:uma_skill_factor_type }
+					change_variable = { name = uma_skill_factor_stars subtract = 1 }
+				}
 			}
 		}
 	}
@@ -127,13 +143,26 @@ uma_generate_ability_factor_effect = {
 	}
 }
 
+uma_generate_skill_factor_effect = {
+	set_variable = { name = uma_skill_factor_stars value = $STARS$ }
+	random_list = {
+		20 = { set_variable = { name = uma_skill_factor_type value = 1 } }
+		20 = { set_variable = { name = uma_skill_factor_type value = 2 } }
+		20 = { set_variable = { name = uma_skill_factor_type value = 3 } }
+		10 = { set_variable = { name = uma_skill_factor_type value = 4 } }
+		10 = { set_variable = { name = uma_skill_factor_type value = 5 } }
+		10 = { set_variable = { name = uma_skill_factor_type value = 6 } }
+		10 = { set_variable = { name = uma_skill_factor_type value = 7 } }
+	}
+}
+
 uma_generate_factors_c_effect = {
 	random_list = {
 		80 = { uma_generate_ability_factor_effect = { STARS = 1 } }
 		18 = { uma_generate_ability_factor_effect = { STARS = 2 } }
 		2 = { uma_generate_ability_factor_effect = { STARS = 3 } }
 	}
-	set_variable = { name = uma_skill_factor_stars value = 1 }
+	uma_generate_skill_factor_effect = { STARS = 1 }
 }
 
 uma_generate_factors_b_effect = {
@@ -143,8 +172,8 @@ uma_generate_factors_b_effect = {
 		8 = { uma_generate_ability_factor_effect = { STARS = 3 } }
 	}
 	random_list = {
-		70 = { set_variable = { name = uma_skill_factor_stars value = 1 } }
-		30 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
+		70 = { uma_generate_skill_factor_effect = { STARS = 1 } }
+		30 = { uma_generate_skill_factor_effect = { STARS = 2 } }
 	}
 }
 
@@ -155,9 +184,9 @@ uma_generate_factors_a_effect = {
 		20 = { uma_generate_ability_factor_effect = { STARS = 3 } }
 	}
 	random_list = {
-		30 = { set_variable = { name = uma_skill_factor_stars value = 1 } }
-		60 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
-		10 = { set_variable = { name = uma_skill_factor_stars value = 3 } }
+		30 = { uma_generate_skill_factor_effect = { STARS = 1 } }
+		60 = { uma_generate_skill_factor_effect = { STARS = 2 } }
+		10 = { uma_generate_skill_factor_effect = { STARS = 3 } }
 	}
 }
 
@@ -167,8 +196,8 @@ uma_generate_factors_s_effect = {
 		75 = { uma_generate_ability_factor_effect = { STARS = 3 } }
 	}
 	random_list = {
-		20 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
-		80 = { set_variable = { name = uma_skill_factor_stars value = 3 } }
+		20 = { uma_generate_skill_factor_effect = { STARS = 2 } }
+		80 = { uma_generate_skill_factor_effect = { STARS = 3 } }
 	}
 }
 
@@ -249,35 +278,33 @@ uma_try_gain_training_skill_effect = {
 				add = var:uma_skill_factor_stars
 			}
 		}
-		random_list = {
-			20 = {
-				trigger = { NOT = { has_trait = uma_race_skill_acceleration } }
-				add_trait = uma_race_skill_acceleration
-			}
-			20 = {
-				trigger = { NOT = { has_trait = uma_race_skill_pace } }
-				add_trait = uma_race_skill_pace
-			}
-			20 = {
-				trigger = { NOT = { has_trait = uma_race_skill_finisher } }
-				add_trait = uma_race_skill_finisher
-			}
-			10 = {
-				trigger = { NOT = { has_trait = logistician } }
-				add_trait = logistician
-			}
-			10 = {
-				trigger = { NOT = { has_trait = organizer } }
-				add_trait = organizer
-			}
-			10 = {
-				trigger = { NOT = { has_trait = flexible_leader } }
-				add_trait = flexible_leader
-			}
-			10 = {
-				trigger = { NOT = { has_trait = unyielding_defender } }
-				add_trait = unyielding_defender
-			}
+		if = {
+			limit = { var:uma_skill_factor_type = 1 NOT = { has_trait = uma_race_skill_acceleration } }
+			add_trait = uma_race_skill_acceleration
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 2 NOT = { has_trait = uma_race_skill_pace } }
+			add_trait = uma_race_skill_pace
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 3 NOT = { has_trait = uma_race_skill_finisher } }
+			add_trait = uma_race_skill_finisher
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 4 NOT = { has_trait = logistician } }
+			add_trait = logistician
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 5 NOT = { has_trait = organizer } }
+			add_trait = organizer
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 6 NOT = { has_trait = flexible_leader } }
+			add_trait = flexible_leader
+		}
+		else_if = {
+			limit = { var:uma_skill_factor_type = 7 NOT = { has_trait = unyielding_defender } }
+			add_trait = unyielding_defender
 		}
 	}
 }

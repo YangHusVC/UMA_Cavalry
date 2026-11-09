@@ -6,6 +6,13 @@ uma_recruit_cost_b = 250
 uma_recruit_cost_a = 600
 uma_recruit_cost_s = 1000
 
+# UMA-014：暂定为每次召来萨满鉴定一个目标；最终平衡阶段再统一校准。
+uma_shaman_appraisal_piety_cost = 150
+
+# UMA-016：人工配种的暂定仪式参数。
+uma_divine_breeding_piety_cost = 250
+uma_divine_breeding_cooldown_years = 3
+
 uma_initial_stat_c = 80
 uma_initial_stat_b = 120
 uma_initial_stat_a = 180

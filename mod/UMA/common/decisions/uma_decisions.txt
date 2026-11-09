@@ -32,3 +32,84 @@
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+uma_seek_shaman_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = uma_seek_shaman_decision_desc
+	selection_tooltip = uma_seek_shaman_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+		NOT = { has_character_flag = uma_shaman_waiting }
+		piety >= uma_shaman_appraisal_piety_cost
+	}
+
+	effect = {
+		add_piety = { value = uma_shaman_appraisal_piety_cost multiply = -1 }
+		add_character_flag = uma_shaman_waiting
+		trigger_event = { id = uma.201 }
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+uma_begin_divine_breeding_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = uma_begin_divine_breeding_decision_desc
+	selection_tooltip = uma_begin_divine_breeding_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+		NOT = { has_character_flag = uma_divine_breeding_cooldown }
+		NOT = { has_character_flag = uma_select_breeding_first }
+		NOT = { has_character_flag = uma_select_breeding_second }
+		piety >= uma_divine_breeding_piety_cost
+		any_courtier = {
+			is_adult = yes
+			is_alive = yes
+			has_trait = uma_horse_girl
+		}
+	}
+
+	effect = {
+		add_piety = { value = uma_divine_breeding_piety_cost multiply = -1 }
+		add_character_flag = uma_select_breeding_first
+		trigger_event = { id = uma.203 }
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

@@ -19,3 +19,138 @@
 		scope:actor = { trigger_event = { id = uma.200 } }
 	}
 }
+
+uma_appraise_factors_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 110
+	desc = uma_appraise_factors_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_character_flag = uma_shaman_waiting
+		}
+		scope:recipient = { has_trait = uma_horse_girl }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_alive = yes
+			NOT = { has_character_flag = uma_factors_appraised }
+		}
+	}
+
+	on_auto_accept = {
+		scope:actor = { remove_character_flag = uma_shaman_waiting }
+		scope:recipient = {
+			add_character_flag = uma_factors_appraised
+			save_scope_as = uma_factor_target
+		}
+		scope:actor = { trigger_event = { id = uma.202 } }
+	}
+}
+
+uma_view_factors_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 105
+	desc = uma_view_factors_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = {
+			has_trait = uma_horse_girl
+			has_character_flag = uma_factors_appraised
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_alive = yes }
+	}
+
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_factor_target }
+		scope:actor = { trigger_event = { id = uma.202 } }
+	}
+}
+
+uma_select_breeding_first_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 120
+	desc = uma_select_breeding_first_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_character_flag = uma_select_breeding_first
+		}
+		scope:recipient = {
+			has_trait = uma_horse_girl
+			is_courtier_of = scope:actor
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+		}
+	}
+
+	on_auto_accept = {
+		scope:actor = {
+			remove_character_flag = uma_select_breeding_first
+			add_character_flag = uma_select_breeding_second
+			set_variable = { name = uma_breeding_first value = scope:recipient }
+			trigger_event = { id = uma.204 }
+		}
+	}
+}
+
+uma_select_breeding_second_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 120
+	desc = uma_select_breeding_second_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_character_flag = uma_select_breeding_second
+			exists = var:uma_breeding_first
+		}
+		scope:recipient = {
+			is_courtier_of = scope:actor
+			this != scope:actor.var:uma_breeding_first
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor.var:uma_breeding_first = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+		}
+	}
+
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_breeding_second }
+		scope:actor.var:uma_breeding_first = { save_scope_as = uma_breeding_first }
+		scope:actor = {
+			remove_character_flag = uma_select_breeding_second
+			remove_variable = uma_breeding_first
+			add_character_flag = { flag = uma_divine_breeding_cooldown years = uma_divine_breeding_cooldown_years }
+			trigger_event = { id = uma.205 }
+		}
+	}
+}

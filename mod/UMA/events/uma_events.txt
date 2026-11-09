@@ -138,3 +138,211 @@ uma.200 = {
 
 	option = { name = uma.200.a }
 }
+
+uma.201 = {
+	type = character_event
+	title = uma.201.title
+	desc = uma.201.desc
+	theme = faith
+	left_portrait = root
+
+	option = { name = uma.201.a }
+}
+
+uma.202 = {
+	type = character_event
+	title = uma.202.title
+	desc = {
+		desc = uma.202.desc.intro
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_speed_factor_stars } }
+			desc = uma.202.desc.speed
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_stamina_factor_stars } }
+			desc = uma.202.desc.stamina
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_power_factor_stars } }
+			desc = uma.202.desc.power
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_guts_factor_stars } }
+			desc = uma.202.desc.guts
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_wisdom_factor_stars } }
+			desc = uma.202.desc.wisdom
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 1 } }
+			desc = uma.202.desc.skill.acceleration
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 2 } }
+			desc = uma.202.desc.skill.pace
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 3 } }
+			desc = uma.202.desc.skill.finisher
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 4 } }
+			desc = uma.202.desc.skill.logistician
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 5 } }
+			desc = uma.202.desc.skill.organizer
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 6 } }
+			desc = uma.202.desc.skill.flexible_leader
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 7 } }
+			desc = uma.202.desc.skill.unyielding_defender
+		}
+		desc = uma.202.desc.outro
+	}
+	theme = education
+	left_portrait = {
+		character = scope:uma_factor_target
+		animation = personality_rational
+	}
+
+	option = { name = uma.202.a }
+}
+
+uma.203 = {
+	type = character_event
+	title = uma.203.title
+	desc = uma.203.desc
+	theme = faith
+	left_portrait = root
+
+	option = { name = uma.203.a }
+	option = {
+		name = uma.203.b
+		remove_character_flag = uma_select_breeding_first
+		add_piety = uma_divine_breeding_piety_cost
+	}
+}
+
+uma.204 = {
+	type = character_event
+	title = uma.204.title
+	desc = uma.204.desc
+	theme = faith
+	left_portrait = {
+		character = root.var:uma_breeding_first
+		animation = personality_rational
+	}
+
+	option = { name = uma.204.a }
+	option = {
+		name = uma.204.b
+		remove_character_flag = uma_select_breeding_second
+		remove_variable = uma_breeding_first
+		add_piety = uma_divine_breeding_piety_cost
+	}
+}
+
+uma.205 = {
+	type = character_event
+	title = uma.205.title
+	desc = {
+		desc = uma.205.desc
+		triggered_desc = {
+			trigger = { scope:uma_breeding_second = { has_trait = uma_horse_girl } }
+			desc = uma.205.desc.two_horse_girls
+		}
+		triggered_desc = {
+			trigger = {
+				scope:uma_breeding_second = { is_female = yes }
+				scope:uma_blessed_child = { exists = var:uma_divine_co_parent }
+			}
+			desc = uma.205.desc.female_co_parent
+		}
+		triggered_desc = {
+			trigger = {
+				scope:uma_breeding_second = { NOT = { has_trait = uma_horse_girl } }
+				exists = scope:uma_breeding_mare
+			}
+			desc = uma.205.desc.stud_source
+		}
+		triggered_desc = {
+			trigger = {
+				scope:uma_breeding_second = { NOT = { has_trait = uma_horse_girl } }
+				NOT = { exists = scope:uma_breeding_mare }
+			}
+			desc = uma.205.desc.no_stud_source
+		}
+	}
+	theme = faith
+	left_portrait = {
+		character = scope:uma_blessed_child
+		animation = personality_bold
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				scope:uma_breeding_second = { NOT = { has_trait = uma_horse_girl } }
+				exists = court_position:uma_breeding_mare_court_position
+			}
+			court_position:uma_breeding_mare_court_position = { save_scope_as = uma_breeding_mare }
+		}
+
+		if = {
+			limit = { scope:uma_breeding_second = { is_male = yes } }
+			create_character = {
+				employer = root
+				real_father = scope:uma_breeding_second
+				mother = scope:uma_breeding_first
+				culture = culture:uma
+				faith = scope:uma_breeding_first.faith
+				rite = scope:uma_breeding_first.rite
+				gender = female
+				age = 0
+				save_scope_as = uma_blessed_child
+			}
+		}
+		else = {
+			create_character = {
+				employer = root
+				mother = scope:uma_breeding_first
+				culture = culture:uma
+				faith = scope:uma_breeding_first.faith
+				rite = scope:uma_breeding_first.rite
+				gender = female
+				age = 0
+				save_scope_as = uma_blessed_child
+			}
+		}
+
+		scope:uma_blessed_child = {
+			uma_initialize_horse_girl_effect = { BASE = 0 }
+			set_variable = { name = uma_divine_co_parent value = scope:uma_breeding_second }
+			if = {
+				limit = { scope:uma_breeding_first = { exists = house } }
+				set_house = scope:uma_breeding_first.house
+			}
+		}
+
+		scope:uma_breeding_first = { save_scope_as = mother }
+		scope:uma_blessed_child = { uma_inherit_maternal_factors_effect = yes }
+
+		if = {
+			limit = { scope:uma_breeding_second = { has_trait = uma_horse_girl } }
+			scope:uma_breeding_second = { save_scope_as = mother }
+			scope:uma_blessed_child = { uma_inherit_maternal_factors_effect = yes }
+		}
+		else_if = {
+			limit = { exists = scope:uma_breeding_mare }
+			scope:uma_breeding_mare = { save_scope_as = mother }
+			scope:uma_blessed_child = { uma_inherit_maternal_factors_effect = yes }
+		}
+	}
+
+	option = { name = uma.205.a }
+}
