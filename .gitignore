@@ -8,6 +8,7 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+*.blend1
 
 # Local-only overrides
 *.local

@@ -1,0 +1,21 @@
+﻿uma_lifespan_stage_30 = {
+	icon = health_negative
+	health = -1
+}
+
+uma_lifespan_stage_35 = {
+	icon = health_negative
+	health = -2
+}
+
+uma_lifespan_stage_40 = {
+	icon = health_negative
+	health = -4
+}
+
+uma_horse_bone_artifact_modifier = {
+	monthly_prestige = 0.5
+	knight_effectiveness_mult = 0.05
+	light_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}

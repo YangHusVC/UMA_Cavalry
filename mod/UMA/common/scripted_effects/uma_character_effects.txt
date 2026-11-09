@@ -1,0 +1,327 @@
+﻿uma_initialize_horse_girl_effect = {
+	add_trait = uma_horse_girl
+	set_culture = culture:uma
+	set_immortal_age = 18
+	add_character_modifier = ignores_gender_army_rules
+	add_character_flag = uma_gender_rule_override
+
+	set_variable = { name = uma_speed value = $BASE$ }
+	set_variable = { name = uma_stamina value = $BASE$ }
+	set_variable = { name = uma_power value = $BASE$ }
+	set_variable = { name = uma_guts value = $BASE$ }
+	set_variable = { name = uma_wisdom value = $BASE$ }
+}
+
+uma_apply_recruit_tier_c_effect = {
+	uma_initialize_horse_girl_effect = { BASE = uma_initial_stat_c }
+	uma_generate_factors_c_effect = yes
+	add_trait = beauty_good_1
+}
+
+uma_apply_recruit_tier_b_effect = {
+	uma_initialize_horse_girl_effect = { BASE = uma_initial_stat_b }
+	uma_generate_factors_b_effect = yes
+	add_trait = beauty_good_2
+	add_trait = physique_good_1
+}
+
+uma_apply_recruit_tier_a_effect = {
+	uma_initialize_horse_girl_effect = { BASE = uma_initial_stat_a }
+	uma_generate_factors_a_effect = yes
+	add_trait = beauty_good_3
+	add_trait = physique_good_2
+	add_trait = intellect_good_1
+}
+
+uma_apply_recruit_tier_s_effect = {
+	uma_initialize_horse_girl_effect = { BASE = uma_initial_stat_s }
+	uma_generate_factors_s_effect = yes
+	add_trait = beauty_good_3
+	add_trait = physique_good_3
+	add_trait = intellect_good_3
+	add_trait = fecund
+}
+
+uma_inherit_maternal_factors_effect = {
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_speed_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_speed_factor_stars value = scope:mother.var:uma_speed_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_speed_factor_stars > 1 }
+				set_variable = { name = uma_speed_factor_stars value = scope:mother.var:uma_speed_factor_stars }
+				change_variable = { name = uma_speed_factor_stars subtract = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_stamina_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_stamina_factor_stars value = scope:mother.var:uma_stamina_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_stamina_factor_stars > 1 }
+				set_variable = { name = uma_stamina_factor_stars value = scope:mother.var:uma_stamina_factor_stars }
+				change_variable = { name = uma_stamina_factor_stars subtract = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_power_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_power_factor_stars value = scope:mother.var:uma_power_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_power_factor_stars > 1 }
+				set_variable = { name = uma_power_factor_stars value = scope:mother.var:uma_power_factor_stars }
+				change_variable = { name = uma_power_factor_stars subtract = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_guts_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_guts_factor_stars value = scope:mother.var:uma_guts_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_guts_factor_stars > 1 }
+				set_variable = { name = uma_guts_factor_stars value = scope:mother.var:uma_guts_factor_stars }
+				change_variable = { name = uma_guts_factor_stars subtract = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_wisdom_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_wisdom_factor_stars value = scope:mother.var:uma_wisdom_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_wisdom_factor_stars > 1 }
+				set_variable = { name = uma_wisdom_factor_stars value = scope:mother.var:uma_wisdom_factor_stars }
+				change_variable = { name = uma_wisdom_factor_stars subtract = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:mother ?= { exists = var:uma_skill_factor_stars } }
+		random_list = {
+			40 = {}
+			35 = { set_variable = { name = uma_skill_factor_stars value = scope:mother.var:uma_skill_factor_stars } }
+			25 = {
+				trigger = { scope:mother.var:uma_skill_factor_stars > 1 }
+				set_variable = { name = uma_skill_factor_stars value = scope:mother.var:uma_skill_factor_stars }
+				change_variable = { name = uma_skill_factor_stars subtract = 1 }
+			}
+		}
+	}
+}
+
+uma_generate_ability_factor_effect = {
+	random_list = {
+		20 = { set_variable = { name = uma_speed_factor_stars value = $STARS$ } }
+		20 = { set_variable = { name = uma_stamina_factor_stars value = $STARS$ } }
+		20 = { set_variable = { name = uma_power_factor_stars value = $STARS$ } }
+		20 = { set_variable = { name = uma_guts_factor_stars value = $STARS$ } }
+		20 = { set_variable = { name = uma_wisdom_factor_stars value = $STARS$ } }
+	}
+}
+
+uma_generate_factors_c_effect = {
+	random_list = {
+		80 = { uma_generate_ability_factor_effect = { STARS = 1 } }
+		18 = { uma_generate_ability_factor_effect = { STARS = 2 } }
+		2 = { uma_generate_ability_factor_effect = { STARS = 3 } }
+	}
+	set_variable = { name = uma_skill_factor_stars value = 1 }
+}
+
+uma_generate_factors_b_effect = {
+	random_list = {
+		50 = { uma_generate_ability_factor_effect = { STARS = 1 } }
+		42 = { uma_generate_ability_factor_effect = { STARS = 2 } }
+		8 = { uma_generate_ability_factor_effect = { STARS = 3 } }
+	}
+	random_list = {
+		70 = { set_variable = { name = uma_skill_factor_stars value = 1 } }
+		30 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
+	}
+}
+
+uma_generate_factors_a_effect = {
+	random_list = {
+		20 = { uma_generate_ability_factor_effect = { STARS = 1 } }
+		60 = { uma_generate_ability_factor_effect = { STARS = 2 } }
+		20 = { uma_generate_ability_factor_effect = { STARS = 3 } }
+	}
+	random_list = {
+		30 = { set_variable = { name = uma_skill_factor_stars value = 1 } }
+		60 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
+		10 = { set_variable = { name = uma_skill_factor_stars value = 3 } }
+	}
+}
+
+uma_generate_factors_s_effect = {
+	random_list = {
+		25 = { uma_generate_ability_factor_effect = { STARS = 2 } }
+		75 = { uma_generate_ability_factor_effect = { STARS = 3 } }
+	}
+	random_list = {
+		20 = { set_variable = { name = uma_skill_factor_stars value = 2 } }
+		80 = { set_variable = { name = uma_skill_factor_stars value = 3 } }
+	}
+}
+
+uma_apply_ability_factor_growth_effect = {
+	if = {
+		limit = { var:uma_speed_factor_stars = 1 }
+		change_variable = { name = uma_speed add = uma_factor_growth_one_star }
+	}
+	else_if = {
+		limit = { var:uma_speed_factor_stars = 2 }
+		change_variable = { name = uma_speed add = uma_factor_growth_two_star }
+	}
+	else_if = {
+		limit = { var:uma_speed_factor_stars >= 3 }
+		change_variable = { name = uma_speed add = uma_factor_growth_three_star }
+	}
+
+	if = {
+		limit = { var:uma_stamina_factor_stars = 1 }
+		change_variable = { name = uma_stamina add = uma_factor_growth_one_star }
+	}
+	else_if = {
+		limit = { var:uma_stamina_factor_stars = 2 }
+		change_variable = { name = uma_stamina add = uma_factor_growth_two_star }
+	}
+	else_if = {
+		limit = { var:uma_stamina_factor_stars >= 3 }
+		change_variable = { name = uma_stamina add = uma_factor_growth_three_star }
+	}
+
+	if = {
+		limit = { var:uma_power_factor_stars = 1 }
+		change_variable = { name = uma_power add = uma_factor_growth_one_star }
+	}
+	else_if = {
+		limit = { var:uma_power_factor_stars = 2 }
+		change_variable = { name = uma_power add = uma_factor_growth_two_star }
+	}
+	else_if = {
+		limit = { var:uma_power_factor_stars >= 3 }
+		change_variable = { name = uma_power add = uma_factor_growth_three_star }
+	}
+
+	if = {
+		limit = { var:uma_guts_factor_stars = 1 }
+		change_variable = { name = uma_guts add = uma_factor_growth_one_star }
+	}
+	else_if = {
+		limit = { var:uma_guts_factor_stars = 2 }
+		change_variable = { name = uma_guts add = uma_factor_growth_two_star }
+	}
+	else_if = {
+		limit = { var:uma_guts_factor_stars >= 3 }
+		change_variable = { name = uma_guts add = uma_factor_growth_three_star }
+	}
+
+	if = {
+		limit = { var:uma_wisdom_factor_stars = 1 }
+		change_variable = { name = uma_wisdom add = uma_factor_growth_one_star }
+	}
+	else_if = {
+		limit = { var:uma_wisdom_factor_stars = 2 }
+		change_variable = { name = uma_wisdom add = uma_factor_growth_two_star }
+	}
+	else_if = {
+		limit = { var:uma_wisdom_factor_stars >= 3 }
+		change_variable = { name = uma_wisdom add = uma_factor_growth_three_star }
+	}
+}
+
+uma_try_gain_training_skill_effect = {
+	random = {
+		chance = {
+			value = uma_skill_acquisition_chance
+			if = {
+				limit = { exists = var:uma_skill_factor_stars }
+				add = var:uma_skill_factor_stars
+				add = var:uma_skill_factor_stars
+			}
+		}
+		random_list = {
+			20 = {
+				trigger = { NOT = { has_trait = uma_race_skill_acceleration } }
+				add_trait = uma_race_skill_acceleration
+			}
+			20 = {
+				trigger = { NOT = { has_trait = uma_race_skill_pace } }
+				add_trait = uma_race_skill_pace
+			}
+			20 = {
+				trigger = { NOT = { has_trait = uma_race_skill_finisher } }
+				add_trait = uma_race_skill_finisher
+			}
+			10 = {
+				trigger = { NOT = { has_trait = logistician } }
+				add_trait = logistician
+			}
+			10 = {
+				trigger = { NOT = { has_trait = organizer } }
+				add_trait = organizer
+			}
+			10 = {
+				trigger = { NOT = { has_trait = flexible_leader } }
+				add_trait = flexible_leader
+			}
+			10 = {
+				trigger = { NOT = { has_trait = unyielding_defender } }
+				add_trait = unyielding_defender
+			}
+		}
+	}
+}
+
+uma_yearly_growth_effect = {
+	change_variable = { name = uma_speed add = uma_yearly_base_growth }
+	change_variable = { name = uma_stamina add = uma_yearly_base_growth }
+	change_variable = { name = uma_power add = uma_yearly_base_growth }
+	change_variable = { name = uma_guts add = uma_yearly_base_growth }
+	change_variable = { name = uma_wisdom add = uma_yearly_base_growth }
+	uma_apply_ability_factor_growth_effect = yes
+	uma_try_gain_training_skill_effect = yes
+}
+
+uma_lifespan_birthday_effect = {
+	if = {
+		limit = { age = 30 }
+		add_character_modifier = uma_lifespan_stage_30
+	}
+	else_if = {
+		limit = { age = 35 }
+		remove_character_modifier = uma_lifespan_stage_30
+		add_character_modifier = uma_lifespan_stage_35
+	}
+	else_if = {
+		limit = { age = 40 }
+		remove_character_modifier = uma_lifespan_stage_35
+		add_character_modifier = uma_lifespan_stage_40
+	}
+
+	if = {
+		limit = { age >= 30 age < 35 }
+		random = { chance = 8 death = { death_reason = death_uma_short_lifespan } }
+	}
+	else_if = {
+		limit = { age >= 35 age < 40 }
+		random = { chance = 20 death = { death_reason = death_uma_short_lifespan } }
+	}
+	else_if = {
+		limit = { age >= 40 age < 45 }
+		random = { chance = 45 death = { death_reason = death_uma_short_lifespan } }
+	}
+	else_if = {
+		limit = { age >= 45 }
+		random = { chance = 70 death = { death_reason = death_uma_short_lifespan } }
+	}
+}

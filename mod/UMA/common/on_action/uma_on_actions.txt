@@ -1,0 +1,67 @@
+﻿on_birth_child = {
+	on_actions = { uma_on_birth_child }
+}
+
+uma_on_birth_child = {
+	effect = {
+		if = {
+			limit = {
+				is_male = yes
+				has_trait = uma_horse_girl
+			}
+			remove_trait = uma_horse_girl
+		}
+		else_if = {
+			limit = {
+				is_female = yes
+				any_parent = { has_trait = uma_horse_girl }
+			}
+			uma_initialize_horse_girl_effect = { BASE = 0 }
+			uma_inherit_maternal_factors_effect = yes
+		}
+	}
+}
+
+on_character_created = {
+	on_actions = { uma_on_character_created }
+}
+
+uma_on_character_created = {
+	effect = {
+		if = {
+			limit = {
+				has_trait = uma_horse_girl
+				NOT = { exists = var:uma_speed }
+			}
+			if = {
+				limit = { is_female = yes }
+				uma_apply_recruit_tier_c_effect = yes
+			}
+			else = {
+				remove_trait = uma_horse_girl
+			}
+		}
+	}
+}
+
+on_birthday = {
+	on_actions = { uma_on_birthday }
+}
+
+uma_on_birthday = {
+	effect = {
+		if = {
+			limit = { has_trait = uma_horse_girl }
+			if = {
+				limit = { age >= 6 age <= 16 }
+				uma_yearly_growth_effect = yes
+			}
+			uma_lifespan_birthday_effect = yes
+		}
+		else_if = {
+			limit = { has_character_flag = uma_gender_rule_override }
+			remove_character_modifier = ignores_gender_army_rules
+			remove_character_flag = uma_gender_rule_override
+		}
+	}
+}

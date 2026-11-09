@@ -1,0 +1,24 @@
+﻿uma_recruit_template = {
+	age = { 16 22 }
+	dynasty = none
+	faith = root.faith
+	culture = culture:uma
+	gender_female_chance = 100
+	random_traits = yes
+
+	random_traits_list = {
+		count = 1
+		education_martial_2 = { weight = { base = 35 } }
+		education_martial_3 = { weight = { base = 30 } }
+		education_diplomacy_2 = { weight = { base = 15 } }
+		education_stewardship_2 = { weight = { base = 10 } }
+		education_learning_2 = { weight = { base = 10 } }
+	}
+
+	diplomacy = { 6 12 }
+	martial = { 8 14 }
+	stewardship = { 5 11 }
+	intrigue = { 4 10 }
+	learning = { 5 11 }
+	prowess = { 10 18 }
+}

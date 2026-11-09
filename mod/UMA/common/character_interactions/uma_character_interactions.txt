@@ -1,0 +1,21 @@
+﻿uma_view_attributes_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 100
+	desc = uma_view_attributes_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:recipient = { has_trait = uma_horse_girl }
+		scope:actor = { is_ai = no }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_alive = yes }
+	}
+
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_view_target }
+		scope:actor = { trigger_event = { id = uma.200 } }
+	}
+}

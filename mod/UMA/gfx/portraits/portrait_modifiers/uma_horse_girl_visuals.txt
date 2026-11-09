@@ -1,0 +1,29 @@
+﻿uma_horse_girl_visuals = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 100
+
+	horse_girl = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = uma_horse_ears
+				template = uma_horse_ears
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = uma_horse_tail
+				template = uma_horse_tail
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				has_trait = uma_horse_girl
+			}
+		}
+	}
+}

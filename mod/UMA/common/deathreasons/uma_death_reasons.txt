@@ -1,0 +1,3 @@
+﻿death_uma_short_lifespan = {
+	icon = "death_natural.dds"
+}

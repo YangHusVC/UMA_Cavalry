@@ -1,0 +1,34 @@
+﻿uma_seek_horse_girl_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	desc = uma_seek_horse_girl_decision_desc
+	selection_tooltip = uma_seek_horse_girl_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+		NOT = { has_character_flag = uma_seek_horse_girl_cooldown }
+		gold >= uma_recruit_cost_c
+	}
+
+	effect = {
+		trigger_event = { id = uma.100 }
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

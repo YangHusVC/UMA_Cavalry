@@ -1,0 +1,60 @@
+# Generated from CK3 1.20.1.2 vanilla source:
+# gfx/models/pets/horses/ep2_horse_01.mesh
+
+pdxmesh = {
+	name = "uma_horse_ears_mesh"
+	file = "uma_horse_ears.mesh"
+
+	meshsettings = {
+		name = "uma_horse_earsShape"
+		index = 0
+		texture_diffuse = "uma_horse_body_diffuse.dds"
+		texture_normal = "uma_horse_body_normal.dds"
+		texture_specular = "uma_horse_body_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "uma_horse_ears_entity"
+	pdxmesh = "uma_horse_ears_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/portraits/uma_horse_girl/uma_horse_body_masks.dds"
+				variation = "ep2_horse_basic"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "uma_horse_tail_mesh"
+	file = "uma_horse_tail.mesh"
+
+	meshsettings = {
+		name = "uma_horse_tailShape"
+		index = 0
+		texture_diffuse = "uma_horse_body_diffuse.dds"
+		texture_normal = "uma_horse_body_normal.dds"
+		texture_specular = "uma_horse_body_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "uma_horse_tail_entity"
+	pdxmesh = "uma_horse_tail_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/portraits/uma_horse_girl/uma_horse_body_masks.dds"
+				variation = "ep2_horse_basic"
+			}
+		}
+	}
+}

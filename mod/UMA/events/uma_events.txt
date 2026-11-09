@@ -1,0 +1,140 @@
+﻿namespace = uma
+
+uma.100 = {
+	type = character_event
+	title = uma.100.title
+	desc = uma.100.desc
+	theme = realm
+	left_portrait = root
+
+	option = {
+		name = uma.100.c
+		trigger = { gold >= uma_recruit_cost_c }
+		add_gold = { value = uma_recruit_cost_c multiply = -1 }
+		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
+		hidden_effect = {
+			create_character = {
+				template = uma_recruit_template
+				employer = root
+				save_scope_as = uma_new_recruit
+			}
+			scope:uma_new_recruit = { uma_apply_recruit_tier_c_effect = yes }
+		}
+		trigger_event = { id = uma.101 }
+	}
+
+	option = {
+		name = uma.100.b
+		trigger = { gold >= uma_recruit_cost_b }
+		add_gold = { value = uma_recruit_cost_b multiply = -1 }
+		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
+		hidden_effect = {
+			create_character = {
+				template = uma_recruit_template
+				employer = root
+				save_scope_as = uma_new_recruit
+			}
+			scope:uma_new_recruit = { uma_apply_recruit_tier_b_effect = yes }
+		}
+		trigger_event = { id = uma.101 }
+	}
+
+	option = {
+		name = uma.100.a
+		trigger = { gold >= uma_recruit_cost_a }
+		add_gold = { value = uma_recruit_cost_a multiply = -1 }
+		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
+		hidden_effect = {
+			create_character = {
+				template = uma_recruit_template
+				employer = root
+				save_scope_as = uma_new_recruit
+			}
+			scope:uma_new_recruit = { uma_apply_recruit_tier_a_effect = yes }
+		}
+		trigger_event = { id = uma.101 }
+	}
+
+	option = {
+		name = uma.100.s
+		trigger = { gold >= uma_recruit_cost_s }
+		add_gold = { value = uma_recruit_cost_s multiply = -1 }
+		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
+		hidden_effect = {
+			random_list = {
+				20 = {
+					create_character = {
+						template = uma_recruit_template
+						employer = root
+						save_scope_as = uma_new_recruit
+					}
+					scope:uma_new_recruit = { uma_apply_recruit_tier_s_effect = yes }
+					trigger_event = { id = uma.102 }
+				}
+				80 = {
+					create_artifact = {
+						name = uma_horse_bone_name
+						description = uma_horse_bone_description
+						type = miscellaneous
+						visuals = pouch
+						modifier = uma_horse_bone_artifact_modifier
+						save_scope_as = uma_horse_bone
+					}
+					trigger_event = { id = uma.103 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = uma.100.cancel
+	}
+}
+
+uma.101 = {
+	type = character_event
+	title = uma.101.title
+	desc = uma.101.desc
+	theme = friendly
+	left_portrait = {
+		character = scope:uma_new_recruit
+		animation = personality_bold
+	}
+
+	option = { name = uma.101.a }
+}
+
+uma.102 = {
+	type = character_event
+	title = uma.102.title
+	desc = uma.102.desc
+	theme = friendly
+	left_portrait = {
+		character = scope:uma_new_recruit
+		animation = personality_bold
+	}
+
+	option = { name = uma.102.a }
+}
+
+uma.103 = {
+	type = character_event
+	title = uma.103.title
+	desc = uma.103.desc
+	theme = intrigue
+
+	option = { name = uma.103.a }
+}
+
+uma.200 = {
+	type = character_event
+	title = uma.200.title
+	desc = uma.200.desc
+	theme = education
+	left_portrait = {
+		character = scope:uma_view_target
+		animation = personality_rational
+	}
+
+	option = { name = uma.200.a }
+}

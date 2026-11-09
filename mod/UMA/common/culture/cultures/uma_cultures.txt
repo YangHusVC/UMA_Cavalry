@@ -1,0 +1,30 @@
+﻿uma = {
+	color = { 191 92 133 }
+
+	name_order_convention = japanese
+	ethos = ethos_courtly
+	heritage = heritage_japonic
+	language = language_japonic
+	martial_custom = martial_custom_equal
+	head_determination = head_determination_domain
+
+	traditions = {
+		tradition_horse_lords
+		tradition_warrior_culture
+		tradition_poetry
+		tradition_reverence_for_veterans
+		tradition_equal_inheritance
+	}
+
+	name_list = name_list_yamato
+
+	coa_gfx = { japanese_coa_gfx }
+	building_gfx = { japanese_building_gfx }
+	clothing_gfx = { japanese_clothing_gfx }
+	unit_gfx = { japanese_unit_gfx }
+	house_coa_frame = house_japan
+
+	ethnicities = {
+		100 = asian_japanese
+	}
+}

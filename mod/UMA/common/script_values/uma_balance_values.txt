@@ -1,0 +1,20 @@
+﻿# UMA Cavalry 的暂定平衡参数集中在此文件。
+# 未经用户确认的数值优先参考《赛马娘 Pretty Derby》的成长节奏，后续可独立调整。
+
+uma_recruit_cost_c = 60
+uma_recruit_cost_b = 250
+uma_recruit_cost_a = 600
+uma_recruit_cost_s = 1000
+
+uma_initial_stat_c = 80
+uma_initial_stat_b = 120
+uma_initial_stat_a = 180
+uma_initial_stat_s = 260
+
+uma_yearly_base_growth = 20
+uma_factor_growth_one_star = 5
+uma_factor_growth_two_star = 10
+uma_factor_growth_three_star = 15
+
+uma_skill_acquisition_chance = 15
+uma_horse_bone_chance = 80

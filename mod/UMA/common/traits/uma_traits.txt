@@ -1,0 +1,49 @@
+﻿uma_horse_girl = {
+	icon = "beauty_good_3.dds"
+	genetic = yes
+	random_creation = 0
+	birth = 0
+	physical = yes
+	good = yes
+	ruler_designer_cost = 25
+	immortal = yes
+
+	flag = uma_horse_girl
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_uma_horse_girl_desc
+			}
+			desc = trait_uma_horse_girl_character_desc
+		}
+	}
+}
+
+uma_race_skill_acceleration = {
+	icon = "blademaster.dds"
+	category = lifestyle
+	shown_in_ruler_designer = no
+	prowess = 1
+	flag = uma_race_skill
+	desc = trait_uma_race_skill_acceleration_desc
+}
+
+uma_race_skill_pace = {
+	icon = "hunter.dds"
+	category = lifestyle
+	shown_in_ruler_designer = no
+	martial = 1
+	flag = uma_race_skill
+	desc = trait_uma_race_skill_pace_desc
+}
+
+uma_race_skill_finisher = {
+	icon = "reveler.dds"
+	category = lifestyle
+	shown_in_ruler_designer = no
+	diplomacy = 1
+	flag = uma_race_skill
+	desc = trait_uma_race_skill_finisher_desc
+}

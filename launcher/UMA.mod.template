@@ -1,9 +1,9 @@
-version="0.1"
+version="0.2.0-dev"
 tags={
 	"Graphics"
 	"Gameplay"
 }
 name="Horse Girls and Cavalry Remake"
-supported_version="1.19.0.4"
+supported_version="1.20.1.2"
 path="{{MOD_PATH}}"
 

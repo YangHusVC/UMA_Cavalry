@@ -1,0 +1,15 @@
+﻿uma_horse_ears_accessory = {
+	entity = {
+		required_tags = ""
+		shared_pose_entity = head
+		entity = uma_horse_ears_entity
+	}
+}
+
+uma_horse_tail_accessory = {
+	entity = {
+		required_tags = ""
+		shared_pose_entity = torso
+		entity = uma_horse_tail_entity
+	}
+}
