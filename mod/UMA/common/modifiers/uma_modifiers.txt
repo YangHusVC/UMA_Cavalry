@@ -19,3 +19,16 @@ uma_horse_bone_artifact_modifier = {
 	light_cavalry_damage_mult = 0.05
 	heavy_cavalry_damage_mult = 0.05
 }
+
+uma_training_sleep_deprived = {
+	icon = health_negative
+	health = -0.25
+	learning = -1
+	prowess = -1
+}
+
+uma_training_overweight = {
+	icon = health_negative
+	prowess = -2
+	diplomacy = -1
+}

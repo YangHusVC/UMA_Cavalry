@@ -21,6 +21,14 @@
 	}
 }
 
+uma_trainer = {
+	icon = "lifestyle_scholar.dds"
+	category = lifestyle
+	shown_in_ruler_designer = no
+	learning = 1
+	desc = trait_uma_trainer_desc
+}
+
 uma_race_skill_acceleration = {
 	icon = "blademaster.dds"
 	category = lifestyle

@@ -55,8 +55,31 @@ uma_on_birthday = {
 			if = {
 				limit = { age >= 6 age <= 16 }
 				uma_yearly_growth_effect = yes
+				change_variable = { name = uma_motivation add = uma_yearly_motivation_recovery }
+				uma_clamp_training_state_effect = yes
+				if = {
+					limit = {
+						exists = employer
+						employer = { exists = court_position:uma_teacher_court_position }
+					}
+					employer = {
+						save_scope_as = uma_training_employer
+						court_position:uma_teacher_court_position = { save_scope_as = uma_teacher }
+					}
+					uma_teacher_yearly_training_effect = yes
+				}
 			}
 			uma_lifespan_birthday_effect = yes
+		}
+		else_if = {
+			limit = {
+				has_trait = uma_trainer
+				is_ai = no
+				NOT = { has_character_flag = uma_training_reports_disabled }
+				exists = court_position:uma_teacher_court_position
+			}
+			court_position:uma_teacher_court_position = { save_scope_as = uma_report_teacher }
+			trigger_event = { id = uma.306 }
 		}
 		else_if = {
 			limit = { has_character_flag = uma_gender_rule_override }

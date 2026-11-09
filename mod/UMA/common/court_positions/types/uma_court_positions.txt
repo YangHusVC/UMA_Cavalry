@@ -52,3 +52,94 @@
 	ai_position_score = { value = 0 }
 	ai_candidate_score = { value = 0 }
 }
+
+uma_trainee_court_position = {
+	sort_order = 177
+	max_available_positions = 1
+	minimum_rank = county
+	skill = learning
+
+	court_position_asset = {
+		animation = physician
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+	}
+
+	opinion = { value = 10 }
+	aptitude_level_breakpoints = { 20 40 60 80 }
+	aptitude = {
+		value = 10
+		add = { value = learning multiply = 2 max = 50 desc = court_position_skill_learning }
+		add = { value = prowess multiply = 2 max = 40 desc = court_position_skill_prowess }
+	}
+
+	is_shown = { is_landed = yes has_trait = uma_trainer }
+	valid_position = {
+		is_landed = yes
+		has_trait = uma_trainer
+		NOT = { exists = court_position:uma_teacher_court_position }
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			is_alive = yes
+			has_trait = uma_horse_girl
+			age >= 6
+			age < 16
+			court_position_employee_shown_trigger = yes
+		}
+	}
+	valid_character = {
+		scope:liege = { NOT = { exists = court_position:uma_teacher_court_position } }
+		scope:employee = {
+			is_alive = yes
+			has_trait = uma_horse_girl
+			age >= 6
+			age < 16
+		}
+	}
+
+	revoke_cost = { prestige = { value = 0 } }
+	salary = { gold = { value = 0 } }
+	ai_position_score = { value = 0 }
+	ai_candidate_score = { value = 0 }
+}
+
+uma_teacher_court_position = {
+	sort_order = 176
+	max_available_positions = 1
+	minimum_rank = county
+	skill = learning
+
+	court_position_asset = {
+		animation = physician
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+	}
+
+	opinion = { value = 10 }
+	aptitude_level_breakpoints = { 20 40 60 80 }
+	aptitude = {
+		value = 10
+		add = { value = learning multiply = 2 max = 50 desc = court_position_skill_learning }
+		add = { value = prowess multiply = 2 max = 40 desc = court_position_skill_prowess }
+	}
+
+	is_shown = { is_landed = yes has_trait = uma_trainer }
+	valid_position = { is_landed = yes has_trait = uma_trainer }
+
+	is_shown_character = {
+		scope:employee = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+			court_position_employee_shown_trigger = yes
+		}
+	}
+	valid_character = {
+		scope:employee = { is_alive = yes is_adult = yes has_trait = uma_horse_girl }
+	}
+
+	revoke_cost = { prestige = { value = 0 } }
+	salary = { gold = { value = 0 } }
+	ai_position_score = { value = 0 }
+	ai_candidate_score = { value = 0 }
+}

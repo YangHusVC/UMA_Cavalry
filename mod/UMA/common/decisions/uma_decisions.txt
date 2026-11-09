@@ -26,9 +26,64 @@
 	}
 
 	effect = {
+		uma_initialize_trainer_effect = yes
 		trigger_event = { id = uma.100 }
 	}
 
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+uma_set_teacher_focus_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	desc = uma_set_teacher_focus_decision_desc
+	selection_tooltip = uma_set_teacher_focus_decision_tooltip
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		has_trait = uma_trainer
+	}
+	is_valid_showing_failures_only = {
+		exists = court_position:uma_teacher_court_position
+	}
+	effect = { trigger_event = { id = uma.305 } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+uma_toggle_training_reports_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	desc = uma_toggle_training_reports_decision_desc
+	selection_tooltip = uma_toggle_training_reports_decision_tooltip
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		has_trait = uma_trainer
+	}
+	is_valid_showing_failures_only = { always = yes }
+	effect = {
+		if = {
+			limit = { has_character_flag = uma_training_reports_disabled }
+			remove_character_flag = uma_training_reports_disabled
+		}
+		else = { add_character_flag = uma_training_reports_disabled }
+	}
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }

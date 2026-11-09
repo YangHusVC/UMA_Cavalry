@@ -25,3 +25,18 @@ uma_factor_growth_three_star = 15
 
 uma_skill_acquisition_chance = 15
 uma_horse_bone_chance = 80
+
+# UMA-019、UMA-041—UMA-043：担当培育第一版暂定值。
+uma_initial_motivation = 70
+uma_yearly_motivation_recovery = 20
+uma_personal_training_gain = 30
+uma_personal_training_motivation_cost = 20
+uma_outing_motivation_gain = 10
+uma_outing_heart_gain = 8
+uma_rest_small_gain = 15
+uma_rest_medium_gain = 30
+uma_rest_large_gain = 50
+
+# UMA-021：教师对全部未成年马娘的年度自动训练。
+uma_teacher_base_growth = 5
+uma_teacher_focus_bonus = 15

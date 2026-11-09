@@ -10,6 +10,69 @@
 	set_variable = { name = uma_power value = $BASE$ }
 	set_variable = { name = uma_guts value = $BASE$ }
 	set_variable = { name = uma_wisdom value = $BASE$ }
+	set_variable = { name = uma_motivation value = uma_initial_motivation }
+	set_variable = { name = uma_heart value = 0 }
+}
+
+uma_initialize_trainer_effect = {
+	if = {
+		limit = { NOT = { has_trait = uma_trainer } }
+		add_trait = uma_trainer
+		set_variable = { name = uma_teacher_route_points value = 0 }
+		set_variable = { name = uma_gold_trainer_route_points value = 0 }
+		set_variable = { name = uma_horse_lover_route_points value = 0 }
+		set_variable = { name = uma_teacher_focus value = 0 }
+	}
+}
+
+uma_clamp_training_state_effect = {
+	if = {
+		limit = { var:uma_motivation > 100 }
+		set_variable = { name = uma_motivation value = 100 }
+	}
+	else_if = {
+		limit = { var:uma_motivation < 0 }
+		set_variable = { name = uma_motivation value = 0 }
+	}
+	if = {
+		limit = { var:uma_heart > 100 }
+		set_variable = { name = uma_heart value = 100 }
+	}
+}
+
+uma_teacher_yearly_training_effect = {
+	change_variable = { name = uma_speed add = uma_teacher_base_growth }
+	change_variable = { name = uma_stamina add = uma_teacher_base_growth }
+	change_variable = { name = uma_power add = uma_teacher_base_growth }
+	change_variable = { name = uma_guts add = uma_teacher_base_growth }
+	change_variable = { name = uma_wisdom add = uma_teacher_base_growth }
+
+	if = {
+		limit = { scope:uma_training_employer.var:uma_teacher_focus = 1 }
+		change_variable = { name = uma_speed add = uma_teacher_focus_bonus }
+	}
+	else_if = {
+		limit = { scope:uma_training_employer.var:uma_teacher_focus = 2 }
+		change_variable = { name = uma_stamina add = uma_teacher_focus_bonus }
+	}
+	else_if = {
+		limit = { scope:uma_training_employer.var:uma_teacher_focus = 3 }
+		change_variable = { name = uma_power add = uma_teacher_focus_bonus }
+	}
+	else_if = {
+		limit = { scope:uma_training_employer.var:uma_teacher_focus = 4 }
+		change_variable = { name = uma_guts add = uma_teacher_focus_bonus }
+	}
+	else_if = {
+		limit = { scope:uma_training_employer.var:uma_teacher_focus = 5 }
+		change_variable = { name = uma_wisdom add = uma_teacher_focus_bonus }
+	}
+
+	change_variable = { name = uma_speed add = { value = scope:uma_teacher.var:uma_speed divide = 100 } }
+	change_variable = { name = uma_stamina add = { value = scope:uma_teacher.var:uma_stamina divide = 100 } }
+	change_variable = { name = uma_power add = { value = scope:uma_teacher.var:uma_power divide = 100 } }
+	change_variable = { name = uma_guts add = { value = scope:uma_teacher.var:uma_guts divide = 100 } }
+	change_variable = { name = uma_wisdom add = { value = scope:uma_teacher.var:uma_wisdom divide = 100 } }
 }
 
 uma_apply_recruit_tier_c_effect = {

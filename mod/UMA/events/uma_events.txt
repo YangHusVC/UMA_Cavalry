@@ -346,3 +346,180 @@ uma.205 = {
 
 	option = { name = uma.205.a }
 }
+
+uma.300 = {
+	type = character_event
+	title = uma.300.title
+	desc = uma.300.desc
+	theme = education
+	left_portrait = { character = scope:uma_training_target animation = personality_rational }
+
+	immediate = { save_scope_as = uma_training_actor }
+
+	option = {
+		name = uma.300.speed
+		scope:uma_training_target = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
+			random = {
+				chance = var:uma_motivation
+				change_variable = { name = uma_speed add = uma_personal_training_gain }
+				scope:uma_training_actor = {
+					add_character_flag = { flag = uma_last_training_success days = 2 }
+					change_variable = { name = uma_teacher_route_points add = 1 }
+				}
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		trigger_event = { id = uma.301 }
+	}
+	option = {
+		name = uma.300.stamina
+		scope:uma_training_target = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
+			random = {
+				chance = var:uma_motivation
+				change_variable = { name = uma_stamina add = uma_personal_training_gain }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		trigger_event = { id = uma.301 }
+	}
+	option = {
+		name = uma.300.power
+		scope:uma_training_target = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
+			random = {
+				chance = var:uma_motivation
+				change_variable = { name = uma_power add = uma_personal_training_gain }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		trigger_event = { id = uma.301 }
+	}
+	option = {
+		name = uma.300.guts
+		scope:uma_training_target = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
+			random = {
+				chance = var:uma_motivation
+				change_variable = { name = uma_guts add = uma_personal_training_gain }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		trigger_event = { id = uma.301 }
+	}
+	option = {
+		name = uma.300.wisdom
+		scope:uma_training_target = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
+			random = {
+				chance = var:uma_motivation
+				change_variable = { name = uma_wisdom add = uma_personal_training_gain }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+			}
+			uma_clamp_training_state_effect = yes
+		}
+		trigger_event = { id = uma.301 }
+	}
+}
+
+uma.301 = {
+	type = character_event
+	title = uma.301.title
+	desc = {
+		triggered_desc = { trigger = { has_character_flag = uma_last_training_success } desc = uma.301.success }
+		triggered_desc = { trigger = { NOT = { has_character_flag = uma_last_training_success } } desc = uma.301.failure }
+	}
+	theme = education
+	left_portrait = { character = scope:uma_training_target animation = personality_rational }
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = uma_last_training_success } }
+			scope:uma_training_target = {
+				random_list = {
+					80 = { }
+					12 = { add_character_modifier = { modifier = uma_training_sleep_deprived years = 1 } }
+					8 = { add_character_modifier = { modifier = uma_training_overweight years = 1 } }
+				}
+			}
+		}
+	}
+	option = { name = uma.301.a remove_character_flag = uma_last_training_success }
+}
+
+uma.302 = {
+	type = character_event
+	title = uma.302.title
+	desc = uma.302.desc
+	theme = friendly
+	left_portrait = { character = scope:uma_training_target animation = personality_bold }
+	option = { name = uma.302.a }
+}
+
+uma.303 = {
+	type = character_event
+	title = uma.303.title
+	desc = uma.303.desc
+	theme = friendly
+	left_portrait = { character = scope:uma_training_target animation = personality_content }
+	immediate = {
+		scope:uma_training_target = {
+			random_list = {
+				55 = { change_variable = { name = uma_motivation add = uma_rest_small_gain } }
+				30 = { change_variable = { name = uma_motivation add = uma_rest_medium_gain } }
+				10 = { change_variable = { name = uma_motivation add = uma_rest_large_gain } }
+				3 = {
+					change_variable = { name = uma_motivation add = uma_rest_small_gain }
+					add_character_modifier = { modifier = uma_training_sleep_deprived years = 1 }
+				}
+				2 = {
+					change_variable = { name = uma_motivation add = uma_rest_medium_gain }
+					add_character_modifier = { modifier = uma_training_overweight years = 1 }
+				}
+			}
+			uma_clamp_training_state_effect = yes
+		}
+	}
+	option = { name = uma.303.a }
+}
+
+uma.304 = {
+	type = character_event
+	title = uma.304.title
+	desc = uma.304.desc
+	theme = education
+	left_portrait = { character = scope:uma_training_target animation = personality_rational }
+	option = { name = uma.304.a }
+}
+
+uma.305 = {
+	type = character_event
+	title = uma.305.title
+	desc = uma.305.desc
+	theme = education
+	option = { name = uma.305.balanced set_variable = { name = uma_teacher_focus value = 0 } }
+	option = { name = uma.305.speed set_variable = { name = uma_teacher_focus value = 1 } }
+	option = { name = uma.305.stamina set_variable = { name = uma_teacher_focus value = 2 } }
+	option = { name = uma.305.power set_variable = { name = uma_teacher_focus value = 3 } }
+	option = { name = uma.305.guts set_variable = { name = uma_teacher_focus value = 4 } }
+	option = { name = uma.305.wisdom set_variable = { name = uma_teacher_focus value = 5 } }
+}
+
+uma.306 = {
+	type = character_event
+	title = uma.306.title
+	desc = uma.306.desc
+	theme = education
+	left_portrait = { character = scope:uma_report_teacher animation = personality_rational }
+	option = { name = uma.306.a }
+	option = { name = uma.306.b add_character_flag = uma_training_reports_disabled }
+}

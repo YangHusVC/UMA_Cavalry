@@ -154,3 +154,102 @@ uma_select_breeding_second_interaction = {
 		}
 	}
 }
+
+uma_train_trainee_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 130
+	desc = uma_train_trainee_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no has_trait = uma_trainer }
+		scope:recipient = { has_court_position = uma_trainee_court_position }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_alive = yes
+			age >= 6
+			age < 16
+			NOT = { has_character_flag = uma_personal_training_cooldown }
+		}
+	}
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_training_target }
+		scope:actor = { trigger_event = { id = uma.300 } }
+	}
+}
+
+uma_outing_trainee_interaction = {
+	icon = make_friend
+	category = interaction_category_friendly
+	interface_priority = 125
+	desc = uma_outing_trainee_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no has_trait = uma_trainer }
+		scope:recipient = { has_court_position = uma_trainee_court_position }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_alive = yes NOT = { has_character_flag = uma_personal_training_cooldown } }
+	}
+	on_auto_accept = {
+		scope:recipient = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			change_variable = { name = uma_motivation add = uma_outing_motivation_gain }
+			change_variable = { name = uma_heart add = uma_outing_heart_gain }
+			uma_clamp_training_state_effect = yes
+			save_scope_as = uma_training_target
+		}
+		scope:actor = {
+			change_variable = { name = uma_horse_lover_route_points add = 1 }
+			trigger_event = { id = uma.302 }
+		}
+	}
+}
+
+uma_rest_trainee_interaction = {
+	icon = make_friend
+	category = interaction_category_friendly
+	interface_priority = 120
+	desc = uma_rest_trainee_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no has_trait = uma_trainer }
+		scope:recipient = { has_court_position = uma_trainee_court_position }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_alive = yes NOT = { has_character_flag = uma_personal_training_cooldown } }
+	}
+	on_auto_accept = {
+		scope:recipient = {
+			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
+			save_scope_as = uma_training_target
+		}
+		scope:actor = { trigger_event = { id = uma.303 } }
+	}
+}
+
+uma_view_training_status_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 115
+	desc = uma_view_training_status_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_trait = uma_trainer
+			exists = var:uma_gold_trainer_route_points
+		}
+		scope:recipient = { has_trait = uma_horse_girl age >= 6 age < 16 }
+	}
+	is_valid_showing_failures_only = { scope:recipient = { is_alive = yes } }
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_training_target }
+		scope:actor = { trigger_event = { id = uma.304 } }
+	}
+}
