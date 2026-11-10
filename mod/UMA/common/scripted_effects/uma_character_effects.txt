@@ -211,12 +211,43 @@ uma_refresh_human_disapproval_effect = {
 }
 
 uma_gain_teacher_training_point_effect = {
-	change_variable = { name = uma_teacher_route_points add = 1 }
-	uma_update_trainer_route_levels_effect = yes
+	uma_add_teacher_route_experience_effect = {
+		POINTS = 1
+		SON_BONUS = 1
+	}
 }
 
 uma_gain_horse_lover_point_effect = {
-	change_variable = { name = uma_horse_lover_route_points add = 1 }
+	uma_add_horse_lover_route_experience_effect = {
+		POINTS = 1
+		SON_BONUS = 1
+	}
+}
+
+uma_add_teacher_route_experience_effect = {
+	change_variable = { name = uma_teacher_route_points add = $POINTS$ }
+	if = {
+		limit = { has_character_flag = uma_training_book_son_bonus }
+		change_variable = { name = uma_teacher_route_points add = $SON_BONUS$ }
+	}
+	uma_update_trainer_route_levels_effect = yes
+}
+
+uma_add_gold_trainer_route_experience_effect = {
+	change_variable = { name = uma_gold_trainer_route_points add = $POINTS$ }
+	if = {
+		limit = { has_character_flag = uma_training_book_son_bonus }
+		change_variable = { name = uma_gold_trainer_route_points add = $SON_BONUS$ }
+	}
+	uma_update_trainer_route_levels_effect = yes
+}
+
+uma_add_horse_lover_route_experience_effect = {
+	change_variable = { name = uma_horse_lover_route_points add = $POINTS$ }
+	if = {
+		limit = { has_character_flag = uma_training_book_son_bonus }
+		change_variable = { name = uma_horse_lover_route_points add = $SON_BONUS$ }
+	}
 	uma_update_trainer_route_levels_effect = yes
 }
 
@@ -229,15 +260,30 @@ uma_graduate_trainee_effect = {
 
 	if = {
 		limit = { var:uma_graduation_total >= uma_graduation_excellent_total }
-		scope:liege = { change_variable = { name = uma_teacher_route_points add = 30 } }
+		scope:liege = {
+			uma_add_teacher_route_experience_effect = {
+				POINTS = 30
+				SON_BONUS = 15
+			}
+		}
 	}
 	else_if = {
 		limit = { var:uma_graduation_total >= uma_graduation_good_total }
-		scope:liege = { change_variable = { name = uma_teacher_route_points add = 20 } }
+		scope:liege = {
+			uma_add_teacher_route_experience_effect = {
+				POINTS = 20
+				SON_BONUS = 10
+			}
+		}
 	}
-	else = { scope:liege = { change_variable = { name = uma_teacher_route_points add = 10 } } }
-
-	scope:liege = { uma_update_trainer_route_levels_effect = yes }
+	else = {
+		scope:liege = {
+			uma_add_teacher_route_experience_effect = {
+				POINTS = 10
+				SON_BONUS = 5
+			}
+		}
+	}
 }
 
 uma_sync_trainee_story_effect = {

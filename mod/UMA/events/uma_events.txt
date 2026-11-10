@@ -345,8 +345,10 @@ uma.205 = {
 
 		if = {
 			limit = { has_trait = uma_trainer }
-			change_variable = { name = uma_horse_lover_route_points add = 8 }
-			uma_update_trainer_route_levels_effect = yes
+			uma_add_horse_lover_route_experience_effect = {
+				POINTS = 8
+				SON_BONUS = 4
+			}
 		}
 	}
 
@@ -629,8 +631,10 @@ uma.309 = {
 			copy_reason = lover
 			target = scope:uma_story_trainee
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 15 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_horse_lover_route_experience_effect = {
+			POINTS = 15
+			SON_BONUS = 8
+		}
 	}
 	option = {
 		name = uma.309.lover
@@ -645,8 +649,10 @@ uma.309 = {
 			reason = lover_encouraged
 			target = scope:uma_story_trainee
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 10 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_horse_lover_route_experience_effect = {
+			POINTS = 10
+			SON_BONUS = 5
+		}
 	}
 	option = {
 		name = uma.309.friend
@@ -661,8 +667,10 @@ uma.309 = {
 			reason = friend_common_ground
 			target = scope:uma_story_trainee
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 5 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_horse_lover_route_experience_effect = {
+			POINTS = 5
+			SON_BONUS = 3
+		}
 	}
 	option = {
 		name = uma.309.early
@@ -767,8 +775,10 @@ uma.321 = {
 			else = { change_variable = { name = uma_wisdom add = 20 } }
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_teacher_route_points add = 3 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_teacher_route_experience_effect = {
+			POINTS = 3
+			SON_BONUS = 2
+		}
 	}
 	option = {
 		name = uma.321.recover
@@ -777,8 +787,10 @@ uma.321 = {
 			change_variable = { name = uma_heart add = 5 }
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 3 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_horse_lover_route_experience_effect = {
+			POINTS = 3
+			SON_BONUS = 2
+		}
 	}
 }
 
@@ -823,8 +835,10 @@ uma.322 = {
 			remove_variable = uma_summer_training_focus
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_teacher_route_points add = 5 }
-		uma_update_trainer_route_levels_effect = yes
+		uma_add_teacher_route_experience_effect = {
+			POINTS = 5
+			SON_BONUS = 3
+		}
 	}
 }
 
@@ -862,7 +876,10 @@ uma.331 = {
 		name = uma.331.a
 		if = {
 			limit = { scope:uma_date_event_target = { var:uma_date_approach = 3 } }
-			change_variable = { name = uma_teacher_route_points add = 2 }
+			uma_add_teacher_route_experience_effect = {
+				POINTS = 2
+				SON_BONUS = 1
+			}
 		}
 		scope:uma_date_event_target = {
 			add_opinion = {
@@ -890,7 +907,80 @@ uma.331 = {
 			remove_variable = uma_date_approach
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 5 }
+		uma_add_horse_lover_route_experience_effect = {
+			POINTS = 5
+			SON_BONUS = 3
+		}
+	}
+}
+
+uma.340 = {
+	type = character_event
+	title = uma.340.title
+	desc = {
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 1 } desc = uma.340.tip.1 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 2 } desc = uma.340.tip.2 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 3 } desc = uma.340.tip.3 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 4 } desc = uma.340.tip.4 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 5 } desc = uma.340.tip.5 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 6 } desc = uma.340.tip.6 }
+	}
+	theme = education
+	immediate = {
+		random_list = {
+			1 = { set_variable = { name = uma_training_manual_tip value = 1 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 2 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 3 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 4 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 5 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 6 } }
+		}
+	}
+	option = { name = uma.340.a remove_variable = uma_training_manual_tip }
+}
+
+uma.341 = {
+	type = character_event
+	title = uma.341.title
+	desc = uma.341.desc
+	theme = education
+	left_portrait = root
+	option = { name = uma.341.a }
+}
+
+uma.342 = {
+	type = character_event
+	title = uma.342.title
+	desc = {
+		desc = uma.342.desc
+		triggered_desc = {
+			trigger = {
+				is_male = yes
+				any_parent = { this = scope:uma_training_book_author }
+			}
+			desc = uma.342.desc.son
+		}
+	}
+	theme = education
+	left_portrait = { character = scope:uma_training_book_author animation = personality_rational }
+	option = {
+		name = uma.342.a
+		if = {
+			limit = {
+				is_male = yes
+				any_parent = { this = scope:uma_training_book_author }
+			}
+			change_variable = { name = uma_teacher_route_points add = 20 }
+			change_variable = { name = uma_gold_trainer_route_points add = 20 }
+			change_variable = { name = uma_horse_lover_route_points add = 20 }
+			add_character_flag = uma_training_book_son_bonus
+			add_character_modifier = { modifier = uma_training_book_son_insight }
+		}
+		else = {
+			change_variable = { name = uma_teacher_route_points add = 10 }
+			change_variable = { name = uma_gold_trainer_route_points add = 10 }
+			change_variable = { name = uma_horse_lover_route_points add = 10 }
+		}
 		uma_update_trainer_route_levels_effect = yes
 	}
 }

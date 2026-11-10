@@ -20,6 +20,16 @@ uma_horse_bone_artifact_modifier = {
 	heavy_cavalry_damage_mult = 0.05
 }
 
+uma_training_book_artifact_modifier = {
+	learning = 2
+	monthly_prestige = 0.2
+}
+
+uma_training_book_son_insight = {
+	icon = learning_positive
+	learning = 1
+}
+
 uma_training_sleep_deprived = {
 	icon = health_negative
 	health = -0.25
