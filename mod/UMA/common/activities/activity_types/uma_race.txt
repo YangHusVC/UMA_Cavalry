@@ -1,0 +1,109 @@
+﻿activity_uma_race = {
+	is_shown = {
+		is_ai = no
+		has_trait = uma_trainer
+		exists = court_position:uma_racehorse_court_position
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_uma_race }
+		is_available = yes
+		gold >= uma_race_activity_cost
+		exists = court_position:uma_racehorse_court_position
+	}
+
+	is_valid = {
+		scope:host = {
+			is_alive = yes
+			is_imprisoned = no
+			is_incapable = no
+			exists = court_position:uma_racehorse_court_position
+		}
+		scope:activity.special_guest:uma_racehorse = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+			has_court_position = uma_racehorse_court_position
+			employer = scope:host
+		}
+	}
+
+	province_filter = capital
+	ai_province_filter = capital
+	max_province_icons = 1
+	allow_zero_guest_invites = yes
+	open_invite = yes
+	province_description = { desc = activity_uma_race_province_desc }
+	province_score = { value = 100 }
+
+	cost = { gold = { value = uma_race_activity_cost } }
+	ui_predicted_cost = { gold = { value = uma_race_activity_cost } }
+	cooldown = { years = 2 }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_chariot_race.dds"
+
+	phases = {
+		tournament_phase_horse_race = {
+			is_predefined = yes
+			location_source = pickable
+			ai_will_do = { value = 100 }
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 4 } }
+					scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
+					scope:host = {
+						trigger_event = uma.350
+						trigger_event = { id = uma.351 weeks = 2 }
+					}
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
+					scope:host = { trigger_event = uma.352 }
+				}
+			}
+		}
+	}
+
+	max_guests = 20
+	reserved_guest_slots = 1
+	host_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	guest_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	can_be_activity_guest = {
+		OR = {
+			has_trait = uma_trainer
+			has_court_position = uma_racehorse_court_position
+		}
+	}
+	guest_join_chance = {
+		base = 75
+		modifier = {
+			add = 25
+			has_court_position = uma_racehorse_court_position
+		}
+	}
+
+	special_guests = {
+		uma_racehorse = {
+			is_required = yes
+			can_pick = {
+				employer = scope:host
+				is_alive = yes
+				is_adult = yes
+				has_trait = uma_horse_girl
+				has_court_position = uma_racehorse_court_position
+			}
+			ai_will_do = { value = 100 }
+		}
+	}
+
+	ai_will_do = { value = 0 }
+}

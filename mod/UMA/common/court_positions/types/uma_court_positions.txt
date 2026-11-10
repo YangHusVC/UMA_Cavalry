@@ -163,3 +163,48 @@ uma_teacher_court_position = {
 	ai_position_score = { value = 0 }
 	ai_candidate_score = { value = 0 }
 }
+
+uma_racehorse_court_position = {
+	sort_order = 178
+	max_available_positions = 1
+	minimum_rank = county
+	skill = prowess
+
+	court_position_asset = {
+		animation = knight
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+	}
+
+	opinion = { value = 10 }
+	aptitude_level_breakpoints = { 20 40 60 80 }
+	aptitude = {
+		value = 10
+		add = { value = prowess multiply = 2 max = 50 desc = court_position_skill_prowess }
+		add = { value = diplomacy max = 25 desc = court_position_skill_diplomacy }
+		add = { value = learning max = 25 desc = court_position_skill_learning }
+	}
+
+	is_shown = { is_landed = yes has_trait = uma_trainer }
+	valid_position = { is_landed = yes has_trait = uma_trainer }
+
+	is_shown_character = {
+		scope:employee = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+			court_position_employee_shown_trigger = yes
+		}
+	}
+	valid_character = {
+		scope:employee = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+		}
+	}
+
+	revoke_cost = { prestige = { value = 0 } }
+	salary = { gold = { value = 0 } }
+	ai_position_score = { value = 0 }
+	ai_candidate_score = { value = 0 }
+}

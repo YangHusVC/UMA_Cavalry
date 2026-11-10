@@ -953,3 +953,135 @@ uma.342 = {
 		uma_update_trainer_route_levels_effect = yes
 	}
 }
+
+uma.350 = {
+	type = character_event
+	title = uma.350.title
+	desc = uma.350.desc
+	theme = martial
+	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
+
+	option = {
+		name = uma.350.c
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 1 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_c }
+		}
+	}
+	option = {
+		name = uma.350.b
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 2 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_b }
+		}
+	}
+	option = {
+		name = uma.350.a
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 3 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_a }
+		}
+	}
+	option = {
+		name = uma.350.s
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+		}
+	}
+}
+
+uma.351 = {
+	type = character_event
+	title = uma.351.title
+	desc = {
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 3 } } desc = uma.351.leading }
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 2 } } desc = uma.351.contending }
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 1 } } desc = uma.351.trailing }
+	}
+	theme = martial
+	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
+	immediate = {
+		scope:uma_racehorse = {
+			uma_calculate_race_score_effect = yes
+			if = {
+				limit = { var:uma_race_score >= { value = var:uma_race_target_score add = 200 } }
+				set_variable = { name = uma_race_report_state value = 3 }
+			}
+			else_if = {
+				limit = { var:uma_race_score >= { value = var:uma_race_target_score subtract = 200 } }
+				set_variable = { name = uma_race_report_state value = 2 }
+			}
+			else = { set_variable = { name = uma_race_report_state value = 1 } }
+		}
+	}
+	option = { name = uma.351.a }
+}
+
+uma.352 = {
+	type = character_event
+	title = uma.352.title
+	desc = {
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 1 } } desc = uma.352.first }
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 2 } } desc = uma.352.second }
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 3 } } desc = uma.352.third }
+		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 4 } } desc = uma.352.fourth }
+	}
+	theme = martial
+	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
+	immediate = {
+		scope:uma_racehorse = {
+			uma_calculate_race_score_effect = yes
+			if = {
+				limit = { var:uma_race_score >= { value = var:uma_race_target_score add = 300 } }
+				set_variable = { name = uma_race_rank value = 1 }
+			}
+			else_if = {
+				limit = { var:uma_race_score >= var:uma_race_target_score }
+				set_variable = { name = uma_race_rank value = 2 }
+			}
+			else_if = {
+				limit = { var:uma_race_score >= { value = var:uma_race_target_score subtract = 300 } }
+				set_variable = { name = uma_race_rank value = 3 }
+			}
+			else = { set_variable = { name = uma_race_rank value = 4 } }
+		}
+	}
+	option = {
+		name = uma.352.a
+		if = {
+			limit = { scope:uma_racehorse = { var:uma_race_rank = 1 } }
+			add_gold = 150
+			add_prestige = 200
+			uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
+			scope:uma_racehorse = {
+				change_variable = { name = uma_speed add = 15 }
+				change_variable = { name = uma_stamina add = 15 }
+				change_variable = { name = uma_power add = 15 }
+				change_variable = { name = uma_guts add = 15 }
+				change_variable = { name = uma_wisdom add = 15 }
+			}
+		}
+		else_if = {
+			limit = { scope:uma_racehorse = { var:uma_race_rank = 2 } }
+			add_gold = 50
+			add_prestige = 100
+			uma_add_gold_trainer_route_experience_effect = { POINTS = 8 }
+		}
+		else_if = {
+			limit = { scope:uma_racehorse = { var:uma_race_rank = 3 } }
+			add_prestige = 50
+			uma_add_gold_trainer_route_experience_effect = { POINTS = 4 }
+		}
+		else = {
+			uma_add_gold_trainer_route_experience_effect = { POINTS = 1 }
+		}
+		scope:uma_racehorse = {
+			remove_variable = uma_race_grade
+			remove_variable = uma_race_target_score
+			remove_variable = uma_race_score
+			remove_variable = uma_race_report_state
+			remove_variable = uma_race_rank
+		}
+	}
+}

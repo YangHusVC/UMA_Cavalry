@@ -831,3 +831,34 @@ uma_lifespan_birthday_effect = {
 		random = { chance = 70 death = { death_reason = death_uma_short_lifespan } }
 	}
 }
+
+uma_calculate_race_score_effect = {
+	set_variable = { name = uma_race_score value = var:uma_speed }
+	change_variable = { name = uma_race_score add = var:uma_speed }
+	change_variable = { name = uma_race_score add = var:uma_speed }
+	change_variable = { name = uma_race_score add = var:uma_stamina }
+	change_variable = { name = uma_race_score add = var:uma_stamina }
+	change_variable = { name = uma_race_score add = var:uma_power }
+	change_variable = { name = uma_race_score add = var:uma_power }
+	change_variable = { name = uma_race_score add = var:uma_guts }
+	change_variable = { name = uma_race_score add = var:uma_wisdom }
+	if = {
+		limit = { has_trait = uma_race_skill_acceleration }
+		change_variable = { name = uma_race_score add = 150 }
+	}
+	if = {
+		limit = { has_trait = uma_race_skill_pace }
+		change_variable = { name = uma_race_score add = 150 }
+	}
+	if = {
+		limit = { has_trait = uma_race_skill_finisher }
+		change_variable = { name = uma_race_score add = 150 }
+	}
+	random_list = {
+		10 = { change_variable = { name = uma_race_score subtract = 200 } }
+		20 = { change_variable = { name = uma_race_score subtract = 100 } }
+		40 = { }
+		20 = { change_variable = { name = uma_race_score add = 100 } }
+		10 = { change_variable = { name = uma_race_score add = 200 } }
+	}
+}
