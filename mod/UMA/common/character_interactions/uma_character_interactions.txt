@@ -198,12 +198,18 @@ uma_outing_trainee_interaction = {
 		scope:recipient = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation add = uma_outing_motivation_gain }
-			change_variable = { name = uma_heart add = uma_outing_heart_gain }
+			change_variable = {
+				name = uma_heart
+				add = {
+					value = uma_outing_heart_gain
+					add = { value = scope:actor.var:uma_horse_lover_route_level multiply = 2 }
+				}
+			}
 			uma_clamp_training_state_effect = yes
 			save_scope_as = uma_training_target
 		}
 		scope:actor = {
-			change_variable = { name = uma_horse_lover_route_points add = 1 }
+			uma_gain_horse_lover_point_effect = yes
 			trigger_event = { id = uma.302 }
 		}
 	}

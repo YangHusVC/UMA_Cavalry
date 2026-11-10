@@ -362,11 +362,15 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = var:uma_motivation
+				chance = {
+					value = var:uma_motivation
+					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+				}
 				change_variable = { name = uma_speed add = uma_personal_training_gain }
 				scope:uma_training_actor = {
 					add_character_flag = { flag = uma_last_training_success days = 2 }
-					change_variable = { name = uma_teacher_route_points add = 1 }
+					uma_gain_teacher_training_point_effect = yes
 				}
 			}
 			uma_clamp_training_state_effect = yes
@@ -379,9 +383,13 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = var:uma_motivation
+				chance = {
+					value = var:uma_motivation
+					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+				}
 				change_variable = { name = uma_stamina add = uma_personal_training_gain }
-				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
 			uma_clamp_training_state_effect = yes
 		}
@@ -393,9 +401,13 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = var:uma_motivation
+				chance = {
+					value = var:uma_motivation
+					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+				}
 				change_variable = { name = uma_power add = uma_personal_training_gain }
-				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
 			uma_clamp_training_state_effect = yes
 		}
@@ -407,9 +419,13 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = var:uma_motivation
+				chance = {
+					value = var:uma_motivation
+					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+				}
 				change_variable = { name = uma_guts add = uma_personal_training_gain }
-				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
 			uma_clamp_training_state_effect = yes
 		}
@@ -421,9 +437,13 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = var:uma_motivation
+				chance = {
+					value = var:uma_motivation
+					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+				}
 				change_variable = { name = uma_wisdom add = uma_personal_training_gain }
-				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } change_variable = { name = uma_teacher_route_points add = 1 } }
+				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
 			uma_clamp_training_state_effect = yes
 		}
@@ -553,7 +573,7 @@ uma.308 = {
 			}
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_teacher_route_points add = 1 }
+		uma_gain_teacher_training_point_effect = yes
 	}
 	option = {
 		name = uma.308.listen
@@ -562,7 +582,7 @@ uma.308 = {
 			change_variable = { name = uma_heart add = 5 }
 			uma_clamp_training_state_effect = yes
 		}
-		change_variable = { name = uma_horse_lover_route_points add = 1 }
+		uma_gain_horse_lover_point_effect = yes
 	}
 	option = { name = uma.308.routine }
 }
@@ -588,5 +608,88 @@ uma.309 = {
 	}
 	theme = education
 	left_portrait = { character = scope:uma_story_trainee animation = personality_bold }
+
+	option = {
+		name = uma.309.soulmate
+		trigger = {
+			scope:uma_story_trainee = {
+				NOT = { has_character_flag = uma_heart_maxed_before_adult }
+				var:uma_heart >= 90
+			}
+			can_set_relation_soulmate_trigger = { CHARACTER = scope:uma_story_trainee }
+		}
+		set_relation_soulmate = {
+			reason = soulmate_gifting_flowers
+			copy_reason = lover
+			target = scope:uma_story_trainee
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 15 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+	option = {
+		name = uma.309.lover
+		trigger = {
+			scope:uma_story_trainee = {
+				NOT = { has_character_flag = uma_heart_maxed_before_adult }
+				var:uma_heart >= 70
+			}
+			can_set_relation_lover_trigger = { CHARACTER = scope:uma_story_trainee }
+		}
+		set_relation_lover = {
+			reason = lover_encouraged
+			target = scope:uma_story_trainee
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 10 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+	option = {
+		name = uma.309.friend
+		trigger = {
+			scope:uma_story_trainee = {
+				NOT = { has_character_flag = uma_heart_maxed_before_adult }
+				var:uma_heart >= 40
+			}
+			can_set_relation_friend_trigger = { CHARACTER = scope:uma_story_trainee }
+		}
+		set_relation_friend = {
+			reason = friend_common_ground
+			target = scope:uma_story_trainee
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 5 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+	option = {
+		name = uma.309.early
+		trigger = { scope:uma_story_trainee = { has_character_flag = uma_heart_maxed_before_adult } }
+	}
 	option = { name = uma.309.a }
+}
+
+uma.310 = {
+	type = character_event
+	title = uma.310.title
+	desc = uma.310.desc
+	theme = mental_break
+	left_portrait = { character = scope:uma_early_heart_trainee animation = personality_sad }
+
+	option = {
+		name = uma.310.distance
+		scope:uma_early_heart_trainee = {
+			set_variable = { name = uma_heart value = 50 }
+			change_variable = { name = uma_motivation subtract = 20 }
+			add_character_modifier = { modifier = uma_early_heart_crisis years = 2 }
+			uma_clamp_training_state_effect = yes
+		}
+	}
+	option = {
+		name = uma.310.guidance
+		trigger = { gold >= 100 }
+		add_gold = { value = 100 multiply = -1 }
+		scope:uma_early_heart_trainee = {
+			set_variable = { name = uma_heart value = 60 }
+			change_variable = { name = uma_motivation subtract = 10 }
+			add_character_modifier = { modifier = uma_early_heart_crisis years = 1 }
+			uma_clamp_training_state_effect = yes
+		}
+	}
 }

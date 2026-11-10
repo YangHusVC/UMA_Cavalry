@@ -111,8 +111,8 @@ uma_trainee_court_position = {
 				scope:liege = { is_ai = no has_trait = uma_trainer }
 			}
 			save_scope_as = uma_story_trainee
+			uma_graduate_trainee_effect = yes
 			scope:liege = {
-				change_variable = { name = uma_teacher_route_points add = 10 }
 				trigger_event = { id = uma.309 }
 			}
 		}

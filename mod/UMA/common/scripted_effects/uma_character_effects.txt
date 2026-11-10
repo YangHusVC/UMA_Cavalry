@@ -22,6 +22,9 @@ uma_initialize_trainer_effect = {
 		set_variable = { name = uma_gold_trainer_route_points value = 0 }
 		set_variable = { name = uma_horse_lover_route_points value = 0 }
 		set_variable = { name = uma_teacher_focus value = 0 }
+		set_variable = { name = uma_teacher_route_level value = 0 }
+		set_variable = { name = uma_gold_trainer_route_level value = 0 }
+		set_variable = { name = uma_horse_lover_route_level value = 0 }
 	}
 }
 
@@ -39,10 +42,121 @@ uma_clamp_training_state_effect = {
 		set_variable = { name = uma_heart value = 100 }
 	}
 	if = {
-		limit = { age < 16 var:uma_heart >= 100 }
+		limit = {
+			age < 16
+			var:uma_heart >= 100
+			NOT = { has_character_flag = uma_heart_maxed_before_adult }
+		}
 		add_character_flag = uma_heart_maxed_before_adult
+		if = {
+			limit = { exists = employer employer = { is_ai = no } }
+			save_scope_as = uma_early_heart_trainee
+			employer = { trigger_event = { id = uma.310 } }
+		}
 	}
 	uma_sync_trainee_story_effect = yes
+}
+
+uma_update_trainer_route_levels_effect = {
+	remove_character_modifier = uma_teacher_route_level_1
+	remove_character_modifier = uma_teacher_route_level_2
+	remove_character_modifier = uma_teacher_route_level_3
+	remove_character_modifier = uma_gold_trainer_route_level_1
+	remove_character_modifier = uma_gold_trainer_route_level_2
+	remove_character_modifier = uma_gold_trainer_route_level_3
+	remove_character_modifier = uma_horse_lover_route_level_1
+	remove_character_modifier = uma_horse_lover_route_level_2
+	remove_character_modifier = uma_horse_lover_route_level_3
+
+	if = {
+		limit = { var:uma_teacher_route_points >= uma_route_level_3_threshold }
+		set_variable = { name = uma_teacher_route_level value = 3 }
+		add_character_modifier = uma_teacher_route_level_3
+	}
+	else_if = {
+		limit = { var:uma_teacher_route_points >= uma_route_level_2_threshold }
+		set_variable = { name = uma_teacher_route_level value = 2 }
+		add_character_modifier = uma_teacher_route_level_2
+	}
+	else_if = {
+		limit = { var:uma_teacher_route_points >= uma_route_level_1_threshold }
+		set_variable = { name = uma_teacher_route_level value = 1 }
+		add_character_modifier = uma_teacher_route_level_1
+	}
+	else = { set_variable = { name = uma_teacher_route_level value = 0 } }
+
+	if = {
+		limit = { var:uma_gold_trainer_route_points >= uma_route_level_3_threshold }
+		set_variable = { name = uma_gold_trainer_route_level value = 3 }
+	}
+	else_if = {
+		limit = { var:uma_gold_trainer_route_points >= uma_route_level_2_threshold }
+		set_variable = { name = uma_gold_trainer_route_level value = 2 }
+	}
+	else_if = {
+		limit = { var:uma_gold_trainer_route_points >= uma_route_level_1_threshold }
+		set_variable = { name = uma_gold_trainer_route_level value = 1 }
+	}
+	else = { set_variable = { name = uma_gold_trainer_route_level value = 0 } }
+	if = {
+		limit = { var:uma_gold_trainer_route_level = 3 }
+		add_character_modifier = uma_gold_trainer_route_level_3
+	}
+	else_if = {
+		limit = { var:uma_gold_trainer_route_level = 2 }
+		add_character_modifier = uma_gold_trainer_route_level_2
+	}
+	else_if = {
+		limit = { var:uma_gold_trainer_route_level = 1 }
+		add_character_modifier = uma_gold_trainer_route_level_1
+	}
+
+	if = {
+		limit = { var:uma_horse_lover_route_points >= uma_route_level_3_threshold }
+		set_variable = { name = uma_horse_lover_route_level value = 3 }
+		add_character_modifier = uma_horse_lover_route_level_3
+	}
+	else_if = {
+		limit = { var:uma_horse_lover_route_points >= uma_route_level_2_threshold }
+		set_variable = { name = uma_horse_lover_route_level value = 2 }
+		add_character_modifier = uma_horse_lover_route_level_2
+	}
+	else_if = {
+		limit = { var:uma_horse_lover_route_points >= uma_route_level_1_threshold }
+		set_variable = { name = uma_horse_lover_route_level value = 1 }
+		add_character_modifier = uma_horse_lover_route_level_1
+	}
+	else = { set_variable = { name = uma_horse_lover_route_level value = 0 } }
+}
+
+uma_gain_teacher_training_point_effect = {
+	change_variable = { name = uma_teacher_route_points add = 1 }
+	uma_update_trainer_route_levels_effect = yes
+}
+
+uma_gain_horse_lover_point_effect = {
+	change_variable = { name = uma_horse_lover_route_points add = 1 }
+	uma_update_trainer_route_levels_effect = yes
+}
+
+uma_graduate_trainee_effect = {
+	set_variable = { name = uma_graduation_total value = var:uma_speed }
+	change_variable = { name = uma_graduation_total add = var:uma_stamina }
+	change_variable = { name = uma_graduation_total add = var:uma_power }
+	change_variable = { name = uma_graduation_total add = var:uma_guts }
+	change_variable = { name = uma_graduation_total add = var:uma_wisdom }
+
+	if = {
+		limit = { var:uma_graduation_total >= uma_graduation_excellent_total }
+		scope:liege = { change_variable = { name = uma_teacher_route_points add = 30 } }
+	}
+	else_if = {
+		limit = { var:uma_graduation_total >= uma_graduation_good_total }
+		scope:liege = { change_variable = { name = uma_teacher_route_points add = 20 } }
+	}
+	else = { scope:liege = { change_variable = { name = uma_teacher_route_points add = 10 } } }
+
+	scope:liege = { uma_update_trainer_route_levels_effect = yes }
 }
 
 uma_sync_trainee_story_effect = {

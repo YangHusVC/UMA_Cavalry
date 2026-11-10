@@ -32,3 +32,20 @@ uma_training_overweight = {
 	prowess = -2
 	diplomacy = -1
 }
+
+uma_early_heart_crisis = {
+	icon = stress_level_2
+	stress_gain_mult = 0.2
+	learning = -2
+	diplomacy = -1
+}
+
+uma_teacher_route_level_1 = { icon = learning_positive learning = 1 }
+uma_teacher_route_level_2 = { icon = learning_positive learning = 2 }
+uma_teacher_route_level_3 = { icon = learning_positive learning = 3 }
+uma_gold_trainer_route_level_1 = { icon = prestige_positive monthly_prestige = 0.1 }
+uma_gold_trainer_route_level_2 = { icon = prestige_positive monthly_prestige = 0.2 }
+uma_gold_trainer_route_level_3 = { icon = prestige_positive monthly_prestige = 0.3 }
+uma_horse_lover_route_level_1 = { icon = diplomacy_positive diplomacy = 1 }
+uma_horse_lover_route_level_2 = { icon = diplomacy_positive diplomacy = 2 }
+uma_horse_lover_route_level_3 = { icon = diplomacy_positive diplomacy = 3 }

@@ -40,3 +40,10 @@ uma_rest_large_gain = 50
 # UMA-021：教师对全部未成年马娘的年度自动训练。
 uma_teacher_base_growth = 5
 uma_teacher_focus_bonus = 15
+
+# UMA-034—UMA-037：三路线等级与毕业结算暂定值。
+uma_route_level_1_threshold = 25
+uma_route_level_2_threshold = 75
+uma_route_level_3_threshold = 150
+uma_graduation_good_total = 1200
+uma_graduation_excellent_total = 1800
