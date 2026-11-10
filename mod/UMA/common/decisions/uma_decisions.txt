@@ -227,18 +227,52 @@ uma_write_training_book_decision = {
 	effect = {
 		add_gold = { value = 100 multiply = -1 }
 		add_character_flag = uma_authored_training_book
-		create_artifact = {
-			name = uma_training_book_name
-			description = uma_training_book_description
-			type = journal
-			visuals = book
-			wealth = 40
-			quality = 40
-			modifier = uma_training_book_artifact_modifier
-			save_scope_as = uma_new_training_book
+		if = {
+			limit = {
+				OR = {
+					var:uma_teacher_route_level >= 5
+					var:uma_gold_trainer_route_level >= 5
+					var:uma_horse_lover_route_level >= 5
+				}
+			}
+			create_artifact = {
+				name = uma_training_book_name
+				description = uma_training_book_description
+				type = journal
+				visuals = book
+				wealth = 100
+				quality = 100
+				modifier = uma_training_book_artifact_modifier_5
+			}
 		}
-		scope:uma_new_training_book = {
-			set_variable = { name = uma_training_book_author value = root }
+		else_if = {
+			limit = {
+				OR = {
+					var:uma_teacher_route_level >= 4
+					var:uma_gold_trainer_route_level >= 4
+					var:uma_horse_lover_route_level >= 4
+				}
+			}
+			create_artifact = {
+				name = uma_training_book_name
+				description = uma_training_book_description
+				type = journal
+				visuals = book
+				wealth = 70
+				quality = 70
+				modifier = uma_training_book_artifact_modifier_4
+			}
+		}
+		else = {
+			create_artifact = {
+				name = uma_training_book_name
+				description = uma_training_book_description
+				type = journal
+				visuals = book
+				wealth = 40
+				quality = 40
+				modifier = uma_training_book_artifact_modifier
+			}
 		}
 		trigger_event = uma.341
 	}
@@ -263,13 +297,24 @@ uma_study_training_diary_decision = {
 	is_valid_showing_failures_only = {
 		is_available = yes
 		NOT = { has_character_flag = uma_studied_training_diary }
-		any_character_artifact = { has_artifact_modifier = uma_training_book_artifact_modifier }
+		any_character_artifact = {
+			OR = {
+				has_artifact_modifier = uma_training_book_artifact_modifier
+				has_artifact_modifier = uma_training_book_artifact_modifier_4
+				has_artifact_modifier = uma_training_book_artifact_modifier_5
+			}
+		}
 	}
 	effect = {
 		random_character_artifact = {
-			limit = { has_artifact_modifier = uma_training_book_artifact_modifier }
+			limit = {
+				OR = {
+					has_artifact_modifier = uma_training_book_artifact_modifier
+					has_artifact_modifier = uma_training_book_artifact_modifier_4
+					has_artifact_modifier = uma_training_book_artifact_modifier_5
+				}
+			}
 			save_scope_as = uma_studied_training_book
-			var:uma_training_book_author = { save_scope_as = uma_training_book_author }
 		}
 		add_character_flag = uma_studied_training_diary
 		trigger_event = uma.342

@@ -25,9 +25,14 @@ uma_training_book_artifact_modifier = {
 	monthly_prestige = 0.2
 }
 
-uma_training_book_son_insight = {
-	icon = learning_positive
-	learning = 1
+uma_training_book_artifact_modifier_4 = {
+	learning = 3
+	monthly_prestige = 0.3
+}
+
+uma_training_book_artifact_modifier_5 = {
+	learning = 4
+	monthly_prestige = 0.5
 }
 
 uma_training_sleep_deprived = {
@@ -53,9 +58,15 @@ uma_early_heart_crisis = {
 uma_teacher_route_level_1 = { icon = learning_positive learning = 1 }
 uma_teacher_route_level_2 = { icon = learning_positive learning = 2 }
 uma_teacher_route_level_3 = { icon = learning_positive learning = 3 }
+uma_teacher_route_level_4 = { icon = learning_positive learning = 4 }
+uma_teacher_route_level_5 = { icon = learning_positive learning = 5 }
 uma_gold_trainer_route_level_1 = { icon = prestige_positive monthly_prestige = 0.1 }
 uma_gold_trainer_route_level_2 = { icon = prestige_positive monthly_prestige = 0.2 }
 uma_gold_trainer_route_level_3 = { icon = prestige_positive monthly_prestige = 0.3 }
+uma_gold_trainer_route_level_4 = { icon = prestige_positive monthly_prestige = 0.4 }
+uma_gold_trainer_route_level_5 = { icon = prestige_positive monthly_prestige = 0.5 }
 uma_horse_lover_route_level_1 = { icon = diplomacy_positive diplomacy = 1 }
 uma_horse_lover_route_level_2 = { icon = diplomacy_positive diplomacy = 2 }
 uma_horse_lover_route_level_3 = { icon = diplomacy_positive diplomacy = 3 }
+uma_horse_lover_route_level_4 = { icon = diplomacy_positive diplomacy = 4 }
+uma_horse_lover_route_level_5 = { icon = diplomacy_positive diplomacy = 5 }

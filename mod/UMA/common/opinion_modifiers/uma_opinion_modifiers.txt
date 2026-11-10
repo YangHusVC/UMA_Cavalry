@@ -18,3 +18,13 @@ uma_horse_lover_human_disapproval_3 = {
 	opinion = -15
 	years = 2
 }
+
+uma_horse_lover_human_disapproval_4 = {
+	opinion = -20
+	years = 2
+}
+
+uma_horse_lover_human_disapproval_5 = {
+	opinion = -25
+	years = 2
+}
