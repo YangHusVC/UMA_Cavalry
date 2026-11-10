@@ -1,0 +1,5 @@
+﻿uma_shared_date_opinion = {
+	opinion = 15
+	years = 3
+	decaying = yes
+}

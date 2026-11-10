@@ -821,3 +821,70 @@ uma.322 = {
 		uma_update_trainer_route_levels_effect = yes
 	}
 }
+
+uma.330 = {
+	type = character_event
+	title = uma.330.title
+	desc = uma.330.desc
+	theme = education
+	trigger = { exists = scope:uma_date_event_target }
+	left_portrait = { character = scope:uma_date_event_target animation = personality_honorable }
+
+	option = {
+		name = uma.330.talk
+		scope:uma_date_event_target = { set_variable = { name = uma_date_approach value = 1 } }
+	}
+	option = {
+		name = uma.330.picnic
+		scope:uma_date_event_target = { set_variable = { name = uma_date_approach value = 2 } }
+	}
+	option = {
+		name = uma.330.training
+		scope:uma_date_event_target = { set_variable = { name = uma_date_approach value = 3 } }
+	}
+}
+
+uma.331 = {
+	type = character_event
+	title = uma.331.title
+	desc = uma.331.desc
+	theme = education
+	trigger = { exists = scope:uma_date_event_target }
+	left_portrait = { character = scope:uma_date_event_target animation = personality_happy }
+
+	option = {
+		name = uma.331.a
+		if = {
+			limit = { scope:uma_date_event_target = { var:uma_date_approach = 3 } }
+			change_variable = { name = uma_teacher_route_points add = 2 }
+		}
+		scope:uma_date_event_target = {
+			add_opinion = {
+				modifier = uma_shared_date_opinion
+				target = root
+			}
+			change_variable = { name = uma_heart add = uma_date_heart_gain }
+			if = {
+				limit = { var:uma_date_approach = 1 }
+				change_variable = { name = uma_heart add = 5 }
+			}
+			else_if = {
+				limit = { var:uma_date_approach = 2 }
+				change_variable = { name = uma_motivation add = 15 }
+			}
+			else = {
+				random_list = {
+					20 = { change_variable = { name = uma_speed add = 15 } }
+					20 = { change_variable = { name = uma_stamina add = 15 } }
+					20 = { change_variable = { name = uma_power add = 15 } }
+					20 = { change_variable = { name = uma_guts add = 15 } }
+					20 = { change_variable = { name = uma_wisdom add = 15 } }
+				}
+			}
+			remove_variable = uma_date_approach
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 5 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+}

@@ -1,0 +1,113 @@
+﻿activity_uma_date = {
+	is_shown = {
+		is_ai = no
+		has_trait = uma_trainer
+		OR = {
+			exists = court_position:uma_trainee_court_position
+			exists = court_position:uma_teacher_court_position
+			exists = court_position:uma_breeding_mare_court_position
+		}
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_uma_date }
+		is_available = yes
+		gold >= uma_date_activity_cost
+		OR = {
+			exists = court_position:uma_trainee_court_position
+			exists = court_position:uma_teacher_court_position
+			exists = court_position:uma_breeding_mare_court_position
+		}
+	}
+
+	is_valid = {
+		scope:host = {
+			is_alive = yes
+			is_imprisoned = no
+			is_incapable = no
+		}
+		scope:activity.special_guest:uma_date_target = {
+			is_alive = yes
+			employer = scope:host
+			OR = {
+				has_court_position = uma_trainee_court_position
+				has_court_position = uma_teacher_court_position
+				has_court_position = uma_breeding_mare_court_position
+			}
+		}
+	}
+
+	province_filter = capital
+	ai_province_filter = capital
+	max_province_icons = 1
+	allow_zero_guest_invites = no
+	open_invite = no
+	province_description = { desc = activity_uma_date_province_desc }
+	province_score = { value = 100 }
+
+	cost = { gold = { value = uma_date_activity_cost } }
+	ui_predicted_cost = { gold = { value = uma_date_activity_cost } }
+	cooldown = { months = 6 }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_playdate.dds"
+
+	phases = {
+		uma_date_phase = {
+			is_predefined = yes
+			location_source = pickable
+			ai_will_do = { value = 100 }
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
+					scope:activity.special_guest:uma_date_target = { save_scope_as = uma_date_event_target }
+					scope:host = { trigger_event = uma.330 }
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity.special_guest:uma_date_target = { save_scope_as = uma_date_event_target }
+					scope:host = { trigger_event = uma.331 }
+				}
+			}
+		}
+	}
+
+	max_guests = 1
+	reserved_guest_slots = 1
+	host_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	guest_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	can_be_activity_guest = {
+		employer = scope:host
+		OR = {
+			has_court_position = uma_trainee_court_position
+			has_court_position = uma_teacher_court_position
+			has_court_position = uma_breeding_mare_court_position
+		}
+	}
+	guest_join_chance = { base = 100 }
+
+	special_guests = {
+		uma_date_target = {
+			is_required = yes
+			can_pick = {
+				employer = scope:host
+				is_alive = yes
+				OR = {
+					has_court_position = uma_trainee_court_position
+					has_court_position = uma_teacher_court_position
+					has_court_position = uma_breeding_mare_court_position
+				}
+			}
+			ai_will_do = { value = 100 }
+		}
+	}
+
+	ai_will_do = { value = 0 }
+}

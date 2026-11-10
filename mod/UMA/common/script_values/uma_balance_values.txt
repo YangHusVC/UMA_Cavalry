@@ -50,3 +50,5 @@ uma_graduation_excellent_total = 1800
 uma_summer_training_cost = 200
 uma_summer_training_all_stat_gain = 25
 uma_summer_training_focus_gain = 50
+uma_date_activity_cost = 50
+uma_date_heart_gain = 10
