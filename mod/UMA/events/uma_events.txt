@@ -1055,6 +1055,7 @@ uma.352 = {
 			add_prestige = 200
 			uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
 			scope:uma_racehorse = {
+				uma_apply_race_winner_record_effect = yes
 				change_variable = { name = uma_speed add = 15 }
 				change_variable = { name = uma_stamina add = 15 }
 				change_variable = { name = uma_power add = 15 }

@@ -832,6 +832,44 @@ uma_lifespan_birthday_effect = {
 	}
 }
 
+# UMA-081：仅保留角色赢得过的最高赛事等级。该公开履历不是遗传因子，不参与遗传。
+uma_apply_race_winner_record_effect = {
+	if = {
+		limit = { var:uma_race_grade >= 4 }
+		remove_character_modifier = uma_race_winner_record_c
+		remove_character_modifier = uma_race_winner_record_b
+		remove_character_modifier = uma_race_winner_record_a
+		add_character_modifier = uma_race_winner_record_s
+	}
+	else_if = {
+		limit = {
+			var:uma_race_grade = 3
+			NOT = { has_character_modifier = uma_race_winner_record_s }
+		}
+		remove_character_modifier = uma_race_winner_record_c
+		remove_character_modifier = uma_race_winner_record_b
+		add_character_modifier = uma_race_winner_record_a
+	}
+	else_if = {
+		limit = {
+			var:uma_race_grade = 2
+			NOT = { has_character_modifier = uma_race_winner_record_s }
+			NOT = { has_character_modifier = uma_race_winner_record_a }
+		}
+		remove_character_modifier = uma_race_winner_record_c
+		add_character_modifier = uma_race_winner_record_b
+	}
+	else_if = {
+		limit = {
+			var:uma_race_grade = 1
+			NOT = { has_character_modifier = uma_race_winner_record_s }
+			NOT = { has_character_modifier = uma_race_winner_record_a }
+			NOT = { has_character_modifier = uma_race_winner_record_b }
+		}
+		add_character_modifier = uma_race_winner_record_c
+	}
+}
+
 uma_calculate_race_score_effect = {
 	set_variable = { name = uma_race_score value = var:uma_speed }
 	change_variable = { name = uma_race_score add = var:uma_speed }
