@@ -245,7 +245,7 @@
  uma_write_training_book_decision_tooltip:0 "创作一部可由后辈继承和研读的训练书籍"
  uma_write_training_book_decision_confirm:0 "开始撰写"
  uma_study_training_diary_decision:0 "研读训练日记"
- uma_study_training_diary_decision_desc:0 "研读持有训练书籍中的日记，每名训练员只能合法结算一次，三条路线各获得10点。书籍不会消耗；持续经验加速来自持有的训练书籍，而不是研读者身份。"
+ uma_study_training_diary_decision_desc:0 "研读持有的他人署名训练书籍中的日记，每名训练员只能合法结算一次，三条路线各获得10点。作者不能研读自己的书；书籍不会消耗。持续经验加速来自持有的训练书籍，而不是研读者身份。"
  uma_study_training_diary_decision_tooltip:0 "一次性获得训练员路线经验"
  uma_study_training_diary_decision_confirm:0 "研读日记"
  uma.340.title:0 "训练手册"
@@ -260,7 +260,7 @@
  uma.341.desc:0 "我把多年的培育安排、关系边界与训练员路线心得整理成了一部署名书籍。它既是能够传承的宝物，也能让后辈训练员从日记中获得一次性经验。"
  uma.341.a:0 "愿后来者少走弯路"
  uma.342.title:0 "研读训练日记"
- uma.342.desc:0 "书页中的训练记录把抽象规则变成了可复用的经验。我对教师、金牌训练员和爱马者三条路线都有了新的理解。无论作者是谁，每名训练员都只会从研读决议获得同样的一次性经验；持续加速取决于是否持有训练书籍。"
+ uma.342.desc:0 "他人留下的训练记录把抽象规则变成了可复用的经验。我对教师、金牌训练员和爱马者三条路线都有了新的理解。每名训练员都只会从研读决议获得相同的一次性经验，且不能研读自己的著作；持续加速取决于是否持有训练书籍。"
  uma.342.a:0 "把经验用于下一次培育"
 
  uma_trainee_story_cycle:0 "担当培育"

@@ -243,6 +243,7 @@ uma_write_training_book_decision = {
 				wealth = 100
 				quality = 100
 				modifier = uma_training_book_artifact_modifier_5
+				save_scope_as = uma_new_training_book
 			}
 		}
 		else_if = {
@@ -261,6 +262,7 @@ uma_write_training_book_decision = {
 				wealth = 70
 				quality = 70
 				modifier = uma_training_book_artifact_modifier_4
+				save_scope_as = uma_new_training_book
 			}
 		}
 		else = {
@@ -272,7 +274,11 @@ uma_write_training_book_decision = {
 				wealth = 40
 				quality = 40
 				modifier = uma_training_book_artifact_modifier
+				save_scope_as = uma_new_training_book
 			}
+		}
+		scope:uma_new_training_book = {
+			set_variable = { name = uma_training_book_author value = root }
 		}
 		trigger_event = uma.341
 	}
@@ -298,6 +304,8 @@ uma_study_training_diary_decision = {
 		is_available = yes
 		NOT = { has_character_flag = uma_studied_training_diary }
 		any_character_artifact = {
+			exists = var:uma_training_book_author
+			NOT = { var:uma_training_book_author = root }
 			OR = {
 				has_artifact_modifier = uma_training_book_artifact_modifier
 				has_artifact_modifier = uma_training_book_artifact_modifier_4
@@ -308,6 +316,8 @@ uma_study_training_diary_decision = {
 	effect = {
 		random_character_artifact = {
 			limit = {
+				exists = var:uma_training_book_author
+				NOT = { var:uma_training_book_author = root }
 				OR = {
 					has_artifact_modifier = uma_training_book_artifact_modifier
 					has_artifact_modifier = uma_training_book_artifact_modifier_4
