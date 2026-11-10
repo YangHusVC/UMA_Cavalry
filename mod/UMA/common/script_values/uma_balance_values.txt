@@ -47,3 +47,6 @@ uma_route_level_2_threshold = 75
 uma_route_level_3_threshold = 150
 uma_graduation_good_total = 1200
 uma_graduation_excellent_total = 1800
+uma_summer_training_cost = 200
+uma_summer_training_all_stat_gain = 25
+uma_summer_training_focus_gain = 50

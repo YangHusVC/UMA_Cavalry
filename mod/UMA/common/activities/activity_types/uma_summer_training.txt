@@ -1,0 +1,97 @@
+﻿activity_uma_summer_training = {
+	is_shown = {
+		is_ai = no
+		has_trait = uma_trainer
+		exists = court_position:uma_trainee_court_position
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_uma_summer_training }
+		is_available = yes
+		gold >= uma_summer_training_cost
+		exists = court_position:uma_trainee_court_position
+	}
+
+	is_valid = {
+		scope:host = {
+			is_alive = yes
+			is_imprisoned = no
+			is_incapable = no
+			exists = court_position:uma_trainee_court_position
+		}
+	}
+
+	province_filter = capital
+	ai_province_filter = capital
+	max_province_icons = 1
+	allow_zero_guest_invites = no
+	open_invite = no
+
+	province_description = { desc = activity_uma_summer_training_province_desc }
+	province_score = { value = 100 }
+
+	cost = {
+		gold = { value = uma_summer_training_cost }
+	}
+	ui_predicted_cost = {
+		gold = { value = uma_summer_training_cost }
+	}
+	cooldown = { years = 1 }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_roaming.dds"
+
+	phases = {
+		uma_summer_training_phase = {
+			is_predefined = yes
+			location_source = pickable
+			ai_will_do = { value = 100 }
+
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { months = 2 } }
+					scope:host = {
+						trigger_event = uma.320
+						trigger_event = { id = uma.321 months = 1 }
+					}
+				}
+			}
+
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					scope:host = { trigger_event = uma.322 }
+				}
+			}
+		}
+	}
+
+	max_guests = 1
+	reserved_guest_slots = 1
+	host_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	guest_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	can_be_activity_guest = {
+		has_court_position = uma_trainee_court_position
+		employer = scope:host
+	}
+	guest_join_chance = { base = 100 }
+
+	special_guests = {
+		uma_summer_trainee = {
+			is_required = yes
+			can_pick = {
+				has_court_position = uma_trainee_court_position
+				employer = scope:host
+				is_alive = yes
+			}
+			ai_will_do = { value = 100 }
+		}
+	}
+
+	ai_will_do = { value = 0 }
+}

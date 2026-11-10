@@ -693,3 +693,131 @@ uma.310 = {
 		}
 	}
 }
+
+uma.320 = {
+	type = character_event
+	title = uma.320.title
+	desc = uma.320.desc
+	theme = education
+	trigger = { exists = court_position:uma_trainee_court_position }
+	immediate = {
+		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+	}
+	left_portrait = { character = scope:uma_summer_trainee animation = personality_bold }
+
+	option = {
+		name = uma.320.speed
+		scope:uma_summer_trainee = { set_variable = { name = uma_summer_training_focus value = 1 } }
+	}
+	option = {
+		name = uma.320.stamina
+		scope:uma_summer_trainee = { set_variable = { name = uma_summer_training_focus value = 2 } }
+	}
+	option = {
+		name = uma.320.power
+		scope:uma_summer_trainee = { set_variable = { name = uma_summer_training_focus value = 3 } }
+	}
+	option = {
+		name = uma.320.guts
+		scope:uma_summer_trainee = { set_variable = { name = uma_summer_training_focus value = 4 } }
+	}
+	option = {
+		name = uma.320.wisdom
+		scope:uma_summer_trainee = { set_variable = { name = uma_summer_training_focus value = 5 } }
+	}
+}
+
+uma.321 = {
+	type = character_event
+	title = uma.321.title
+	desc = uma.321.desc
+	theme = education
+	trigger = { exists = court_position:uma_trainee_court_position }
+	immediate = {
+		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+	}
+	left_portrait = { character = scope:uma_summer_trainee animation = personality_rational }
+
+	option = {
+		name = uma.321.push
+		scope:uma_summer_trainee = {
+			change_variable = { name = uma_motivation subtract = 15 }
+			if = {
+				limit = { var:uma_summer_training_focus = 1 }
+				change_variable = { name = uma_speed add = 20 }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 2 }
+				change_variable = { name = uma_stamina add = 20 }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 3 }
+				change_variable = { name = uma_power add = 20 }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 4 }
+				change_variable = { name = uma_guts add = 20 }
+			}
+			else = { change_variable = { name = uma_wisdom add = 20 } }
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_teacher_route_points add = 3 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+	option = {
+		name = uma.321.recover
+		scope:uma_summer_trainee = {
+			change_variable = { name = uma_motivation add = 20 }
+			change_variable = { name = uma_heart add = 5 }
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_horse_lover_route_points add = 3 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+}
+
+uma.322 = {
+	type = character_event
+	title = uma.322.title
+	desc = uma.322.desc
+	theme = education
+	trigger = { exists = court_position:uma_trainee_court_position }
+	immediate = {
+		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+	}
+	left_portrait = { character = scope:uma_summer_trainee animation = personality_honorable }
+
+	option = {
+		name = uma.322.a
+		scope:uma_summer_trainee = {
+			change_variable = { name = uma_speed add = uma_summer_training_all_stat_gain }
+			change_variable = { name = uma_stamina add = uma_summer_training_all_stat_gain }
+			change_variable = { name = uma_power add = uma_summer_training_all_stat_gain }
+			change_variable = { name = uma_guts add = uma_summer_training_all_stat_gain }
+			change_variable = { name = uma_wisdom add = uma_summer_training_all_stat_gain }
+			if = {
+				limit = { var:uma_summer_training_focus = 1 }
+				change_variable = { name = uma_speed add = uma_summer_training_focus_gain }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 2 }
+				change_variable = { name = uma_stamina add = uma_summer_training_focus_gain }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 3 }
+				change_variable = { name = uma_power add = uma_summer_training_focus_gain }
+			}
+			else_if = {
+				limit = { var:uma_summer_training_focus = 4 }
+				change_variable = { name = uma_guts add = uma_summer_training_focus_gain }
+			}
+			else = { change_variable = { name = uma_wisdom add = uma_summer_training_focus_gain } }
+			change_variable = { name = uma_motivation subtract = 20 }
+			change_variable = { name = uma_heart add = 10 }
+			remove_variable = uma_summer_training_focus
+			uma_clamp_training_state_effect = yes
+		}
+		change_variable = { name = uma_teacher_route_points add = 5 }
+		uma_update_trainer_route_levels_effect = yes
+	}
+}
