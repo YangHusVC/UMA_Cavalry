@@ -342,6 +342,12 @@ uma.205 = {
 			scope:uma_breeding_mare = { save_scope_as = mother }
 			scope:uma_blessed_child = { uma_inherit_maternal_factors_effect = yes }
 		}
+
+		if = {
+			limit = { has_trait = uma_trainer }
+			change_variable = { name = uma_horse_lover_route_points add = 8 }
+			uma_update_trainer_route_levels_effect = yes
+		}
 	}
 
 	option = { name = uma.205.a }

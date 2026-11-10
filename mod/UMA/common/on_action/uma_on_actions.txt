@@ -86,5 +86,13 @@ uma_on_birthday = {
 			remove_character_modifier = ignores_gender_army_rules
 			remove_character_flag = uma_gender_rule_override
 		}
+		if = {
+			limit = {
+				has_trait = uma_trainer
+				is_ai = no
+				var:uma_horse_lover_route_level > 0
+			}
+			uma_refresh_human_disapproval_effect = yes
+		}
 	}
 }
