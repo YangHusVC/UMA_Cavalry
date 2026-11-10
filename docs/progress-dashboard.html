@@ -78,7 +78,7 @@
       aspect-ratio: 1;
       place-items: center;
       border-radius: 50%;
-      background: conic-gradient(var(--violet) 0 29%, #332e42 29% 100%);
+      background: conic-gradient(var(--violet) 0 31%, #332e42 31% 100%);
     }
     .ring::before { content: ""; width: 82px; aspect-ratio: 1; border-radius: inherit; background: #201c2c; }
     .ring strong { position: absolute; font-size: 25px; }
@@ -198,14 +198,14 @@
         <p class="lede">把 79 个稳定需求、九个实现包、暂定数值和后台验证证据放在同一张可交互的中文进度图上。这里展示的是保守工程估计，不把“脚本能加载”误写成“玩法已经终验”。</p>
         <div class="meta-row">
           <span class="pill">CK3 1.20.1.2</span>
-          <span class="pill">快照 2026-11-10 10:06 CST</span>
+          <span class="pill">快照 2026-11-10 10:18 CST</span>
           <span class="pill">主分支 main</span>
           <span class="pill">本地网页 · 未发布</span>
         </div>
       </div>
-      <div class="overall-card" aria-label="整体完成度 29%">
-        <div class="ring"><strong>29%</strong></div>
-        <div><small>整体完成度估计</small><b>两个月夏合训活动已接入</b><small>下一主线：约会活动与爱马者补全</small></div>
+      <div class="overall-card" aria-label="整体完成度 31%">
+        <div class="ring"><strong>31%</strong></div>
+        <div><small>整体完成度估计</small><b>夏合训与约会均为原生活动</b><small>下一主线：爱马者补全与知识传承</small></div>
       </div>
     </div>
   </header>
@@ -213,17 +213,17 @@
   <main class="shell">
     <section class="metric-grid" aria-label="关键指标">
       <div class="metric"><span>稳定需求</span><strong>79</strong><em>UMA-001 → UMA-079</em></div>
-      <div class="metric"><span>已载入事件</span><strong>24</strong><em>后台 CK3 实机解析</em></div>
+      <div class="metric"><span>已载入事件</span><strong>26</strong><em>后台 CK3 实机解析</em></div>
       <div class="metric"><span>UMA 日志错误</span><strong>0</strong><em>最近一次隐藏启动</em></div>
-      <div class="metric"><span>Git 提交</span><strong>17</strong><em>含本次网页同步提交</em></div>
-      <div class="metric"><span>工作文件</span><strong>58</strong><em>不含 .git 内部文件</em></div>
-      <div class="metric"><span>文件总大小</span><strong>9.73 MiB</strong><em>10,200,312 字节，不含 .git</em></div>
+      <div class="metric"><span>Git 提交</span><strong>19</strong><em>含本次网页同步提交</em></div>
+      <div class="metric"><span>工作文件</span><strong>61</strong><em>不含 .git 内部文件</em></div>
+      <div class="metric"><span>文件总大小</span><strong>9.81 MiB</strong><em>10,287,931 字节，不含 .git</em></div>
     </section>
 
     <section>
       <div class="section-head">
         <div><div class="eyebrow">Implementation packages</div><h2>九个实现包</h2></div>
-        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计；整体 29% 还考虑了后续包的大量活动、UI、美术和数值工作。</p>
+        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计；整体 31% 还考虑了后续包的大量活动、UI、美术和数值工作。</p>
       </div>
       <div id="phaseGrid" class="phase-grid"></div>
     </section>
@@ -258,8 +258,9 @@
           <li>担当毕业与成年关系通过解析<small>五维分档奖励教师经验；玩家可选择挚友、恋人或灵魂伴侣，提前满心则进入独立负面分支。</small></li>
           <li>三路线等级框架通过解析<small>25 / 75 / 150 点三级门槛；教师和爱马者加成已生效，金牌赛事效果等待 P4。</small></li>
           <li>两个月夏合训活动通过解析<small>原生活动类型、当前担当必需参与者、200金币费用、1年冷却和精确两个月阶段推进均已载入。</small></li>
+          <li>约会活动通过解析<small>担当、马娘教师或种马娘三类目标；两周阶段、好感/心动/路线收益与未成年边界均已载入。</small></li>
           <li>全体成长与担当剧情严格分层<small>所有马娘生日时静默结算成长；只有玩家担当创建可见故事，教师训练也不会为其他马娘逐一弹剧情。</small></li>
-          <li>最新日志 UMA 错误为 0<small>原生活动、阶段图标、必需参与者、24个事件和新增中文本地化均通过解析。</small></li>
+          <li>最新日志 UMA 错误为 0<small>两个原生活动、特殊参与者、阶段图标、26个事件和新增中文本地化均通过解析。</small></li>
           <li>模型工具链可重复运行<small>Blender 4.1 + IO PDX Mesh 0.91.0 后台导出/回读成功；马耳、马尾仍待允许显示环境下目视验收。</small></li>
           <li>文本约束通过<small>16 个 CK3 脚本/本地化文件均为 UTF-8 BOM，简体中文键无重复。</small></li>
         </ul>
@@ -268,6 +269,7 @@
         <div class="eyebrow">Git ledger</div>
         <h2>检查点</h2>
         <ul class="commit-list">
+          <li><code>a3717a5</code> 马娘约会活动<small>三类合法对象、两周活动、关系收益和未成年担当边界。</small></li>
           <li><code>15e57a0</code> 两个月夏合训活动<small>200金币、当前担当必需参加、开场重点、月中调整与结束收益结算。</small></li>
           <li><code>78ee6a6</code> 毕业结算与训练员路线<small>16岁关系选择、提前满心危机、三级路线门槛及毕业五维奖励。</small></li>
           <li><code>e8a6a13</code> 玩家担当原生故事循环<small>全体马娘静默成长，仅玩家担当进入可见年度故事与毕业节点。</small></li>
@@ -303,6 +305,8 @@
             <tr><td>提前满心危机</td><td>降至 50；或花100金币降至60，并锁毕业恋爱分支</td></tr>
             <tr><td>夏合训活动</td><td>200金币 · 2个月 · 1年冷却 · 当前担当必需参加</td></tr>
             <tr><td>夏合训结算</td><td>五维各 +25 · 重点额外 +50 · 月中分支另行加成</td></tr>
+            <tr><td>约会活动</td><td>50金币 · 2周 · 半年冷却 · 三类合法对象</td></tr>
+            <tr><td>约会收益</td><td>心动 +10 · 好感 +15 · 爱马者经验 +5 · 安排额外收益</td></tr>
           </tbody>
         </table>
       </div>
@@ -323,8 +327,8 @@
         <div><div class="eyebrow">Next queue</div><h2>下一步工作队列</h2></div>
       </div>
       <div class="next">
-        <article><b>01 · P3 约会活动</b><p>严格以真正的 CK3 活动实现担当、马娘教师或种马娘对象选择。</p></article>
-        <article><b>02 · P3 爱马者与知识传承</b><p>接入配种来源、人类好感惩罚、训练手册、书籍与日记。</p></article>
+        <article><b>01 · P3 爱马者路线补全</b><p>接入女神赐福配种的路线点数，并实现只针对人类角色的好感惩罚。</p></article>
+        <article><b>02 · P3 知识传承</b><p>实现训练手册、训练书籍宝物与一次性研读日记经验。</p></article>
         <article><b>03 · P4 / P5 可玩闭环</b><p>大赛接入金牌训练员路线，再实现基础轻重骑兵和军事顾问缩放。</p></article>
       </div>
     </section>
@@ -336,7 +340,7 @@
     const phases = [
       { id:'P1', name:'角色基础、外观与获取', percent:85, count:8, note:'身份、文化、寿命、分档招募与第一版马耳马尾已接入。', ids:[1,2,3,4,5,6,7,8] },
       { id:'P2', name:'五维、遗传子与女神赐福', percent:75, count:9, note:'鉴定、继承、人工配种和种马娘第二来源形成原型闭环。', ids:[9,10,11,12,13,14,15,16,25] },
-      { id:'P3', name:'培育循环与训练员成长', percent:62, count:22, note:'夏合训已作为精确持续两个月的原生活动接入；担当故事、毕业关系与训练员路线框架均已解析。', ids:[17,18,19,20,21,22,23,24,33,34,35,36,37,38,39,40,41,42,43,45,46,47] },
+      { id:'P3', name:'培育循环与训练员成长', percent:68, count:22, note:'夏合训与约会均以 CK3 原生活动接入；担当故事、毕业关系与训练员路线框架也已解析。', ids:[17,18,19,20,21,22,23,24,33,34,35,36,37,38,39,40,41,42,43,45,46,47] },
       { id:'P4', name:'大赛、演出与奖励', percent:0, count:9, note:'等待育成数据稳定后接入比赛模拟、报道、舞台和奖励。', ids:[49,50,51,52,57,53,54,55,56] },
       { id:'P5', name:'马娘兵士与军事顾问', percent:7, count:8, note:'无视性别担任将领已接入；兵种与顾问缩放待实现。', ids:[26,27,28,29,30,31,32,71] },
       { id:'P6', name:'传播、学院与家族庄园', percent:0, count:4, note:'长期建设层，依赖育成、兵种和活动系统。', ids:[58,59,60,61] },
@@ -356,7 +360,7 @@
     };
 
     const partial = new Set([2,3,5,10,11,12,15,16,17,18,19,21,22,23,33,34,35,37,38,40,41,42,43]);
-    const prototype = new Set([1,4,6,7,8,9,14,20,25,32,33,35,40]);
+    const prototype = new Set([1,4,6,7,8,9,14,20,25,32,33,35,39,40]);
     const confirmed = new Set([72,73,74,75,76,77,78,79]);
     const statusLabel = { prototype:'已验证原型', partial:'部分完成', confirmed:'已确认待做', planned:'待实现' };
     const statusNote = {
