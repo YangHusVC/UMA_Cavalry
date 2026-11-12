@@ -610,6 +610,33 @@ uma_inherit_maternal_factors_effect = {
 			}
 		}
 	}
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_b_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_a_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_s_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_tenno_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_qiji_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_breeders_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_constantinople_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_harun_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_kaiser_stars }
+	uma_inherit_single_race_factor_effect = { FACTOR = uma_race_factor_charlemagne_stars }
+}
+
+uma_inherit_single_race_factor_effect = {
+	if = {
+		limit = { scope:mother ?= { exists = var:$FACTOR$ } }
+		random_list = {
+			40 = { }
+			35 = { set_variable = { name = $FACTOR$ value = scope:mother.var:$FACTOR$ } }
+			25 = {
+				if = {
+					limit = { scope:mother.var:$FACTOR$ > 1 }
+					set_variable = { name = $FACTOR$ value = scope:mother.var:$FACTOR$ }
+					change_variable = { name = $FACTOR$ subtract = 1 }
+				}
+			}
+		}
+	}
 }
 
 uma_generate_ability_factor_effect = {
@@ -788,6 +815,69 @@ uma_try_gain_training_skill_effect = {
 	}
 }
 
+# 大赛因子在6—16岁培育期每年提供小额定向成长；七项固定S因子彼此独立，可同时持有。
+uma_apply_race_factor_growth_effect = {
+	if = {
+		limit = { exists = var:uma_race_factor_b_stars }
+		change_variable = { name = uma_speed add = var:uma_race_factor_b_stars }
+		change_variable = { name = uma_stamina add = var:uma_race_factor_b_stars }
+		change_variable = { name = uma_power add = var:uma_race_factor_b_stars }
+		change_variable = { name = uma_guts add = var:uma_race_factor_b_stars }
+		change_variable = { name = uma_wisdom add = var:uma_race_factor_b_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_a_stars }
+		change_variable = { name = uma_speed add = { value = var:uma_race_factor_a_stars multiply = 2 } }
+		change_variable = { name = uma_stamina add = { value = var:uma_race_factor_a_stars multiply = 2 } }
+		change_variable = { name = uma_power add = { value = var:uma_race_factor_a_stars multiply = 2 } }
+		change_variable = { name = uma_guts add = { value = var:uma_race_factor_a_stars multiply = 2 } }
+		change_variable = { name = uma_wisdom add = { value = var:uma_race_factor_a_stars multiply = 2 } }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_s_stars }
+		change_variable = { name = uma_speed add = { value = var:uma_race_factor_s_stars multiply = 3 } }
+		change_variable = { name = uma_stamina add = { value = var:uma_race_factor_s_stars multiply = 3 } }
+		change_variable = { name = uma_power add = { value = var:uma_race_factor_s_stars multiply = 3 } }
+		change_variable = { name = uma_guts add = { value = var:uma_race_factor_s_stars multiply = 3 } }
+		change_variable = { name = uma_wisdom add = { value = var:uma_race_factor_s_stars multiply = 3 } }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_tenno_stars }
+		change_variable = { name = uma_stamina add = { value = var:uma_race_factor_tenno_stars multiply = 2 } }
+		change_variable = { name = uma_wisdom add = var:uma_race_factor_tenno_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_qiji_stars }
+		change_variable = { name = uma_power add = { value = var:uma_race_factor_qiji_stars multiply = 2 } }
+		change_variable = { name = uma_stamina add = var:uma_race_factor_qiji_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_breeders_stars }
+		change_variable = { name = uma_stamina add = { value = var:uma_race_factor_breeders_stars multiply = 2 } }
+		change_variable = { name = uma_guts add = var:uma_race_factor_breeders_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_constantinople_stars }
+		change_variable = { name = uma_speed add = { value = var:uma_race_factor_constantinople_stars multiply = 2 } }
+		change_variable = { name = uma_power add = var:uma_race_factor_constantinople_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_harun_stars }
+		change_variable = { name = uma_wisdom add = { value = var:uma_race_factor_harun_stars multiply = 2 } }
+		change_variable = { name = uma_speed add = var:uma_race_factor_harun_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_kaiser_stars }
+		change_variable = { name = uma_power add = { value = var:uma_race_factor_kaiser_stars multiply = 2 } }
+		change_variable = { name = uma_guts add = var:uma_race_factor_kaiser_stars }
+	}
+	if = {
+		limit = { exists = var:uma_race_factor_charlemagne_stars }
+		change_variable = { name = uma_speed add = { value = var:uma_race_factor_charlemagne_stars multiply = 2 } }
+		change_variable = { name = uma_guts add = var:uma_race_factor_charlemagne_stars }
+	}
+}
+
 uma_yearly_growth_effect = {
 	change_variable = { name = uma_speed add = uma_yearly_base_growth }
 	change_variable = { name = uma_stamina add = uma_yearly_base_growth }
@@ -795,6 +885,7 @@ uma_yearly_growth_effect = {
 	change_variable = { name = uma_guts add = uma_yearly_base_growth }
 	change_variable = { name = uma_wisdom add = uma_yearly_base_growth }
 	uma_apply_ability_factor_growth_effect = yes
+	uma_apply_race_factor_growth_effect = yes
 	uma_try_gain_training_skill_effect = yes
 }
 
@@ -867,6 +958,123 @@ uma_apply_race_winner_record_effect = {
 			NOT = { has_character_modifier = uma_race_winner_record_b }
 		}
 		add_character_modifier = uma_race_winner_record_c
+	}
+}
+
+# UMA-013/084：C级明确不授予因子；B/A/普通S及七项固定S各自拥有独立1—3星槽位。
+uma_keep_higher_race_factor_effect = {
+	if = {
+		limit = { NOT = { exists = var:$FACTOR$ } }
+		set_variable = { name = $FACTOR$ value = var:uma_new_race_factor_stars }
+	}
+	else_if = {
+		limit = { var:uma_new_race_factor_stars > var:$FACTOR$ }
+		set_variable = { name = $FACTOR$ value = var:uma_new_race_factor_stars }
+	}
+}
+
+uma_award_race_factor_effect = {
+	if = {
+		limit = { var:uma_race_grade = 2 }
+		set_variable = { name = uma_new_race_factor_stars value = 1 }
+		random_list = {
+			70 = { set_variable = { name = uma_new_race_factor_stars value = 1 } }
+			25 = { set_variable = { name = uma_new_race_factor_stars value = 2 } }
+			5 = { set_variable = { name = uma_new_race_factor_stars value = 3 } }
+		}
+		uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_b_stars }
+		remove_variable = uma_new_race_factor_stars
+	}
+	else_if = {
+		limit = { var:uma_race_grade = 3 }
+		set_variable = { name = uma_new_race_factor_stars value = 1 }
+		random_list = {
+			30 = { set_variable = { name = uma_new_race_factor_stars value = 1 } }
+			55 = { set_variable = { name = uma_new_race_factor_stars value = 2 } }
+			15 = { set_variable = { name = uma_new_race_factor_stars value = 3 } }
+		}
+		uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_a_stars }
+		remove_variable = uma_new_race_factor_stars
+	}
+	else_if = {
+		limit = { var:uma_race_grade >= 4 }
+		set_variable = { name = uma_new_race_factor_stars value = 1 }
+		random_list = {
+			10 = { set_variable = { name = uma_new_race_factor_stars value = 1 } }
+			50 = { set_variable = { name = uma_new_race_factor_stars value = 2 } }
+			40 = { set_variable = { name = uma_new_race_factor_stars value = 3 } }
+		}
+		if = {
+			limit = { var:uma_race_special_id = 1 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_tenno_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 2 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_qiji_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 3 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_breeders_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 4 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_constantinople_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 5 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_harun_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 6 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_kaiser_stars }
+		}
+		else_if = {
+			limit = { var:uma_race_special_id = 7 }
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_charlemagne_stars }
+		}
+		else = {
+			uma_keep_higher_race_factor_effect = { FACTOR = uma_race_factor_s_stars }
+		}
+		remove_variable = uma_new_race_factor_stars
+	}
+}
+
+# 赛事级NPC强度：先使用既有分档初始化，再按等级追加成年赛事能力。
+uma_prepare_generated_racehorse_effect = {
+	if = {
+		limit = { var:uma_race_grade = 1 }
+		uma_apply_recruit_tier_c_effect = yes
+		change_variable = { name = uma_speed add = uma_race_npc_bonus_c }
+		change_variable = { name = uma_stamina add = uma_race_npc_bonus_c }
+		change_variable = { name = uma_power add = uma_race_npc_bonus_c }
+		change_variable = { name = uma_guts add = uma_race_npc_bonus_c }
+		change_variable = { name = uma_wisdom add = uma_race_npc_bonus_c }
+	}
+	else_if = {
+		limit = { var:uma_race_grade = 2 }
+		uma_apply_recruit_tier_b_effect = yes
+		change_variable = { name = uma_speed add = uma_race_npc_bonus_b }
+		change_variable = { name = uma_stamina add = uma_race_npc_bonus_b }
+		change_variable = { name = uma_power add = uma_race_npc_bonus_b }
+		change_variable = { name = uma_guts add = uma_race_npc_bonus_b }
+		change_variable = { name = uma_wisdom add = uma_race_npc_bonus_b }
+	}
+	else_if = {
+		limit = { var:uma_race_grade = 3 }
+		uma_apply_recruit_tier_a_effect = yes
+		change_variable = { name = uma_speed add = uma_race_npc_bonus_a }
+		change_variable = { name = uma_stamina add = uma_race_npc_bonus_a }
+		change_variable = { name = uma_power add = uma_race_npc_bonus_a }
+		change_variable = { name = uma_guts add = uma_race_npc_bonus_a }
+		change_variable = { name = uma_wisdom add = uma_race_npc_bonus_a }
+	}
+	else = {
+		uma_apply_recruit_tier_s_effect = yes
+		change_variable = { name = uma_speed add = uma_race_npc_bonus_s }
+		change_variable = { name = uma_stamina add = uma_race_npc_bonus_s }
+		change_variable = { name = uma_power add = uma_race_npc_bonus_s }
+		change_variable = { name = uma_guts add = uma_race_npc_bonus_s }
+		change_variable = { name = uma_wisdom add = uma_race_npc_bonus_s }
 	}
 }
 
@@ -1012,4 +1220,130 @@ uma_clear_race_entry_state_effect = {
 	remove_variable = uma_race_report_state
 	remove_variable = uma_race_rank
 	remove_variable = uma_race_entry_count
+	remove_variable = uma_race_trainer
+	remove_variable = uma_race_special_id
+}
+
+# 固定S级赛历主办者若尚未进入训练员体系，则自动获得一名符合资格的S级赛马。
+uma_prepare_special_race_host_effect = {
+	uma_initialize_trainer_effect = yes
+	if = {
+		limit = { NOT = { exists = court_position:uma_racehorse_court_position } }
+		create_character = {
+			template = uma_recruit_template
+			employer = root
+			save_scope_as = uma_calendar_racehorse
+		}
+		scope:uma_calendar_racehorse = {
+			uma_apply_recruit_tier_s_effect = yes
+			change_variable = { name = uma_speed add = uma_race_npc_bonus_s }
+			change_variable = { name = uma_stamina add = uma_race_npc_bonus_s }
+			change_variable = { name = uma_power add = uma_race_npc_bonus_s }
+			change_variable = { name = uma_guts add = uma_race_npc_bonus_s }
+			change_variable = { name = uma_wisdom add = uma_race_npc_bonus_s }
+		}
+		court_position_grant_effect = {
+			POS = uma_racehorse
+			CANDIDATE = scope:uma_calendar_racehorse
+			EMPLOYER = root
+		}
+	}
+}
+
+uma_schedule_special_race_effect = {
+	set_variable = { name = uma_pending_special_race_id value = $ID$ }
+	add_character_flag = { flag = uma_special_race_scheduled years = 10 }
+	uma_prepare_special_race_host_effect = yes
+	trigger_event = { id = uma.360 }
+}
+
+# UMA-083：每十年从保存的轮转位置向后扫描，跳过无主头衔，每期最多安排一项。
+uma_run_special_race_rotation_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:uma_special_race_rotation } }
+		set_global_variable = { name = uma_special_race_rotation value = 1 }
+	}
+	set_global_variable = { name = uma_special_race_found value = 0 }
+	set_global_variable = { name = uma_special_race_attempts value = 0 }
+	while = {
+		limit = {
+			global_var:uma_special_race_found = 0
+			global_var:uma_special_race_attempts < 7
+		}
+		change_global_variable = { name = uma_special_race_attempts add = 1 }
+		if = {
+			limit = { global_var:uma_special_race_rotation = 1 }
+			set_global_variable = { name = uma_special_race_rotation value = 2 }
+			if = {
+				limit = { exists = title:k_chrysanthemum_throne.holder }
+				title:k_chrysanthemum_throne.holder = { uma_schedule_special_race_effect = { ID = 1 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else_if = {
+			limit = { global_var:uma_special_race_rotation = 2 }
+			set_global_variable = { name = uma_special_race_rotation value = 3 }
+			if = {
+				limit = { exists = title:h_china.holder }
+				title:h_china.holder = { uma_schedule_special_race_effect = { ID = 2 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else_if = {
+			limit = { global_var:uma_special_race_rotation = 3 }
+			set_global_variable = { name = uma_special_race_rotation value = 4 }
+			if = {
+				limit = { exists = situation:the_great_steppe.situation_top_herd }
+				situation:the_great_steppe.situation_top_herd = { uma_schedule_special_race_effect = { ID = 3 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else_if = {
+			limit = { global_var:uma_special_race_rotation = 4 }
+			set_global_variable = { name = uma_special_race_rotation value = 5 }
+			if = {
+				limit = { exists = title:h_roman_empire.holder }
+				title:h_roman_empire.holder = { uma_schedule_special_race_effect = { ID = 4 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+			else_if = {
+				limit = { exists = title:e_byzantium.holder }
+				title:e_byzantium.holder = { uma_schedule_special_race_effect = { ID = 4 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else_if = {
+			limit = { global_var:uma_special_race_rotation = 5 }
+			set_global_variable = { name = uma_special_race_rotation value = 6 }
+			if = {
+				limit = { exists = title:d_sunni.holder }
+				title:d_sunni.holder = { uma_schedule_special_race_effect = { ID = 5 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else_if = {
+			limit = { global_var:uma_special_race_rotation = 6 }
+			set_global_variable = { name = uma_special_race_rotation value = 7 }
+			if = {
+				limit = { exists = title:e_hre.holder }
+				title:e_hre.holder = { uma_schedule_special_race_effect = { ID = 6 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+		else = {
+			set_global_variable = { name = uma_special_race_rotation value = 1 }
+			if = {
+				limit = { exists = title:e_france.holder }
+				title:e_france.holder = { uma_schedule_special_race_effect = { ID = 7 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+			else_if = {
+				limit = { exists = title:k_france.holder }
+				title:k_france.holder = { uma_schedule_special_race_effect = { ID = 7 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+		}
+	}
+	remove_global_variable = uma_special_race_found
+	remove_global_variable = uma_special_race_attempts
 }

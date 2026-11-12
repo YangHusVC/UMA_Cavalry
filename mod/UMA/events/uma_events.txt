@@ -202,6 +202,46 @@ uma.202 = {
 			trigger = { scope:uma_factor_target = { var:uma_skill_factor_type = 7 } }
 			desc = uma.202.desc.skill.unyielding_defender
 		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_b_stars } }
+			desc = uma.202.desc.race.b
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_a_stars } }
+			desc = uma.202.desc.race.a
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_s_stars } }
+			desc = uma.202.desc.race.s
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_tenno_stars } }
+			desc = uma.202.desc.race.tenno
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_qiji_stars } }
+			desc = uma.202.desc.race.qiji
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_breeders_stars } }
+			desc = uma.202.desc.race.breeders
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_constantinople_stars } }
+			desc = uma.202.desc.race.constantinople
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_harun_stars } }
+			desc = uma.202.desc.race.harun
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_kaiser_stars } }
+			desc = uma.202.desc.race.kaiser
+		}
+		triggered_desc = {
+			trigger = { scope:uma_factor_target = { exists = var:uma_race_factor_charlemagne_stars } }
+			desc = uma.202.desc.race.charlemagne
+		}
 		desc = uma.202.desc.outro
 	}
 	theme = education
@@ -962,7 +1002,99 @@ uma.350 = {
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 
 	option = {
+		name = uma.350.special.tenno
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 1 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 1 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.qiji
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 2 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 2 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.breeders
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 3 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 3 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.constantinople
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 4 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 4 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.harun
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 5 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 5 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.kaiser
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 6 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 6 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
+		name = uma.350.special.charlemagne
+		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 7 }
+		ai_chance = { base = 1000 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+			set_variable = { name = uma_race_special_id value = 7 }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+		trigger_event = uma.353
+	}
+	option = {
 		name = uma.350.c
+		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 1 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_c }
@@ -971,6 +1103,7 @@ uma.350 = {
 	}
 	option = {
 		name = uma.350.b
+		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 2 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_b }
@@ -980,6 +1113,7 @@ uma.350 = {
 	option = {
 		name = uma.350.a
 		trigger = { highest_held_title_tier >= tier_kingdom }
+		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 3 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_a }
@@ -989,12 +1123,33 @@ uma.350 = {
 	option = {
 		name = uma.350.s
 		trigger = { highest_held_title_tier >= tier_empire }
+		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 4 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_s }
 		}
 		trigger_event = uma.353
 	}
+}
+
+# 固定S级赛事轮转到当前头衔时的主办通知；AI会凭高权重自动规划免费专场。
+uma.360 = {
+	type = character_event
+	title = uma.360.title
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 1 } desc = uma.360.desc.tenno }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 2 } desc = uma.360.desc.qiji }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 3 } desc = uma.360.desc.breeders }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 4 } desc = uma.360.desc.constantinople }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 5 } desc = uma.360.desc.harun }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 6 } desc = uma.360.desc.kaiser }
+			triggered_desc = { trigger = { var:uma_pending_special_race_id = 7 } desc = uma.360.desc.charlemagne }
+		}
+	}
+	theme = martial
+	left_portrait = root
+	option = { name = uma.360.a }
 }
 
 uma.353 = {
@@ -1073,6 +1228,7 @@ uma.351 = {
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 	immediate = {
 		# 参赛阵容在中盘结算时锁定：主办者的赛马，以及每名到场训练员的当前赛马。
+		scope:uma_racehorse = { set_variable = { name = uma_race_trainer value = root } }
 		scope:activity = {
 			clear_variable_list = uma_race_entries
 			add_to_variable_list = { name = uma_race_entries target = scope:uma_racehorse }
@@ -1088,15 +1244,44 @@ uma.351 = {
 						has_trait = uma_horse_girl
 					}
 				}
+				save_temporary_scope_as = uma_attending_trainer
 				court_position:uma_racehorse_court_position = {
+					set_variable = { name = uma_race_trainer value = scope:uma_attending_trainer }
 					scope:activity = {
 						add_to_variable_list = { name = uma_race_entries target = prev }
 						change_variable = { name = uma_race_entry_count add = 1 }
 					}
 				}
 			}
+			# 真实来宾优先；不足十二席时生成与赛事等级匹配的训练员—马娘组合。
+			while = {
+				limit = { var:uma_race_entry_count < uma_race_field_size }
+				create_character = {
+					template = uma_race_trainer_template
+					employer = root
+					save_scope_as = uma_generated_race_trainer
+				}
+				scope:uma_generated_race_trainer = {
+					uma_initialize_trainer_effect = yes
+					set_variable = { name = uma_gold_trainer_route_points value = scope:uma_racehorse.var:uma_race_target_score }
+					change_variable = { name = uma_gold_trainer_route_points divide = 10 }
+					uma_update_trainer_route_levels_effect = yes
+				}
+				create_character = {
+					template = uma_recruit_template
+					employer = root
+					save_scope_as = uma_generated_racehorse
+				}
+				scope:uma_generated_racehorse = {
+					set_variable = { name = uma_race_grade value = scope:uma_racehorse.var:uma_race_grade }
+					uma_prepare_generated_racehorse_effect = yes
+					set_variable = { name = uma_race_trainer value = scope:uma_generated_race_trainer }
+				}
+				add_to_variable_list = { name = uma_race_entries target = scope:uma_generated_racehorse }
+				change_variable = { name = uma_race_entry_count add = 1 }
+			}
 
-			# 所有真实参赛马娘使用同一赛事等级、距离和阶段模型；AI跑法暂按等概率选择。
+			# 所有参赛马娘使用同一赛事等级、距离和阶段模型；AI跑法暂按等概率选择。
 			every_in_list = {
 				variable = uma_race_entries
 				if = {
@@ -1105,6 +1290,10 @@ uma.351 = {
 					set_variable = { name = uma_race_target_score value = scope:uma_racehorse.var:uma_race_target_score }
 					set_variable = { name = uma_race_distance value = scope:uma_racehorse.var:uma_race_distance }
 					set_variable = { name = uma_race_required_hp value = scope:uma_racehorse.var:uma_race_required_hp }
+					if = {
+						limit = { scope:uma_racehorse = { exists = var:uma_race_special_id } }
+						set_variable = { name = uma_race_special_id value = scope:uma_racehorse.var:uma_race_special_id }
+					}
 					random_list = {
 						25 = { set_variable = { name = uma_race_style value = 1 } }
 						25 = { set_variable = { name = uma_race_style value = 2 } }
@@ -1150,10 +1339,13 @@ uma.352 = {
 	type = character_event
 	title = uma.352.title
 	desc = {
-		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 1 } } desc = uma.352.first }
-		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 2 } } desc = uma.352.second }
-		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 3 } } desc = uma.352.third }
-		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 4 } } desc = uma.352.fourth }
+		first_valid = {
+			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 1 } } desc = uma.352.first }
+			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 2 } } desc = uma.352.second }
+			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 3 } } desc = uma.352.third }
+			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank >= 4 } } desc = uma.352.fourth }
+		}
+		desc = uma.352.leaderboard
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
@@ -1170,10 +1362,18 @@ uma.352 = {
 				order_by = var:uma_race_score
 				root = { change_variable = { name = uma_race_place_counter add = 1 } }
 				set_variable = { name = uma_race_rank value = root.var:uma_race_place_counter }
-				if = {
-					limit = { root.var:uma_race_place_counter = 1 }
-					save_scope_as = uma_race_winner
-				}
+				if = { limit = { root.var:uma_race_place_counter = 1 } save_scope_as = uma_race_winner save_scope_as = uma_race_first }
+				else_if = { limit = { root.var:uma_race_place_counter = 2 } save_scope_as = uma_race_second }
+				else_if = { limit = { root.var:uma_race_place_counter = 3 } save_scope_as = uma_race_third }
+				else_if = { limit = { root.var:uma_race_place_counter = 4 } save_scope_as = uma_race_fourth }
+				else_if = { limit = { root.var:uma_race_place_counter = 5 } save_scope_as = uma_race_fifth }
+				else_if = { limit = { root.var:uma_race_place_counter = 6 } save_scope_as = uma_race_sixth }
+				else_if = { limit = { root.var:uma_race_place_counter = 7 } save_scope_as = uma_race_seventh }
+				else_if = { limit = { root.var:uma_race_place_counter = 8 } save_scope_as = uma_race_eighth }
+				else_if = { limit = { root.var:uma_race_place_counter = 9 } save_scope_as = uma_race_ninth }
+				else_if = { limit = { root.var:uma_race_place_counter = 10 } save_scope_as = uma_race_tenth }
+				else_if = { limit = { root.var:uma_race_place_counter = 11 } save_scope_as = uma_race_eleventh }
+				else_if = { limit = { root.var:uma_race_place_counter = 12 } save_scope_as = uma_race_twelfth }
 			}
 
 			# 名次奖励属于实际参赛马娘及其训练员，而不再默认发给主办者。
@@ -1182,12 +1382,13 @@ uma.352 = {
 				if = {
 					limit = { var:uma_race_rank = 1 }
 					uma_apply_race_winner_record_effect = yes
+					uma_award_race_factor_effect = yes
 					change_variable = { name = uma_speed add = 15 }
 					change_variable = { name = uma_stamina add = 15 }
 					change_variable = { name = uma_power add = 15 }
 					change_variable = { name = uma_guts add = 15 }
 					change_variable = { name = uma_wisdom add = 15 }
-					employer ?= {
+					var:uma_race_trainer ?= {
 						add_gold = 150
 						add_prestige = 200
 						uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
@@ -1195,7 +1396,7 @@ uma.352 = {
 				}
 				else_if = {
 					limit = { var:uma_race_rank = 2 }
-					employer ?= {
+					var:uma_race_trainer ?= {
 						add_gold = 50
 						add_prestige = 100
 						uma_add_gold_trainer_route_experience_effect = { POINTS = 8 }
@@ -1203,13 +1404,13 @@ uma.352 = {
 				}
 				else_if = {
 					limit = { var:uma_race_rank = 3 }
-					employer ?= {
+					var:uma_race_trainer ?= {
 						add_prestige = 50
 						uma_add_gold_trainer_route_experience_effect = { POINTS = 4 }
 					}
 				}
 				else = {
-					employer ?= { uma_add_gold_trainer_route_experience_effect = { POINTS = 1 } }
+					var:uma_race_trainer ?= { uma_add_gold_trainer_route_experience_effect = { POINTS = 1 } }
 				}
 			}
 		}

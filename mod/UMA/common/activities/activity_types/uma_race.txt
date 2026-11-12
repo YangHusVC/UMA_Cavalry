@@ -1,14 +1,20 @@
 ﻿activity_uma_race = {
 	is_shown = {
-		is_ai = no
+		OR = {
+			is_ai = no
+			has_character_flag = uma_special_race_scheduled
+		}
 		has_trait = uma_trainer
 		exists = court_position:uma_racehorse_court_position
 	}
 
 	can_start_showing_failures_only = {
-		NOT = { is_activity_type_on_cooldown = activity_uma_race }
+		OR = {
+			NOT = { is_activity_type_on_cooldown = activity_uma_race }
+			has_character_flag = uma_special_race_scheduled
+		}
 		is_available = yes
-		gold >= uma_race_activity_cost
+		gold >= uma_race_activity_dynamic_cost
 		exists = court_position:uma_racehorse_court_position
 	}
 
@@ -36,8 +42,8 @@
 	province_description = { desc = activity_uma_race_province_desc }
 	province_score = { value = 100 }
 
-	cost = { gold = { value = uma_race_activity_cost } }
-	ui_predicted_cost = { gold = { value = uma_race_activity_cost } }
+	cost = { gold = { value = uma_race_activity_dynamic_cost } }
+	ui_predicted_cost = { gold = { value = uma_race_activity_dynamic_cost } }
 	cooldown = { years = 2 }
 	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_chariot_race.dds"
 
@@ -67,7 +73,7 @@
 		}
 	}
 
-	max_guests = 20
+	max_guests = 12
 	reserved_guest_slots = 1
 	host_intents = {
 		intents = { reduce_stress_intent }
@@ -103,5 +109,11 @@
 		}
 	}
 
-	ai_will_do = { value = 0 }
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { has_character_flag = uma_special_race_scheduled }
+			add = 1000
+		}
+	}
 }

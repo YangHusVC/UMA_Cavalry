@@ -22,3 +22,28 @@
 	learning = { 5 11 }
 	prowess = { 10 18 }
 }
+
+# 赛事补位训练员：与补位马娘组成稳定变量配对，不占主办者的赛马宫廷职位。
+uma_race_trainer_template = {
+	age = { 20 45 }
+	dynasty = none
+	faith = root.faith
+	culture = root.culture
+	gender_female_chance = 35
+	random_traits = yes
+
+	random_traits_list = {
+		count = 1
+		education_martial_2 = { weight = { base = 35 } }
+		education_martial_3 = { weight = { base = 25 } }
+		education_stewardship_2 = { weight = { base = 20 } }
+		education_learning_2 = { weight = { base = 20 } }
+	}
+
+	diplomacy = { 6 13 }
+	martial = { 8 16 }
+	stewardship = { 6 13 }
+	intrigue = { 4 11 }
+	learning = { 7 15 }
+	prowess = { 6 14 }
+}

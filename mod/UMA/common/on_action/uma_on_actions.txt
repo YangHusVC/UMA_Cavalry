@@ -96,3 +96,25 @@ uma_on_birthday = {
 		}
 	}
 }
+
+yearly_global_pulse = {
+	on_actions = { uma_special_race_yearly_pulse }
+}
+
+uma_special_race_yearly_pulse = {
+	effect = {
+		if = {
+			limit = { NOT = { exists = global_var:uma_next_special_race_year } }
+			set_global_variable = {
+				name = uma_next_special_race_year
+				value = { value = current_year add = 10 }
+			}
+			set_global_variable = { name = uma_special_race_rotation value = 1 }
+		}
+		else_if = {
+			limit = { current_year >= global_var:uma_next_special_race_year }
+			uma_run_special_race_rotation_effect = yes
+			change_global_variable = { name = uma_next_special_race_year add = 10 }
+		}
+	}
+}

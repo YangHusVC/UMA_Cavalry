@@ -65,3 +65,18 @@ uma_race_hp_sprint = 600
 uma_race_hp_mile = 800
 uma_race_hp_medium = 1050
 uma_race_hp_long = 1400
+
+# 每场大赛固定十二席；真实到场者优先，不足部分按赛事等级生成训练员—马娘组合。
+uma_race_field_size = 12
+uma_race_npc_bonus_c = 160
+uma_race_npc_bonus_b = 220
+uma_race_npc_bonus_a = 280
+uma_race_npc_bonus_s = 340
+
+uma_race_activity_dynamic_cost = {
+	value = uma_race_activity_cost
+	if = {
+		limit = { has_character_flag = uma_special_race_scheduled }
+		multiply = 0
+	}
+}
