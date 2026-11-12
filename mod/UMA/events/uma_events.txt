@@ -1072,14 +1072,72 @@ uma.351 = {
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 	immediate = {
+		# 参赛阵容在中盘结算时锁定：主办者的赛马，以及每名到场训练员的当前赛马。
+		scope:activity = {
+			clear_variable_list = uma_race_entries
+			add_to_variable_list = { name = uma_race_entries target = scope:uma_racehorse }
+			set_variable = { name = uma_race_entry_count value = 1 }
+			every_attending_character = {
+				limit = {
+					this != root
+					has_trait = uma_trainer
+					exists = court_position:uma_racehorse_court_position
+					court_position:uma_racehorse_court_position = {
+						is_alive = yes
+						is_adult = yes
+						has_trait = uma_horse_girl
+					}
+				}
+				court_position:uma_racehorse_court_position = {
+					scope:activity = {
+						add_to_variable_list = { name = uma_race_entries target = prev }
+						change_variable = { name = uma_race_entry_count add = 1 }
+					}
+				}
+			}
+
+			# 所有真实参赛马娘使用同一赛事等级、距离和阶段模型；AI跑法暂按等概率选择。
+			every_in_list = {
+				variable = uma_race_entries
+				if = {
+					limit = { this != scope:uma_racehorse }
+					set_variable = { name = uma_race_grade value = scope:uma_racehorse.var:uma_race_grade }
+					set_variable = { name = uma_race_target_score value = scope:uma_racehorse.var:uma_race_target_score }
+					set_variable = { name = uma_race_distance value = scope:uma_racehorse.var:uma_race_distance }
+					set_variable = { name = uma_race_required_hp value = scope:uma_racehorse.var:uma_race_required_hp }
+					random_list = {
+						25 = { set_variable = { name = uma_race_style value = 1 } }
+						25 = { set_variable = { name = uma_race_style value = 2 } }
+						25 = { set_variable = { name = uma_race_style value = 3 } }
+						25 = { set_variable = { name = uma_race_style value = 4 } }
+					}
+				}
+				uma_initialize_race_phases_effect = yes
+			}
+		}
+
+		# 赛中报道改为比较真实对手，而不是对照抽象目标分数。
 		scope:uma_racehorse = {
-			uma_initialize_race_phases_effect = yes
+			set_variable = { name = uma_race_rank value = 1 }
+			set_variable = { name = uma_race_entry_count value = scope:activity.var:uma_race_entry_count }
+		}
+		scope:activity = {
+			every_in_list = {
+				variable = uma_race_entries
+				limit = {
+					this != scope:uma_racehorse
+					var:uma_race_score > scope:uma_racehorse.var:uma_race_score
+				}
+				scope:uma_racehorse = { change_variable = { name = uma_race_rank add = 1 } }
+			}
+		}
+		scope:uma_racehorse = {
 			if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_mid_target add = 75 } }
+				limit = { var:uma_race_rank = 1 }
 				set_variable = { name = uma_race_report_state value = 3 }
 			}
 			else_if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_mid_target subtract = 75 } }
+				limit = { var:uma_race_rank <= 3 }
 				set_variable = { name = uma_race_report_state value = 2 }
 			}
 			else = { set_variable = { name = uma_race_report_state value = 1 } }
@@ -1100,70 +1158,72 @@ uma.352 = {
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 	immediate = {
-		scope:uma_racehorse = {
-			uma_finish_race_phases_effect = yes
-			if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_target_score add = 300 } }
-				set_variable = { name = uma_race_rank value = 1 }
+		set_variable = { name = uma_race_place_counter value = 0 }
+		scope:activity = {
+			every_in_list = {
+				variable = uma_race_entries
+				uma_finish_race_phases_effect = yes
 			}
-			else_if = {
-				limit = { var:uma_race_score >= var:uma_race_target_score }
-				set_variable = { name = uma_race_rank value = 2 }
+			# CK3原生按角色变量降序排序；每匹赛马因此获得唯一且完整的最终名次。
+			ordered_in_list = {
+				variable = uma_race_entries
+				order_by = var:uma_race_score
+				root = { change_variable = { name = uma_race_place_counter add = 1 } }
+				set_variable = { name = uma_race_rank value = root.var:uma_race_place_counter }
+				if = {
+					limit = { root.var:uma_race_place_counter = 1 }
+					save_scope_as = uma_race_winner
+				}
 			}
-			else_if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_target_score subtract = 300 } }
-				set_variable = { name = uma_race_rank value = 3 }
+
+			# 名次奖励属于实际参赛马娘及其训练员，而不再默认发给主办者。
+			every_in_list = {
+				variable = uma_race_entries
+				if = {
+					limit = { var:uma_race_rank = 1 }
+					uma_apply_race_winner_record_effect = yes
+					change_variable = { name = uma_speed add = 15 }
+					change_variable = { name = uma_stamina add = 15 }
+					change_variable = { name = uma_power add = 15 }
+					change_variable = { name = uma_guts add = 15 }
+					change_variable = { name = uma_wisdom add = 15 }
+					employer ?= {
+						add_gold = 150
+						add_prestige = 200
+						uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
+					}
+				}
+				else_if = {
+					limit = { var:uma_race_rank = 2 }
+					employer ?= {
+						add_gold = 50
+						add_prestige = 100
+						uma_add_gold_trainer_route_experience_effect = { POINTS = 8 }
+					}
+				}
+				else_if = {
+					limit = { var:uma_race_rank = 3 }
+					employer ?= {
+						add_prestige = 50
+						uma_add_gold_trainer_route_experience_effect = { POINTS = 4 }
+					}
+				}
+				else = {
+					employer ?= { uma_add_gold_trainer_route_experience_effect = { POINTS = 1 } }
+				}
 			}
-			else = { set_variable = { name = uma_race_rank value = 4 } }
 		}
 	}
 	option = {
 		name = uma.352.a
-		if = {
-			limit = { scope:uma_racehorse = { var:uma_race_rank = 1 } }
-			add_gold = 150
-			add_prestige = 200
-			uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
-			scope:uma_racehorse = {
-				uma_apply_race_winner_record_effect = yes
-				change_variable = { name = uma_speed add = 15 }
-				change_variable = { name = uma_stamina add = 15 }
-				change_variable = { name = uma_power add = 15 }
-				change_variable = { name = uma_guts add = 15 }
-				change_variable = { name = uma_wisdom add = 15 }
+		scope:activity = {
+			every_in_list = {
+				variable = uma_race_entries
+				uma_clear_race_entry_state_effect = yes
 			}
+			clear_variable_list = uma_race_entries
+			remove_variable = uma_race_entry_count
 		}
-		else_if = {
-			limit = { scope:uma_racehorse = { var:uma_race_rank = 2 } }
-			add_gold = 50
-			add_prestige = 100
-			uma_add_gold_trainer_route_experience_effect = { POINTS = 8 }
-		}
-		else_if = {
-			limit = { scope:uma_racehorse = { var:uma_race_rank = 3 } }
-			add_prestige = 50
-			uma_add_gold_trainer_route_experience_effect = { POINTS = 4 }
-		}
-		else = {
-			uma_add_gold_trainer_route_experience_effect = { POINTS = 1 }
-		}
-		scope:uma_racehorse = {
-			remove_variable = uma_race_grade
-			remove_variable = uma_race_target_score
-			remove_variable = uma_race_distance
-			remove_variable = uma_race_style
-			remove_variable = uma_race_required_hp
-			remove_variable = uma_race_hp
-			remove_variable = uma_race_opening_score
-			remove_variable = uma_race_middle_score
-			remove_variable = uma_race_final_score
-			remove_variable = uma_race_mid_target
-			remove_variable = uma_race_phases_initialized
-			remove_variable = uma_race_phases_finished
-			remove_variable = uma_race_spurt_state
-			remove_variable = uma_race_score
-			remove_variable = uma_race_report_state
-			remove_variable = uma_race_rank
-		}
+		remove_variable = uma_race_place_counter
 	}
 }

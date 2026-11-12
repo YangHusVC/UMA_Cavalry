@@ -992,3 +992,24 @@ uma_finish_race_phases_effect = {
 	change_variable = { name = uma_race_score add = var:uma_race_final_score }
 	set_variable = { name = uma_race_phases_finished value = 1 }
 }
+
+# 清除单届赛事状态。公开优胜记录与以后接入的遗传因子不在此列。
+uma_clear_race_entry_state_effect = {
+	remove_variable = uma_race_grade
+	remove_variable = uma_race_target_score
+	remove_variable = uma_race_distance
+	remove_variable = uma_race_style
+	remove_variable = uma_race_required_hp
+	remove_variable = uma_race_hp
+	remove_variable = uma_race_opening_score
+	remove_variable = uma_race_middle_score
+	remove_variable = uma_race_final_score
+	remove_variable = uma_race_mid_target
+	remove_variable = uma_race_phases_initialized
+	remove_variable = uma_race_phases_finished
+	remove_variable = uma_race_spurt_state
+	remove_variable = uma_race_score
+	remove_variable = uma_race_report_state
+	remove_variable = uma_race_rank
+	remove_variable = uma_race_entry_count
+}
