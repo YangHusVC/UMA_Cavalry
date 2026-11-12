@@ -61,3 +61,7 @@ uma_race_target_c = 1800
 uma_race_target_b = 2400
 uma_race_target_a = 3000
 uma_race_target_s = 3600
+uma_race_hp_sprint = 600
+uma_race_hp_mile = 800
+uma_race_hp_medium = 1050
+uma_race_hp_long = 1400

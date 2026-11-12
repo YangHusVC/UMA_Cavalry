@@ -870,33 +870,125 @@ uma_apply_race_winner_record_effect = {
 	}
 }
 
-uma_calculate_race_score_effect = {
-	set_variable = { name = uma_race_score value = var:uma_speed }
-	change_variable = { name = uma_race_score add = var:uma_speed }
-	change_variable = { name = uma_race_score add = var:uma_speed }
-	change_variable = { name = uma_race_score add = var:uma_stamina }
-	change_variable = { name = uma_race_score add = var:uma_stamina }
-	change_variable = { name = uma_race_score add = var:uma_power }
-	change_variable = { name = uma_race_score add = var:uma_power }
-	change_variable = { name = uma_race_score add = var:uma_guts }
-	change_variable = { name = uma_race_score add = var:uma_wisdom }
+# UMA-051：按序盘和中盘建立一次性状态；赛中报道与最终结算共享这次抽样。
+uma_initialize_race_phases_effect = {
+	set_variable = { name = uma_race_hp value = var:uma_stamina }
+	change_variable = { name = uma_race_hp multiply = 3 }
+	change_variable = { name = uma_race_hp add = { value = var:uma_guts multiply = 0.5 } }
+
+	# 序盘：力量负责起步加速，智慧负责稳定位置。
+	set_variable = { name = uma_race_opening_score value = { value = var:uma_power multiply = 0.75 } }
+	change_variable = { name = uma_race_opening_score add = { value = var:uma_wisdom multiply = 0.5 } }
 	if = {
-		limit = { has_trait = uma_race_skill_acceleration }
-		change_variable = { name = uma_race_score add = 150 }
+		limit = { var:uma_race_style = 1 }
+		change_variable = { name = uma_race_opening_score add = 150 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 2 }
+		change_variable = { name = uma_race_opening_score add = 75 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 3 }
+		change_variable = { name = uma_race_opening_score subtract = 75 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 4 }
+		change_variable = { name = uma_race_opening_score subtract = 150 }
 	}
 	if = {
+		limit = { has_trait = uma_race_skill_acceleration }
+		change_variable = { name = uma_race_opening_score add = 150 }
+	}
+	if = {
+		limit = { var:uma_race_distance = 1 }
+		change_variable = { name = uma_race_opening_score add = 100 }
+	}
+	random_list = {
+		15 = { change_variable = { name = uma_race_opening_score subtract = 75 } }
+		70 = { }
+		15 = { change_variable = { name = uma_race_opening_score add = 75 } }
+	}
+
+	# 中盘：耐力维持速度，智慧控制位置，节奏技能在这里发挥作用。
+	set_variable = { name = uma_race_middle_score value = var:uma_stamina }
+	change_variable = { name = uma_race_middle_score add = { value = var:uma_wisdom multiply = 0.5 } }
+	if = {
 		limit = { has_trait = uma_race_skill_pace }
-		change_variable = { name = uma_race_score add = 150 }
+		change_variable = { name = uma_race_middle_score add = 150 }
+	}
+	if = {
+		limit = { var:uma_race_distance = 4 }
+		change_variable = { name = uma_race_middle_score add = 100 }
+	}
+	random_list = {
+		15 = { change_variable = { name = uma_race_middle_score subtract = 75 } }
+		70 = { }
+		15 = { change_variable = { name = uma_race_middle_score add = 75 } }
+	}
+
+	set_variable = { name = uma_race_score value = var:uma_race_opening_score }
+	change_variable = { name = uma_race_score add = var:uma_race_middle_score }
+	set_variable = { name = uma_race_mid_target value = var:uma_race_target_score }
+	change_variable = { name = uma_race_mid_target multiply = 0.35 }
+	set_variable = { name = uma_race_phases_initialized value = 1 }
+}
+
+# 终盘：速度决定最高速度，力量决定加速，毅力和剩余耐力决定冲刺能否完成。
+uma_finish_race_phases_effect = {
+	if = {
+		limit = { NOT = { exists = var:uma_race_phases_initialized } }
+		uma_initialize_race_phases_effect = yes
+	}
+	set_variable = { name = uma_race_final_score value = var:uma_speed }
+	change_variable = { name = uma_race_final_score add = var:uma_speed }
+	change_variable = { name = uma_race_final_score add = var:uma_speed }
+	change_variable = { name = uma_race_final_score add = var:uma_stamina }
+	change_variable = { name = uma_race_final_score add = var:uma_power }
+	change_variable = { name = uma_race_final_score add = { value = var:uma_power multiply = 0.25 } }
+	change_variable = { name = uma_race_final_score add = var:uma_guts }
+	if = {
+		limit = { var:uma_race_style = 1 }
+		change_variable = { name = uma_race_final_score subtract = 150 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 2 }
+		change_variable = { name = uma_race_final_score subtract = 75 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 3 }
+		change_variable = { name = uma_race_final_score add = 75 }
+	}
+	else_if = {
+		limit = { var:uma_race_style = 4 }
+		change_variable = { name = uma_race_final_score add = 150 }
 	}
 	if = {
 		limit = { has_trait = uma_race_skill_finisher }
-		change_variable = { name = uma_race_score add = 150 }
+		change_variable = { name = uma_race_final_score add = 150 }
+	}
+	if = {
+		limit = { var:uma_race_hp >= var:uma_race_required_hp }
+		change_variable = { name = uma_race_final_score add = 100 }
+		set_variable = { name = uma_race_spurt_state value = 3 }
+	}
+	else_if = {
+		limit = { var:uma_race_hp >= { value = var:uma_race_required_hp subtract = 150 } }
+		set_variable = { name = uma_race_spurt_state value = 2 }
+	}
+	else_if = {
+		limit = { var:uma_race_hp >= { value = var:uma_race_required_hp subtract = 300 } }
+		change_variable = { name = uma_race_final_score subtract = 200 }
+		set_variable = { name = uma_race_spurt_state value = 1 }
+	}
+	else = {
+		change_variable = { name = uma_race_final_score subtract = 400 }
+		set_variable = { name = uma_race_spurt_state value = 0 }
 	}
 	random_list = {
-		10 = { change_variable = { name = uma_race_score subtract = 200 } }
-		20 = { change_variable = { name = uma_race_score subtract = 100 } }
-		40 = { }
-		20 = { change_variable = { name = uma_race_score add = 100 } }
-		10 = { change_variable = { name = uma_race_score add = 200 } }
+		15 = { change_variable = { name = uma_race_final_score subtract = 125 } }
+		70 = { }
+		15 = { change_variable = { name = uma_race_final_score add = 125 } }
 	}
+	change_variable = { name = uma_race_score add = var:uma_race_final_score }
+	set_variable = { name = uma_race_phases_finished value = 1 }
 }

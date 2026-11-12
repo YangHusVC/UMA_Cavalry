@@ -967,6 +967,7 @@ uma.350 = {
 			set_variable = { name = uma_race_grade value = 1 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_c }
 		}
+		trigger_event = uma.353
 	}
 	option = {
 		name = uma.350.b
@@ -974,20 +975,89 @@ uma.350 = {
 			set_variable = { name = uma_race_grade value = 2 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_b }
 		}
+		trigger_event = uma.353
 	}
 	option = {
 		name = uma.350.a
+		trigger = { highest_held_title_tier >= tier_kingdom }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 3 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_a }
 		}
+		trigger_event = uma.353
 	}
 	option = {
 		name = uma.350.s
+		trigger = { highest_held_title_tier >= tier_empire }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 4 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_s }
 		}
+		trigger_event = uma.353
+	}
+}
+
+uma.353 = {
+	type = character_event
+	title = uma.353.title
+	desc = uma.353.desc
+	theme = martial
+	left_portrait = { character = scope:uma_racehorse animation = personality_rational }
+	option = {
+		name = uma.353.sprint
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_distance value = 1 }
+			set_variable = { name = uma_race_required_hp value = uma_race_hp_sprint }
+		}
+		trigger_event = uma.354
+	}
+	option = {
+		name = uma.353.mile
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_distance value = 2 }
+			set_variable = { name = uma_race_required_hp value = uma_race_hp_mile }
+		}
+		trigger_event = uma.354
+	}
+	option = {
+		name = uma.353.medium
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_distance value = 3 }
+			set_variable = { name = uma_race_required_hp value = uma_race_hp_medium }
+		}
+		trigger_event = uma.354
+	}
+	option = {
+		name = uma.353.long
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_distance value = 4 }
+			set_variable = { name = uma_race_required_hp value = uma_race_hp_long }
+		}
+		trigger_event = uma.354
+	}
+}
+
+uma.354 = {
+	type = character_event
+	title = uma.354.title
+	desc = uma.354.desc
+	theme = martial
+	left_portrait = { character = scope:uma_racehorse animation = personality_rational }
+	option = {
+		name = uma.354.front
+		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 1 } }
+	}
+	option = {
+		name = uma.354.pace
+		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 2 } }
+	}
+	option = {
+		name = uma.354.late
+		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 3 } }
+	}
+	option = {
+		name = uma.354.close
+		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 4 } }
 	}
 }
 
@@ -1003,13 +1073,13 @@ uma.351 = {
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 	immediate = {
 		scope:uma_racehorse = {
-			uma_calculate_race_score_effect = yes
+			uma_initialize_race_phases_effect = yes
 			if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_target_score add = 200 } }
+				limit = { var:uma_race_score >= { value = var:uma_race_mid_target add = 75 } }
 				set_variable = { name = uma_race_report_state value = 3 }
 			}
 			else_if = {
-				limit = { var:uma_race_score >= { value = var:uma_race_target_score subtract = 200 } }
+				limit = { var:uma_race_score >= { value = var:uma_race_mid_target subtract = 75 } }
 				set_variable = { name = uma_race_report_state value = 2 }
 			}
 			else = { set_variable = { name = uma_race_report_state value = 1 } }
@@ -1031,7 +1101,7 @@ uma.352 = {
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 	immediate = {
 		scope:uma_racehorse = {
-			uma_calculate_race_score_effect = yes
+			uma_finish_race_phases_effect = yes
 			if = {
 				limit = { var:uma_race_score >= { value = var:uma_race_target_score add = 300 } }
 				set_variable = { name = uma_race_rank value = 1 }
@@ -1080,6 +1150,17 @@ uma.352 = {
 		scope:uma_racehorse = {
 			remove_variable = uma_race_grade
 			remove_variable = uma_race_target_score
+			remove_variable = uma_race_distance
+			remove_variable = uma_race_style
+			remove_variable = uma_race_required_hp
+			remove_variable = uma_race_hp
+			remove_variable = uma_race_opening_score
+			remove_variable = uma_race_middle_score
+			remove_variable = uma_race_final_score
+			remove_variable = uma_race_mid_target
+			remove_variable = uma_race_phases_initialized
+			remove_variable = uma_race_phases_finished
+			remove_variable = uma_race_spurt_state
 			remove_variable = uma_race_score
 			remove_variable = uma_race_report_state
 			remove_variable = uma_race_rank
