@@ -639,6 +639,70 @@ uma_inherit_single_race_factor_effect = {
 	}
 }
 
+# UMA-080：当前角色为请求方；两名参与者由保存作用域提供。价格只读取公开优胜履历。
+uma_calculate_cross_court_breeding_price_effect = {
+	set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_base_price }
+	if = {
+		limit = {
+			OR = {
+				scope:uma_breeding_first = { has_character_modifier = uma_race_winner_record_s }
+				scope:uma_breeding_second = { has_character_modifier = uma_race_winner_record_s }
+			}
+		}
+		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_s }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:uma_breeding_first = { has_character_modifier = uma_race_winner_record_a }
+				scope:uma_breeding_second = { has_character_modifier = uma_race_winner_record_a }
+			}
+		}
+		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_a }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:uma_breeding_first = { has_character_modifier = uma_race_winner_record_b }
+				scope:uma_breeding_second = { has_character_modifier = uma_race_winner_record_b }
+			}
+		}
+		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_b }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:uma_breeding_first = { has_character_modifier = uma_race_winner_record_c }
+				scope:uma_breeding_second = { has_character_modifier = uma_race_winner_record_c }
+			}
+		}
+		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_c }
+	}
+
+	# 双方都至少拥有一项公开优胜履历时，按较高档位再乘溢价。
+	if = {
+		limit = {
+			scope:uma_breeding_first = {
+				OR = {
+					has_character_modifier = uma_race_winner_record_c
+					has_character_modifier = uma_race_winner_record_b
+					has_character_modifier = uma_race_winner_record_a
+					has_character_modifier = uma_race_winner_record_s
+				}
+			}
+			scope:uma_breeding_second = {
+				OR = {
+					has_character_modifier = uma_race_winner_record_c
+					has_character_modifier = uma_race_winner_record_b
+					has_character_modifier = uma_race_winner_record_a
+					has_character_modifier = uma_race_winner_record_s
+				}
+			}
+		}
+		change_variable = { name = uma_cross_court_breeding_price multiply = uma_cross_court_breeding_double_winner_multiplier }
+	}
+}
+
 uma_generate_ability_factor_effect = {
 	random_list = {
 		20 = { set_variable = { name = uma_speed_factor_stars value = $STARS$ } }

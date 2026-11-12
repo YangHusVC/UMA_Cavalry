@@ -155,6 +155,94 @@ uma_select_breeding_second_interaction = {
 	}
 }
 
+# UMA-080：本宫廷的种马娘是请求方血统，交互目标是另一宫廷的成年马娘。
+# 目标本人不会自动决定交易；请求送到她的宫廷主，由宫廷主接受或拒绝。
+uma_cross_court_breeding_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 118
+	desc = uma_cross_court_breeding_interaction_desc
+	auto_accept = yes
+	ai_frequency = 60
+	ai_targets = {
+		# 低频扫描同一大领地内的其他宫廷，避免每次遍历整张世界地图。
+		ai_recipients = realm_characters
+		max = 20
+	}
+
+	is_shown = {
+		scope:actor = {
+			has_trait = uma_trainer
+			exists = court_position:uma_breeding_mare_court_position
+		}
+		scope:recipient = {
+			has_trait = uma_horse_girl
+			OR = {
+				is_landed = yes
+				exists = employer
+			}
+			NOT = { is_courtier_of = scope:actor }
+			this != scope:actor
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+			is_available = yes
+			gold >= uma_cross_court_breeding_base_price
+			NOT = { has_character_flag = uma_cross_court_breeding_cooldown }
+			court_position:uma_breeding_mare_court_position = {
+				is_alive = yes
+				is_adult = yes
+				has_trait = uma_horse_girl
+				NOT = { is_close_family_of = scope:recipient }
+			}
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { has_character_flag = uma_cross_court_breeding_cooldown }
+		}
+	}
+
+	on_auto_accept = {
+		scope:recipient = {
+			save_scope_as = uma_breeding_second
+			if = {
+				limit = { is_landed = yes }
+				save_scope_as = uma_market_owner
+			}
+			else = { employer = { save_scope_as = uma_market_owner } }
+		}
+		scope:actor = {
+			save_scope_as = uma_market_requester
+			court_position:uma_breeding_mare_court_position = { save_scope_as = uma_breeding_first }
+			uma_calculate_cross_court_breeding_price_effect = yes
+			trigger_event = { id = uma.206 }
+		}
+	}
+
+	ai_potential = {
+		has_trait = uma_trainer
+		gold >= uma_cross_court_breeding_base_price
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 2
+			gold >= uma_cross_court_breeding_price_s
+			scope:recipient = { has_character_modifier = uma_race_winner_record_s }
+		}
+		modifier = {
+			add = 1
+			gold >= uma_cross_court_breeding_price_a
+			scope:recipient = { has_character_modifier = uma_race_winner_record_a }
+		}
+	}
+}
+
 uma_train_trainee_interaction = {
 	icon = designate_favorite
 	category = interaction_category_friendly

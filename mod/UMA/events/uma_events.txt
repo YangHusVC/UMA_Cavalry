@@ -394,6 +394,82 @@ uma.205 = {
 	option = { name = uma.205.a }
 }
 
+# UMA-080：请求方先核对动态报价，再把请求交给外廷马娘的宫廷主。
+uma.206 = {
+	type = character_event
+	title = uma.206.title
+	desc = uma.206.desc
+	theme = faith
+	left_portrait = { character = scope:uma_breeding_first animation = personality_rational }
+	right_portrait = { character = scope:uma_breeding_second animation = personality_bold }
+
+	option = {
+		name = uma.206.send
+		trigger = {
+			gold >= var:uma_cross_court_breeding_price
+			scope:uma_market_owner = { is_alive = yes }
+			NOT = { is_at_war_with = scope:uma_market_owner }
+		}
+		ai_chance = { base = 100 }
+		scope:uma_market_owner = { trigger_event = { id = uma.207 } }
+	}
+	option = {
+		name = uma.206.cancel
+		ai_chance = { base = 0 }
+		remove_variable = uma_cross_court_breeding_price
+	}
+}
+
+uma.207 = {
+	type = character_event
+	title = uma.207.title
+	desc = uma.207.desc
+	theme = faith
+	left_portrait = { character = scope:uma_breeding_second animation = personality_bold }
+	right_portrait = { character = scope:uma_market_requester animation = personality_rational }
+
+	option = {
+		name = uma.207.accept
+		trigger = {
+			scope:uma_market_requester = {
+				gold >= var:uma_cross_court_breeding_price
+				is_alive = yes
+				NOT = { is_at_war_with = root }
+			}
+			scope:uma_breeding_first = { is_alive = yes is_adult = yes }
+			scope:uma_breeding_second = { is_alive = yes is_adult = yes }
+		}
+		ai_chance = { base = 75 }
+		add_gold = scope:uma_market_requester.var:uma_cross_court_breeding_price
+		scope:uma_breeding_second = {
+			add_character_flag = { flag = uma_cross_court_breeding_cooldown years = uma_cross_court_breeding_cooldown_years }
+		}
+		scope:uma_market_requester = {
+			add_gold = { value = var:uma_cross_court_breeding_price multiply = -1 }
+			add_character_flag = { flag = uma_cross_court_breeding_cooldown years = uma_cross_court_breeding_cooldown_years }
+			trigger_event = { id = uma.205 }
+			remove_variable = uma_cross_court_breeding_price
+		}
+	}
+	option = {
+		name = uma.207.decline
+		ai_chance = { base = 25 }
+		scope:uma_market_requester = {
+			remove_variable = uma_cross_court_breeding_price
+			trigger_event = { id = uma.208 }
+		}
+	}
+}
+
+uma.208 = {
+	type = character_event
+	title = uma.208.title
+	desc = uma.208.desc
+	theme = faith
+	left_portrait = { character = scope:uma_breeding_second animation = personality_irrational }
+	option = { name = uma.208.a }
+}
+
 uma.300 = {
 	type = character_event
 	title = uma.300.title
