@@ -1459,6 +1459,7 @@ uma.352 = {
 					limit = { var:uma_race_rank = 1 }
 					uma_apply_race_winner_record_effect = yes
 					uma_award_race_factor_effect = yes
+					uma_advance_champion_horse_girl_trait_effect = yes
 					change_variable = { name = uma_speed add = 15 }
 					change_variable = { name = uma_stamina add = 15 }
 					change_variable = { name = uma_power add = 15 }
@@ -1467,6 +1468,7 @@ uma.352 = {
 					var:uma_race_trainer ?= {
 						add_gold = 150
 						add_prestige = 200
+						uma_advance_champion_trainer_trait_effect = yes
 						uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
 					}
 				}
