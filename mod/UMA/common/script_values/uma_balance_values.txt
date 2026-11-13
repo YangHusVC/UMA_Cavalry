@@ -92,6 +92,12 @@ uma_race_bet_odds_midfield = 5
 uma_race_bet_odds_outsider = 8
 uma_race_bet_odds_longshot = 12
 
+# UMA-030/031：文化特殊马娘兵团的决议招募成本与冷却。
+uma_special_archer_recruit_cost = 400
+uma_special_paladin_recruit_cost = 800
+uma_special_gunpowder_recruit_cost = 1200
+uma_special_regiment_cooldown_years = 5
+
 uma_race_activity_dynamic_cost = {
 	value = uma_race_activity_cost
 	if = {
