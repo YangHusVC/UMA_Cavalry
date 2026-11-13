@@ -1720,3 +1720,15 @@ uma.357 = {
 		remove_variable = uma_race_bet_outcome
 	}
 }
+
+# UMA-061：无需打开其他角色的庄园页面，也能查询特雷森学园的核心归属。
+uma.400 = {
+	type = character_event
+	title = uma.400.title
+	desc = uma.400.desc
+	theme = realm
+	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
+	option = {
+		name = uma.400.a
+	}
+}

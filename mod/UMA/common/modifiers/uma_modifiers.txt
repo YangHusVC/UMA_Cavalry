@@ -83,3 +83,11 @@ uma_race_victory_stage = {
 	monthly_prestige = 0.25
 	general_opinion = 5
 }
+
+# 主资助者的第一版基础反馈。合作席位和设施分成会在后续脚本中叠加，而不是塞进这里。
+uma_tracen_main_patron_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	learning = 1
+	monthly_lifestyle_xp_gain_mult = 0.05
+}

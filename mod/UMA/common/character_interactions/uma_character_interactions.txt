@@ -347,3 +347,186 @@ uma_view_training_status_interaction = {
 		scope:actor = { trigger_event = { id = uma.304 } }
 	}
 }
+
+# UMA-059—UMA-061：玩家选择创始育马者，并在同一交互中明确选择一块非首都直辖伯爵领。
+# 这一入口只建立唯一的第一座特雷森学园；后续争夺、易手与合作均围绕该实体领地展开。
+uma_found_tracen_academy_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 140
+	desc = uma_found_tracen_academy_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	target_type = title
+	target_source = actor
+	target_filter = domain_titles
+
+	is_available = {
+		is_ai = no
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { exists = global_var:uma_tracen_academy_title }
+		any_held_county = {
+			this != root.capital_county
+			title_province = {
+				has_holding = yes
+				has_holding_type = castle_holding
+				has_special_building = no
+			}
+		}
+	}
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			NOT = { exists = global_var:uma_tracen_academy_title }
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			is_landed = no
+			is_courtier_of = scope:actor
+			exists = house
+			OR = {
+				has_trait = uma_trainer
+				has_trait = uma_horse_girl
+			}
+		}
+	}
+
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			holder = scope:actor
+			this != scope:actor.capital_county
+			title_province = {
+				has_holding = yes
+				has_holding_type = castle_holding
+				has_special_building = no
+			}
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		exists = scope:target
+		scope:target = {
+			tier = tier_county
+			holder = scope:actor
+			this != scope:actor.capital_county
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_at_war = no
+			highest_held_title_tier >= tier_duchy
+			NOT = { exists = global_var:uma_tracen_academy_title }
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			is_available = yes
+			is_landed = no
+			is_courtier_of = scope:actor
+			exists = house
+		}
+	}
+
+	cost = { gold = 1500 }
+
+	on_auto_accept = {
+		scope:actor = { save_scope_as = uma_tracen_patron }
+		scope:recipient = { save_scope_as = uma_tracen_founder }
+		scope:target = { save_scope_as = uma_tracen_title }
+
+		set_global_variable = {
+			name = uma_tracen_academy_title
+			value = scope:uma_tracen_title
+		}
+		scope:uma_tracen_title = {
+			set_variable = {
+				name = uma_tracen_founder_house
+				value = scope:uma_tracen_founder.house
+			}
+			set_variable = {
+				name = uma_tracen_main_patron
+				value = scope:uma_tracen_patron
+			}
+		}
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = uma_tracen_grant_change
+			add_claim_on_loss = no
+		}
+		scope:uma_tracen_title = {
+			change_title_holder = {
+				holder = scope:uma_tracen_founder
+				change = scope:uma_tracen_grant_change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:uma_tracen_grant_change
+
+		scope:uma_tracen_founder = {
+			change_government = uma_tracen_academy_government
+			add_character_flag = uma_tracen_headmaster
+		}
+		scope:uma_tracen_patron = {
+			add_character_modifier = { modifier = uma_tracen_main_patron_modifier }
+		}
+
+		scope:uma_tracen_title.title_province = {
+			if = {
+				limit = { has_special_building_slot = no }
+				add_special_building_slot = uma_tracen_academy_01
+			}
+			else = {
+				add_special_building = uma_tracen_academy_01
+			}
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}
+
+# 不要求玩家能打开他人的庄园界面；从学园长的角色交互即可读取机构归属。
+uma_view_tracen_overview_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 108
+	desc = uma_view_tracen_overview_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		exists = global_var:uma_tracen_academy_title
+		scope:recipient = { has_character_flag = uma_tracen_headmaster }
+		global_var:uma_tracen_academy_title = { holder = scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_alive = yes
+			has_government = uma_tracen_academy_government
+		}
+		global_var:uma_tracen_academy_title = {
+			exists = var:uma_tracen_founder_house
+			exists = var:uma_tracen_main_patron
+		}
+	}
+
+	on_auto_accept = {
+		global_var:uma_tracen_academy_title = {
+			save_scope_as = uma_tracen_title
+			holder = { save_scope_as = uma_tracen_headmaster }
+			var:uma_tracen_founder_house = { save_scope_as = uma_tracen_founder_house }
+			var:uma_tracen_main_patron = { save_scope_as = uma_tracen_patron }
+		}
+		scope:actor = { trigger_event = { id = uma.400 } }
+	}
+
+	ai_will_do = { base = 0 }
+}
