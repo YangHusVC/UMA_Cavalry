@@ -1,4 +1,7 @@
-﻿uma_light_runners = {
+﻿@provisions_cost_cavalry_cheap = 7
+@provisions_cost_cavalry_expensive = 21
+
+uma_light_runners = {
 	type = light_cavalry
 
 	# 略弱于 1.20 原版轻骑兵（22/15/30/30），把后期强度留给军事顾问。
