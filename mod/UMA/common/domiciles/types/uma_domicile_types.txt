@@ -1,0 +1,67 @@
+﻿uma_breeder_estate = {
+	allowed_for_character = {
+		has_government = uma_tracen_academy_government
+	}
+
+	rename_window = primary_title
+	illustration = "gfx/interface/illustrations/event_scenes/ep3_medi_estate.dds"
+	icon = "gfx/interface/icons/flat_icons/estate.dds"
+	map_pin_texture = "gfx/interface/icons/map_icons/map_icon_estate.dds"
+	map_pin_anchor = left
+	map_pin_lobby = yes
+	can_move_manually = no
+	construction_soundeffect = "event:/SFX/UI/Unique/Construction/Building/sfx_ui_unique_construction_building_generic"
+	base_external_slots = 2
+
+	domicile_building_slots = {
+		main_slot = {
+			slot_type = main
+			position = { 39% 35% }
+			size = { 22% 40% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_grain_fields_byzantine_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+		external_slot_1 = {
+			position = { 17% 8% }
+			size = { 15% 30% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+		external_slot_2 = {
+			position = { 67% 8% }
+			size = { 15% 30% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+	}
+
+	domicile_asset = {
+		background = "gfx/interface/window_domiciles/estate_background_green_terrain.dds"
+		foreground = "gfx/interface/window_domiciles/estate_background_green_terrain_foreground.dds"
+		ambience = "event:/DLC/EP3/SFX/Ambience/2D/Domicile/ep3_amb_2d_domicile_green_lands"
+	}
+}
