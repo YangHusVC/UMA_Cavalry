@@ -97,6 +97,27 @@ uma_on_birthday = {
 	}
 }
 
+on_death = {
+	on_actions = { uma_tracen_cooperator_on_death }
+}
+
+# 已死亡合作者不会永久占用有限席位。
+uma_tracen_cooperator_on_death = {
+	effect = {
+		if = {
+			limit = { exists = var:uma_tracen_cooperation_title }
+			save_scope_as = uma_tracen_dead_cooperator
+			var:uma_tracen_cooperation_title = {
+				remove_list_variable = {
+					name = uma_tracen_cooperators
+					target = scope:uma_tracen_dead_cooperator
+				}
+			}
+			remove_variable = uma_tracen_cooperation_title
+		}
+	}
+}
+
 yearly_global_pulse = {
 	on_actions = { uma_special_race_yearly_pulse }
 }

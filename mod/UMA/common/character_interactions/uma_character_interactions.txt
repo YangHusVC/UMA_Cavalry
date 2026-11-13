@@ -530,3 +530,91 @@ uma_view_tracen_overview_interaction = {
 
 	ai_will_do = { base = 0 }
 }
+
+# UMA-060：同一最高领地内的其他有地统治者可向学园长申请两个基础合作席位。
+# 费用只在学园长接受后转移；拒绝不会扣款。五年到期或申请者死亡时自动释放席位。
+uma_request_tracen_cooperation_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 106
+	desc = uma_request_tracen_cooperation_interaction_desc
+	common_interaction = yes
+
+	is_shown = {
+		exists = global_var:uma_tracen_academy_title
+		scope:actor = {
+			is_alive = yes
+			is_adult = yes
+			is_landed = yes
+		}
+		scope:recipient = {
+			is_alive = yes
+			has_character_flag = uma_tracen_headmaster
+			has_government = uma_tracen_academy_government
+		}
+		scope:actor != scope:recipient
+		scope:actor.top_liege = scope:recipient.top_liege
+		global_var:uma_tracen_academy_title = {
+			holder = scope:recipient
+			NOT = { var:uma_tracen_main_patron = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			gold >= uma_tracen_cooperation_fee
+			NOT = { has_character_modifier = uma_tracen_cooperation_modifier }
+		}
+		global_var:uma_tracen_academy_title = {
+			NOT = {
+				is_target_in_variable_list = {
+					name = uma_tracen_cooperators
+					target = scope:actor
+				}
+			}
+			OR = {
+				NOT = { has_variable_list = uma_tracen_cooperators }
+				variable_list_size = {
+					name = uma_tracen_cooperators
+					value < uma_tracen_cooperation_slot_limit
+				}
+			}
+		}
+	}
+
+	greeting = positive
+	notification_text = uma_request_tracen_cooperation_interaction_notification
+
+	on_accept = {
+		scope:actor = { save_scope_as = uma_tracen_new_cooperator }
+		global_var:uma_tracen_academy_title = {
+			add_to_variable_list = {
+				name = uma_tracen_cooperators
+				target = scope:uma_tracen_new_cooperator
+			}
+		}
+		scope:actor = {
+			add_gold = { value = uma_tracen_cooperation_fee multiply = -1 }
+			add_character_modifier = {
+				modifier = uma_tracen_cooperation_modifier
+				years = uma_tracen_cooperation_years
+			}
+			set_variable = {
+				name = uma_tracen_cooperation_title
+				value = global_var:uma_tracen_academy_title
+			}
+			trigger_event = { id = uma.410 years = uma_tracen_cooperation_years }
+		}
+		scope:recipient = { add_gold = uma_tracen_cooperation_fee }
+	}
+
+	ai_accept = {
+		base = 75
+		modifier = {
+			add = -50
+			scope:recipient = { opinion = { target = scope:actor value < 0 } }
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}

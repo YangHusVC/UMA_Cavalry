@@ -1725,10 +1725,53 @@ uma.357 = {
 uma.400 = {
 	type = character_event
 	title = uma.400.title
-	desc = uma.400.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					global_var:uma_tracen_academy_title = {
+						NOT = { has_variable_list = uma_tracen_cooperators }
+					}
+				}
+				desc = uma.400.desc.empty
+			}
+			triggered_desc = {
+				trigger = {
+					global_var:uma_tracen_academy_title = {
+						variable_list_size = {
+							name = uma_tracen_cooperators
+							value = 1
+						}
+					}
+				}
+				desc = uma.400.desc.one
+			}
+			desc = uma.400.desc.full
+		}
+	}
 	theme = realm
 	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
 	option = {
 		name = uma.400.a
+	}
+}
+
+# UMA-060：合作期限结束后释放 title 变量列表中的席位；隐藏事件不打扰玩家。
+uma.410 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		save_scope_as = uma_tracen_expiring_cooperator
+		if = {
+			limit = { exists = var:uma_tracen_cooperation_title }
+			var:uma_tracen_cooperation_title = {
+				remove_list_variable = {
+					name = uma_tracen_cooperators
+					target = scope:uma_tracen_expiring_cooperator
+				}
+			}
+		}
+		remove_character_modifier = uma_tracen_cooperation_modifier
+		remove_variable = uma_tracen_cooperation_title
 	}
 }

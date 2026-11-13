@@ -22,6 +22,11 @@ uma_cross_court_breeding_price_s = 12000
 uma_cross_court_breeding_double_winner_multiplier = 1.5
 uma_cross_court_breeding_cooldown_years = 3
 
+# UMA-060：特雷森合作席位。费用、期限和基础容量均留待最终数值平衡。
+uma_tracen_cooperation_fee = 500
+uma_tracen_cooperation_years = 5
+uma_tracen_cooperation_slot_limit = 2
+
 uma_initial_stat_c = 80
 uma_initial_stat_b = 120
 uma_initial_stat_a = 180

@@ -91,3 +91,11 @@ uma_tracen_main_patron_modifier = {
 	learning = 1
 	monthly_lifestyle_xp_gain_mult = 0.05
 }
+
+# 五年合作席位只提供基础机构反馈；担当赴学园的直接培育收益另由 UMA-060 后续活动处理。
+uma_tracen_cooperation_modifier = {
+	icon = learning_positive
+	monthly_prestige = 0.25
+	learning = 1
+	monthly_lifestyle_xp_gain_mult = 0.03
+}
