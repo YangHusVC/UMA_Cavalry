@@ -1408,7 +1408,179 @@ uma.351 = {
 			else = { set_variable = { name = uma_race_report_state value = 1 } }
 		}
 	}
-	option = { name = uma.351.a }
+	option = {
+		name = uma.351.a
+		if = {
+			limit = { is_ai = no }
+			trigger_event = uma.355
+		}
+	}
+}
+
+# UMA-055：十二席独赢盘口。中盘分数只用来形成赔率，终盘随机与冲刺尚未结算。
+uma.355 = {
+	type = character_event
+	title = uma.355.title
+	desc = uma.355.desc
+	theme = stewardship
+	left_portrait = root
+	immediate = {
+		remove_variable = uma_race_bet_target
+		remove_variable = uma_race_bet_multiplier
+		remove_variable = uma_race_bet_stake
+		remove_variable = uma_race_bet_payout
+		remove_variable = uma_race_bet_outcome
+		set_variable = { name = uma_race_odds_counter value = 0 }
+		scope:activity = {
+			ordered_in_list = {
+				variable = uma_race_entries
+				order_by = var:uma_race_score
+				root = { change_variable = { name = uma_race_odds_counter add = 1 } }
+				if = {
+					limit = { root.var:uma_race_odds_counter = 1 }
+					set_variable = { name = uma_race_odds value = uma_race_bet_odds_favorite }
+					save_scope_as = uma_bet_first
+				}
+				else_if = {
+					limit = { root.var:uma_race_odds_counter <= 3 }
+					set_variable = { name = uma_race_odds value = uma_race_bet_odds_contender }
+					if = { limit = { root.var:uma_race_odds_counter = 2 } save_scope_as = uma_bet_second }
+					else = { save_scope_as = uma_bet_third }
+				}
+				else_if = {
+					limit = { root.var:uma_race_odds_counter <= 6 }
+					set_variable = { name = uma_race_odds value = uma_race_bet_odds_midfield }
+					if = { limit = { root.var:uma_race_odds_counter = 4 } save_scope_as = uma_bet_fourth }
+					else_if = { limit = { root.var:uma_race_odds_counter = 5 } save_scope_as = uma_bet_fifth }
+					else = { save_scope_as = uma_bet_sixth }
+				}
+				else_if = {
+					limit = { root.var:uma_race_odds_counter <= 9 }
+					set_variable = { name = uma_race_odds value = uma_race_bet_odds_outsider }
+					if = { limit = { root.var:uma_race_odds_counter = 7 } save_scope_as = uma_bet_seventh }
+					else_if = { limit = { root.var:uma_race_odds_counter = 8 } save_scope_as = uma_bet_eighth }
+					else = { save_scope_as = uma_bet_ninth }
+				}
+				else = {
+					set_variable = { name = uma_race_odds value = uma_race_bet_odds_longshot }
+					if = { limit = { root.var:uma_race_odds_counter = 10 } save_scope_as = uma_bet_tenth }
+					else_if = { limit = { root.var:uma_race_odds_counter = 11 } save_scope_as = uma_bet_eleventh }
+					else = { save_scope_as = uma_bet_twelfth }
+				}
+			}
+		}
+	}
+	option = {
+		name = uma.355.pick.1
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_first }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_first.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.2
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_second }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_second.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.3
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_third }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_third.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.4
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_fourth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_fourth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.5
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_fifth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_fifth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.6
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_sixth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_sixth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.7
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_seventh }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_seventh.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.8
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_eighth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_eighth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.9
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_ninth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_ninth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.10
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_tenth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_tenth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.11
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_eleventh }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_eleventh.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pick.12
+		set_variable = { name = uma_race_bet_target value = scope:uma_bet_twelfth }
+		set_variable = { name = uma_race_bet_multiplier value = scope:uma_bet_twelfth.var:uma_race_odds }
+		trigger_event = uma.356
+	}
+	option = {
+		name = uma.355.pass
+		remove_variable = uma_race_odds_counter
+	}
+}
+
+uma.356 = {
+	type = character_event
+	title = uma.356.title
+	desc = uma.356.desc
+	theme = stewardship
+	left_portrait = { character = root.var:uma_race_bet_target animation = personality_bold }
+	option = {
+		name = uma.356.small
+		trigger = { gold >= uma_race_bet_stake_small }
+		remove_short_term_gold = uma_race_bet_stake_small
+		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_small }
+		remove_variable = uma_race_odds_counter
+	}
+	option = {
+		name = uma.356.medium
+		trigger = { gold >= uma_race_bet_stake_medium }
+		remove_short_term_gold = uma_race_bet_stake_medium
+		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_medium }
+		remove_variable = uma_race_odds_counter
+	}
+	option = {
+		name = uma.356.large
+		trigger = { gold >= uma_race_bet_stake_large }
+		remove_short_term_gold = uma_race_bet_stake_large
+		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_large }
+		remove_variable = uma_race_odds_counter
+	}
+	option = {
+		name = uma.356.back
+		remove_variable = uma_race_bet_target
+		remove_variable = uma_race_bet_multiplier
+		remove_variable = uma_race_odds_counter
+	}
 }
 
 uma.352 = {
@@ -1422,6 +1594,8 @@ uma.352 = {
 			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank >= 4 } } desc = uma.352.fourth }
 		}
 		desc = uma.352.leaderboard
+		triggered_desc = { trigger = { var:uma_race_bet_outcome = 1 } desc = uma.352.bet.win }
+		triggered_desc = { trigger = { var:uma_race_bet_outcome = 0 } desc = uma.352.bet.lose }
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
@@ -1492,9 +1666,43 @@ uma.352 = {
 				}
 			}
 		}
+
+		# 独赢注在最终冠军确定后才结算；倍率包含本金返还。
+		if = {
+			limit = { exists = var:uma_race_bet_stake }
+			set_variable = { name = uma_race_bet_payout value = var:uma_race_bet_stake }
+			change_variable = { name = uma_race_bet_payout multiply = var:uma_race_bet_multiplier }
+			if = {
+				limit = { var:uma_race_bet_target = scope:uma_race_winner }
+				add_gold = var:uma_race_bet_payout
+				set_variable = { name = uma_race_bet_outcome value = 1 }
+			}
+			else = { set_variable = { name = uma_race_bet_outcome value = 0 } }
+		}
+		scope:uma_race_winner.var:uma_race_trainer ?= { save_scope_as = uma_race_winning_trainer }
 	}
 	option = {
 		name = uma.352.a
+		trigger_event = uma.357
+	}
+}
+
+# UMA-057：冠军与实际训练员共同登台；随后才清除本届赛事状态。
+uma.357 = {
+	type = character_event
+	title = uma.357.title
+	desc = uma.357.desc
+	theme = martial
+	left_portrait = { character = scope:uma_race_winner animation = happiness }
+	right_portrait = { character = scope:uma_race_winning_trainer animation = admiration }
+	immediate = {
+		scope:uma_race_winner = {
+			add_character_modifier = { modifier = uma_race_victory_stage years = 1 }
+		}
+	}
+	option = {
+		name = uma.357.a
+		add_stress = minor_stress_loss
 		scope:activity = {
 			every_in_list = {
 				variable = uma_race_entries
@@ -1504,5 +1712,11 @@ uma.352 = {
 			remove_variable = uma_race_entry_count
 		}
 		remove_variable = uma_race_place_counter
+		remove_variable = uma_race_odds_counter
+		remove_variable = uma_race_bet_target
+		remove_variable = uma_race_bet_multiplier
+		remove_variable = uma_race_bet_stake
+		remove_variable = uma_race_bet_payout
+		remove_variable = uma_race_bet_outcome
 	}
 }

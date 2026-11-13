@@ -82,6 +82,16 @@ uma_race_npc_bonus_b = 220
 uma_race_npc_bonus_a = 280
 uma_race_npc_bonus_s = 340
 
+# UMA-055：十二席独赢盘口。倍率包含返还的本金；名次越靠后的冷门赔率越高。
+uma_race_bet_stake_small = 50
+uma_race_bet_stake_medium = 200
+uma_race_bet_stake_large = 500
+uma_race_bet_odds_favorite = 2
+uma_race_bet_odds_contender = 3
+uma_race_bet_odds_midfield = 5
+uma_race_bet_odds_outsider = 8
+uma_race_bet_odds_longshot = 12
+
 uma_race_activity_dynamic_cost = {
 	value = uma_race_activity_cost
 	if = {

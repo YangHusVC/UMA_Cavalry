@@ -76,3 +76,10 @@ uma_race_winner_record_c = { icon = prestige_positive }
 uma_race_winner_record_b = { icon = prestige_positive }
 uma_race_winner_record_a = { icon = prestige_positive }
 uma_race_winner_record_s = { icon = prestige_positive }
+
+# UMA-057：领奖台聚光为短期舞台效果，不改变永久优胜履历。
+uma_race_victory_stage = {
+	icon = prestige_positive
+	monthly_prestige = 0.25
+	general_opinion = 5
+}

@@ -1305,6 +1305,7 @@ uma_clear_race_entry_state_effect = {
 	remove_variable = uma_race_entry_count
 	remove_variable = uma_race_trainer
 	remove_variable = uma_race_special_id
+	remove_variable = uma_race_odds
 }
 
 # 固定S级赛历主办者若尚未进入训练员体系，则自动获得一名符合资格的S级赛马。
