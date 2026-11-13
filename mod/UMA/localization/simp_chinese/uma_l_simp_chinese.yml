@@ -469,3 +469,8 @@
  uma_race_victory_stage:0 "胜者舞台聚光"
  uma_race_victory_stage_desc:0 "刚刚登上大赛冠军领奖台的马娘仍是各地瞩目的焦点。该短期舞台效果不替代永久优胜履历，也不是遗传因子。"
  death_uma_short_lifespan:0 "因马娘短暂的天寿而离世"
+
+ uma_light_runners:0 "马娘轻装跑者"
+ uma_light_runners_flavor:0 "#F 由马娘组成的轻装机动部队。她们以速度、纪律和出色的追击能力弥补防护不足；未经专门指导时，其正面战力并不会天然胜过同时代轻骑兵。#!"
+ uma_heavy_runners:0 "马娘重装跑者"
+ uma_heavy_runners_flavor:0 "#F 身披重甲的马娘冲击部队。沉重装备压低了她们的灵活性，只有成熟的训练体系和优秀军事顾问才能充分发挥其力量与耐力。#!"

@@ -1,0 +1,104 @@
+﻿uma_light_runners = {
+	type = light_cavalry
+
+	# 略弱于 1.20 原版轻骑兵（22/15/30/30），把后期强度留给军事顾问。
+	damage = 20
+	toughness = 15
+	pursuit = 30
+	screen = 28
+
+	terrain_bonus = {
+		plains = { damage = 15 pursuit = 5 }
+		drylands = { damage = 10 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -25 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		OR = {
+			culture = culture:uma
+			has_trait = uma_trainer
+			has_trait = uma_horse_girl
+		}
+		NOT = { government_has_flag = government_is_in_steppe }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	buy_cost = { gold = light_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
+	provision_cost = @provisions_cost_cavalry_cheap
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_light_cavalry }
+	allowed_in_hired_troops = no
+
+	illustration = {
+		reference = light_cavalry_asia
+	}
+}
+
+uma_heavy_runners = {
+	type = heavy_cavalry
+
+	# 略弱于 1.20 原版披甲骑兵（100/35/20/0），同样预留顾问成长空间。
+	damage = 92
+	toughness = 34
+	pursuit = 20
+	screen = 0
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 25 }
+		hills = { damage = -20 }
+		mountains = { damage = -70 }
+		desert_mountains = { damage = -70 }
+		wetlands = { damage = -70 toughness = -10 pursuit = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		OR = {
+			culture = culture:uma
+			has_trait = uma_trainer
+			has_trait = uma_horse_girl
+		}
+		culture = { has_innovation = innovation_arched_saddle }
+		NOT = { government_has_flag = government_is_in_steppe }
+		NOT = {
+			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
+		}
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = @provisions_cost_cavalry_expensive
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+
+	illustration = {
+		reference = heavy_cavalry_asia
+	}
+}
