@@ -98,7 +98,10 @@ uma_on_birthday = {
 }
 
 on_death = {
-	on_actions = { uma_tracen_cooperator_on_death }
+	on_actions = {
+		uma_tracen_cooperator_on_death
+		uma_tracen_student_on_death
+	}
 }
 
 # 已死亡合作者不会永久占用有限席位。
@@ -114,6 +117,25 @@ uma_tracen_cooperator_on_death = {
 				}
 			}
 			remove_variable = uma_tracen_cooperation_title
+		}
+	}
+}
+
+# 进修生死亡时清除原训练员的待结业目标，避免下一次委派被过期变量阻塞。
+uma_tracen_student_on_death = {
+	effect = {
+		if = {
+			limit = { has_character_modifier = uma_tracen_student_modifier }
+			save_scope_as = uma_tracen_dead_student
+			employer ?= {
+				if = {
+					limit = {
+						exists = var:uma_tracen_current_student
+						var:uma_tracen_current_student = scope:uma_tracen_dead_student
+					}
+					remove_variable = uma_tracen_current_student
+				}
+			}
 		}
 	}
 }

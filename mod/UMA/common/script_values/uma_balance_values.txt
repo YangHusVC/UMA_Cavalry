@@ -27,6 +27,13 @@ uma_tracen_cooperation_fee = 500
 uma_tracen_cooperation_years = 5
 uma_tracen_cooperation_slot_limit = 2
 
+# UMA-060：担当进修第一版。委派期间不解除担当职位，避免中断玩家的可见故事循环。
+uma_tracen_study_years = 1
+uma_tracen_study_birthday_growth = 10
+uma_tracen_study_completion_growth = 15
+uma_tracen_study_motivation_gain = 10
+uma_tracen_study_teacher_route_xp = 10
+
 uma_initial_stat_c = 80
 uma_initial_stat_b = 120
 uma_initial_stat_a = 180

@@ -967,6 +967,14 @@ uma_yearly_growth_effect = {
 	change_variable = { name = uma_power add = uma_yearly_base_growth }
 	change_variable = { name = uma_guts add = uma_yearly_base_growth }
 	change_variable = { name = uma_wisdom add = uma_yearly_base_growth }
+	if = {
+		limit = { has_character_modifier = uma_tracen_student_modifier }
+		change_variable = { name = uma_speed add = uma_tracen_study_birthday_growth }
+		change_variable = { name = uma_stamina add = uma_tracen_study_birthday_growth }
+		change_variable = { name = uma_power add = uma_tracen_study_birthday_growth }
+		change_variable = { name = uma_guts add = uma_tracen_study_birthday_growth }
+		change_variable = { name = uma_wisdom add = uma_tracen_study_birthday_growth }
+	}
 	uma_apply_ability_factor_growth_effect = yes
 	uma_apply_race_factor_growth_effect = yes
 	uma_try_gain_training_skill_effect = yes

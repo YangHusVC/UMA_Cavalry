@@ -1775,3 +1775,50 @@ uma.410 = {
 		remove_variable = uma_tracen_cooperation_title
 	}
 }
+
+# UMA-060：玩家主动委派担当时才显示开学确认；不会为其他马娘创建故事循环。
+uma.420 = {
+	type = character_event
+	title = uma.420.title
+	desc = uma.420.desc
+	theme = education
+	left_portrait = { character = scope:uma_tracen_student animation = personality_bold }
+	right_portrait = { character = scope:uma_tracen_study_headmaster animation = admiration }
+	option = { name = uma.420.a }
+}
+
+# 一年后在训练员处结业；生日额外成长在全体马娘共用的静默年度效果中处理。
+uma.421 = {
+	type = character_event
+	title = uma.421.title
+	desc = uma.421.desc
+	theme = education
+	trigger = {
+		exists = var:uma_tracen_current_student
+		var:uma_tracen_current_student = {
+			is_alive = yes
+			has_trait = uma_horse_girl
+		}
+	}
+	immediate = {
+		var:uma_tracen_current_student = { save_scope_as = uma_tracen_student }
+	}
+	left_portrait = { character = scope:uma_tracen_student animation = happiness }
+	option = {
+		name = uma.421.a
+		scope:uma_tracen_student = {
+			change_variable = { name = uma_speed add = uma_tracen_study_completion_growth }
+			change_variable = { name = uma_stamina add = uma_tracen_study_completion_growth }
+			change_variable = { name = uma_power add = uma_tracen_study_completion_growth }
+			change_variable = { name = uma_guts add = uma_tracen_study_completion_growth }
+			change_variable = { name = uma_wisdom add = uma_tracen_study_completion_growth }
+			change_variable = { name = uma_motivation add = uma_tracen_study_motivation_gain }
+			uma_clamp_training_state_effect = yes
+			remove_character_modifier = uma_tracen_student_modifier
+		}
+		uma_add_teacher_route_experience_effect = {
+			POINTS = uma_tracen_study_teacher_route_xp
+		}
+		remove_variable = uma_tracen_current_student
+	}
+}

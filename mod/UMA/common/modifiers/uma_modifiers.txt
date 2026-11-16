@@ -99,3 +99,10 @@ uma_tracen_cooperation_modifier = {
 	learning = 1
 	monthly_lifestyle_xp_gain_mult = 0.03
 }
+
+# 自定义五维增量由生日与结业效果结算；修正负责公开显示进修状态。
+uma_tracen_student_modifier = {
+	icon = learning_positive
+	learning = 1
+	monthly_prestige = 0.1
+}

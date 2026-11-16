@@ -618,3 +618,80 @@ uma_request_tracen_cooperation_interaction = {
 
 	ai_will_do = { base = 0 }
 }
+
+# UMA-060：主资助者或有效合作方把自己当前的担当委派到特雷森进修一年。
+# 担当职位和玩家故事循环均保留；学园收益在原有静默生日成长上叠加。
+uma_send_trainee_to_tracen_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 105
+	desc = uma_send_trainee_to_tracen_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		exists = global_var:uma_tracen_academy_title
+		scope:actor = {
+			is_alive = yes
+			is_landed = yes
+			has_trait = uma_trainer
+			exists = court_position:uma_trainee_court_position
+		}
+		scope:recipient = {
+			is_alive = yes
+			has_character_flag = uma_tracen_headmaster
+			has_government = uma_tracen_academy_government
+		}
+		global_var:uma_tracen_academy_title = {
+			holder = scope:recipient
+			OR = {
+				var:uma_tracen_main_patron = scope:actor
+				is_target_in_variable_list = {
+					name = uma_tracen_cooperators
+					target = scope:actor
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { has_character_flag = uma_tracen_study_cooldown }
+			NOT = { exists = var:uma_tracen_current_student }
+			court_position:uma_trainee_court_position = {
+				is_alive = yes
+				has_trait = uma_horse_girl
+				age >= 6
+				age < 16
+				NOT = { has_character_modifier = uma_tracen_student_modifier }
+			}
+		}
+	}
+
+	on_auto_accept = {
+		scope:recipient = { save_scope_as = uma_tracen_study_headmaster }
+		scope:actor = {
+			court_position:uma_trainee_court_position = { save_scope_as = uma_tracen_student }
+			set_variable = {
+				name = uma_tracen_current_student
+				value = scope:uma_tracen_student
+			}
+			add_character_flag = {
+				flag = uma_tracen_study_cooldown
+				years = uma_tracen_study_years
+			}
+		}
+		scope:uma_tracen_student = {
+			add_character_modifier = {
+				modifier = uma_tracen_student_modifier
+				years = uma_tracen_study_years
+			}
+		}
+		scope:actor = {
+			trigger_event = { id = uma.420 }
+			trigger_event = { id = uma.421 years = uma_tracen_study_years }
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}
