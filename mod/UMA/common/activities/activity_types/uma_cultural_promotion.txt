@@ -1,0 +1,91 @@
+﻿activity_uma_cultural_promotion = {
+	is_shown = {
+		highest_held_title_tier >= tier_county
+		OR = {
+			has_trait = uma_trainer
+			has_character_flag = uma_tracen_headmaster
+			any_courtier = { has_trait = uma_horse_girl }
+		}
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_uma_cultural_promotion }
+		is_available = yes
+		gold >= uma_cultural_promotion_cost
+		is_at_war = no
+	}
+
+	is_valid = {
+		scope:host = {
+			is_alive = yes
+			is_adult = yes
+			is_landed = yes
+			is_imprisoned = no
+			is_incapable = no
+		}
+	}
+
+	province_filter = capital
+	ai_province_filter = capital
+	max_province_icons = 1
+	allow_zero_guest_invites = yes
+	open_invite = yes
+	province_description = { desc = activity_uma_cultural_promotion_province_desc }
+	province_score = { value = 100 }
+
+	cost = { gold = { value = uma_cultural_promotion_cost } }
+	ui_predicted_cost = { gold = { value = uma_cultural_promotion_cost } }
+	cooldown = { years = 3 }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_festival.dds"
+
+	phases = {
+		uma_cultural_promotion_phase = {
+			is_predefined = yes
+			location_source = pickable
+			ai_will_do = { value = 100 }
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { months = 1 } }
+					scope:host = { trigger_event = uma.440 }
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					scope:host = { trigger_event = uma.441 }
+				}
+			}
+		}
+	}
+
+	max_guests = 20
+	reserved_guest_slots = 0
+	host_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	guest_intents = {
+		intents = { reduce_stress_intent }
+		default = reduce_stress_intent
+	}
+	can_be_activity_guest = {
+		is_alive = yes
+		is_adult = yes
+		is_imprisoned = no
+	}
+	guest_join_chance = {
+		base = 50
+		modifier = { add = 30 has_trait = uma_trainer }
+		modifier = { add = 30 has_trait = uma_horse_girl }
+		modifier = { add = 20 top_liege = scope:host.top_liege }
+	}
+
+	ai_will_do = {
+		value = 5
+		if = {
+			limit = { has_character_flag = uma_tracen_headmaster }
+			add = 45
+		}
+	}
+}

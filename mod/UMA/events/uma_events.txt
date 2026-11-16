@@ -1832,3 +1832,84 @@ uma.430 = {
 	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
 	option = { name = uma.430.a }
 }
+
+# UMA-058：活动开场由举办者选择宣传重心；它会改变最终的传播概率。
+uma.440 = {
+	type = character_event
+	title = uma.440.title
+	desc = uma.440.desc
+	theme = diplomacy
+	trigger = { exists = scope:activity }
+
+	option = {
+		name = uma.440.recruit
+		scope:activity = { set_variable = { name = uma_cultural_promotion_focus value = 1 } }
+	}
+	option = {
+		name = uma.440.growth
+		scope:activity = { set_variable = { name = uma_cultural_promotion_focus value = 2 } }
+	}
+	option = {
+		name = uma.440.balanced
+		scope:activity = { set_variable = { name = uma_cultural_promotion_focus value = 3 } }
+	}
+}
+
+# 现场来宾使用较高概率；举办者宫廷与直属封臣也会受到宣传，但概率较低。
+uma.441 = {
+	type = character_event
+	title = uma.441.title
+	desc = uma.441.desc
+	theme = diplomacy
+	trigger = { exists = scope:activity }
+
+	immediate = {
+		save_scope_as = uma_cultural_promotion_host
+		set_variable = { name = uma_cultural_promotion_new_trainers value = 0 }
+		set_variable = { name = uma_cultural_promotion_horse_girls value = 0 }
+
+		scope:activity = {
+			every_attending_character = {
+				limit = { this != scope:uma_cultural_promotion_host }
+				uma_resolve_cultural_promotion_target_effect = {
+					HORSE_GIRL_CHANCE = uma_cultural_promotion_guest_horse_girl_chance
+					TRAINER_CHANCE = uma_cultural_promotion_guest_trainer_chance
+				}
+			}
+		}
+		every_courtier = {
+			limit = {
+				is_adult = yes
+				NOT = { has_character_flag = uma_cultural_promotion_processed }
+			}
+			uma_resolve_cultural_promotion_target_effect = {
+				HORSE_GIRL_CHANCE = uma_cultural_promotion_local_horse_girl_chance
+				TRAINER_CHANCE = uma_cultural_promotion_local_trainer_chance
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_adult = yes
+				NOT = { has_character_flag = uma_cultural_promotion_processed }
+			}
+			uma_resolve_cultural_promotion_target_effect = {
+				HORSE_GIRL_CHANCE = uma_cultural_promotion_local_horse_girl_chance
+				TRAINER_CHANCE = uma_cultural_promotion_local_trainer_chance
+			}
+		}
+
+		# 标记只用于避免来宾与本地受众重复结算，活动结束后全部清除。
+		scope:activity = {
+			every_attending_character = { remove_character_flag = uma_cultural_promotion_processed }
+		}
+		every_courtier = { remove_character_flag = uma_cultural_promotion_processed }
+		every_vassal = { remove_character_flag = uma_cultural_promotion_processed }
+		add_prestige = 150
+	}
+
+	option = {
+		name = uma.441.a
+		remove_variable = uma_cultural_promotion_new_trainers
+		remove_variable = uma_cultural_promotion_horse_girls
+	}
+}

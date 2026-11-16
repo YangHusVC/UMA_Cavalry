@@ -76,6 +76,14 @@ uma_summer_training_focus_gain = 50
 uma_date_activity_cost = 50
 uma_date_heart_gain = 10
 
+# UMA-058：马娘文化宣传活动。宣传侧重会在结算时调整这两组基础概率。
+uma_cultural_promotion_cost = 250
+uma_cultural_promotion_guest_trainer_chance = 25
+uma_cultural_promotion_local_trainer_chance = 15
+uma_cultural_promotion_guest_horse_girl_chance = 50
+uma_cultural_promotion_local_horse_girl_chance = 30
+uma_cultural_promotion_wisdom_gain = 20
+
 # UMA-049—UMA-052：大赛活动第一版暂定值。
 uma_race_activity_cost = 300
 uma_race_target_c = 1800

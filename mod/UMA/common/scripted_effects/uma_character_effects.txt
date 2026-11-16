@@ -1439,3 +1439,58 @@ uma_run_special_race_rotation_effect = {
 	remove_global_variable = uma_special_race_found
 	remove_global_variable = uma_special_race_attempts
 }
+
+# UMA-058：在同一套结算中处理活动来宾、宫廷成员和直属封臣。
+# HORSE_GIRL_CHANCE / TRAINER_CHANCE 由调用方区分现场来宾与本地受众。
+uma_resolve_cultural_promotion_target_effect = {
+	add_character_flag = uma_cultural_promotion_processed
+	if = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+		}
+		random = {
+			chance = {
+				value = $HORSE_GIRL_CHANCE$
+				if = {
+					limit = { scope:activity.var:uma_cultural_promotion_focus = 2 }
+					add = 25
+				}
+				else_if = {
+					limit = { scope:activity.var:uma_cultural_promotion_focus = 3 }
+					add = 10
+				}
+			}
+			change_variable = { name = uma_wisdom add = uma_cultural_promotion_wisdom_gain }
+			add_diplomacy_skill = 1
+			scope:uma_cultural_promotion_host = {
+				change_variable = { name = uma_cultural_promotion_horse_girls add = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			NOT = { has_trait = uma_trainer }
+		}
+		random = {
+			chance = {
+				value = $TRAINER_CHANCE$
+				if = {
+					limit = { scope:activity.var:uma_cultural_promotion_focus = 1 }
+					add = 15
+				}
+				else_if = {
+					limit = { scope:activity.var:uma_cultural_promotion_focus = 3 }
+					add = 5
+				}
+			}
+			add_trait = uma_trainer
+			scope:uma_cultural_promotion_host = {
+				change_variable = { name = uma_cultural_promotion_new_trainers add = 1 }
+			}
+		}
+	}
+}
