@@ -348,8 +348,8 @@ uma_view_training_status_interaction = {
 	}
 }
 
-# UMA-059—UMA-061：玩家选择创始育马者，并在同一交互中明确选择一块非首都直辖伯爵领。
-# 这一入口只建立唯一的第一座特雷森学园；后续争夺、易手与合作均围绕该实体领地展开。
+# UMA-059—UMA-061：玩家选择创始育马者，并从自己直辖伯爵领下选择一座非首府男爵领。
+# 特雷森只占用该男爵领；伯爵领换主时学园作为机构男爵继续存在。
 uma_found_tracen_academy_interaction = {
 	icon = designate_favorite
 	category = interaction_category_friendly
@@ -360,19 +360,27 @@ uma_found_tracen_academy_interaction = {
 
 	target_type = title
 	target_source = actor
-	target_filter = domain_titles
+	target_filter = realm_titles
 
 	is_available = {
 		is_ai = no
 		is_landed = yes
 		highest_held_title_tier >= tier_duchy
 		NOT = { exists = global_var:uma_tracen_academy_title }
-		any_held_county = {
-			this != root.capital_county
+		any_sub_realm_barony = {
+			tier = tier_barony
+			is_capital_barony = no
+			is_leased_out = no
+			county = { holder = root }
 			title_province = {
 				has_holding = yes
-				has_holding_type = castle_holding
 				has_special_building = no
+				OR = {
+					has_holding_type = castle_holding
+					has_holding_type = city_holding
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+				}
 			}
 		}
 	}
@@ -397,13 +405,19 @@ uma_found_tracen_academy_interaction = {
 
 	can_be_picked_title = {
 		scope:target = {
-			tier = tier_county
-			holder = scope:actor
-			this != scope:actor.capital_county
+			tier = tier_barony
+			is_capital_barony = no
+			is_leased_out = no
+			county = { holder = scope:actor }
 			title_province = {
 				has_holding = yes
-				has_holding_type = castle_holding
 				has_special_building = no
+				OR = {
+					has_holding_type = castle_holding
+					has_holding_type = city_holding
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+				}
 			}
 		}
 	}
@@ -411,9 +425,10 @@ uma_found_tracen_academy_interaction = {
 	has_valid_target_showing_failures_only = {
 		exists = scope:target
 		scope:target = {
-			tier = tier_county
-			holder = scope:actor
-			this != scope:actor.capital_county
+			tier = tier_barony
+			is_capital_barony = no
+			is_leased_out = no
+			county = { holder = scope:actor }
 		}
 	}
 
@@ -472,6 +487,11 @@ uma_found_tracen_academy_interaction = {
 		scope:uma_tracen_founder = {
 			change_government = uma_tracen_academy_government
 			add_character_flag = uma_tracen_headmaster
+			add_realm_law_skip_effects = uma_tracen_headmaster_succession_law
+			vassal_contract_set_obligation_level = {
+				type = title_revocation_rights
+				level = 1
+			}
 		}
 		scope:uma_tracen_patron = {
 			add_character_modifier = { modifier = uma_tracen_main_patron_modifier }

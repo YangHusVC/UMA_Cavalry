@@ -2,9 +2,11 @@
 	government_rules = {
 		create_cadet_branches = yes
 		rulers_should_have_dynasty = yes
+		inherit_from_dynastic_government = no
 		legitimacy = yes
 		sticky_government = yes
 		allow_accolades = yes
+		disable_regnal_numbers = yes
 	}
 
 	royal_court = landed

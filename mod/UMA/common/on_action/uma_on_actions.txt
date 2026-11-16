@@ -101,6 +101,7 @@ on_death = {
 	on_actions = {
 		uma_tracen_cooperator_on_death
 		uma_tracen_student_on_death
+		uma_tracen_patron_on_death
 	}
 }
 
@@ -136,6 +137,146 @@ uma_tracen_student_on_death = {
 					remove_variable = uma_tracen_current_student
 				}
 			}
+		}
+	}
+}
+
+# 主资助者死亡不会摧毁学园；由当前学园长的直属领主接任资助关系。
+# 若学园长独立，则学园长本人暂代主资助者，避免变量永久指向死者。
+uma_tracen_patron_on_death = {
+	effect = {
+		if = {
+			limit = {
+				exists = global_var:uma_tracen_academy_title
+				global_var:uma_tracen_academy_title = {
+					var:uma_tracen_main_patron ?= root
+					exists = holder
+				}
+			}
+			global_var:uma_tracen_academy_title = {
+				save_scope_as = uma_tracen_patron_refresh_title
+				holder = { save_scope_as = uma_tracen_patron_refresh_headmaster }
+			}
+			scope:uma_tracen_patron_refresh_headmaster = {
+				if = {
+					limit = { exists = liege }
+					liege = { save_scope_as = uma_tracen_new_patron }
+				}
+				else = { save_scope_as = uma_tracen_new_patron }
+			}
+			scope:uma_tracen_patron_refresh_title = {
+				set_variable = {
+					name = uma_tracen_main_patron
+					value = scope:uma_tracen_new_patron
+				}
+			}
+			scope:uma_tracen_new_patron = {
+				add_character_modifier = { modifier = uma_tracen_main_patron_modifier }
+			}
+		}
+	}
+}
+
+# UMA-059/061：人物池已负责自动选出或生成新学园长。
+# 这里只维护男爵领机构的政体、标记、撤销保护和主资助关系，不再手工改授头衔。
+on_title_gain = {
+	on_actions = { uma_tracen_title_on_gain }
+}
+
+uma_tracen_title_on_gain = {
+	effect = {
+		if = {
+			limit = {
+				exists = global_var:uma_tracen_academy_title
+				scope:title = global_var:uma_tracen_academy_title
+			}
+			scope:previous_holder ?= { remove_character_flag = uma_tracen_headmaster }
+			scope:title = {
+				save_scope_as = uma_tracen_title
+			}
+
+			change_government = uma_tracen_academy_government
+			add_character_flag = uma_tracen_headmaster
+			if = {
+				limit = { NOT = { has_realm_law = uma_tracen_headmaster_succession_law } }
+				add_realm_law_skip_effects = uma_tracen_headmaster_succession_law
+			}
+			# 人物池生成的托底人物在接任时正式转为训练员。
+			if = {
+				limit = {
+					NOR = {
+						has_trait = uma_trainer
+						has_trait = uma_horse_girl
+					}
+				}
+				add_trait = uma_trainer
+			}
+			# 学园男爵领使用不可撤销保护，模拟骑士团驻地的稳定性。
+			if = {
+				limit = { exists = liege }
+				vassal_contract_set_obligation_level = {
+					type = title_revocation_rights
+					level = 1
+				}
+			}
+
+			# 资助人缺失、死亡或学园转入新领地时，改由现任直属领主承接。
+			if = {
+				limit = {
+					OR = {
+						scope:uma_tracen_title = { NOT = { exists = var:uma_tracen_main_patron } }
+						scope:uma_tracen_title.var:uma_tracen_main_patron ?= {
+							OR = {
+								is_alive = no
+								NOT = { top_liege = root.top_liege }
+							}
+						}
+					}
+				}
+				scope:uma_tracen_title.var:uma_tracen_main_patron ?= {
+					remove_character_modifier = uma_tracen_main_patron_modifier
+				}
+				if = {
+					limit = { exists = liege }
+					liege = { save_scope_as = uma_tracen_new_patron }
+				}
+				else = { save_scope_as = uma_tracen_new_patron }
+				scope:uma_tracen_title = {
+					set_variable = {
+						name = uma_tracen_main_patron
+						value = scope:uma_tracen_new_patron
+					}
+				}
+				scope:uma_tracen_new_patron = {
+					add_character_modifier = { modifier = uma_tracen_main_patron_modifier }
+				}
+			}
+
+			if = {
+				limit = { is_ai = no }
+				scope:uma_tracen_title = {
+					var:uma_tracen_founder_house = { save_scope_as = uma_tracen_founder_house }
+					var:uma_tracen_main_patron = { save_scope_as = uma_tracen_patron }
+				}
+				save_scope_as = uma_tracen_headmaster
+				trigger_event = { id = uma.430 }
+			}
+		}
+	}
+}
+
+on_title_lost = {
+	on_actions = { uma_tracen_title_on_lost }
+}
+
+uma_tracen_title_on_lost = {
+	effect = {
+		if = {
+			limit = {
+				exists = global_var:uma_tracen_academy_title
+				scope:title = global_var:uma_tracen_academy_title
+			}
+			remove_character_flag = uma_tracen_headmaster
 		}
 	}
 }

@@ -1822,3 +1822,13 @@ uma.421 = {
 		remove_variable = uma_tracen_current_student
 	}
 }
+
+# UMA-059/061：继承、征服或机构改组后向玩家学园长确认长期资产已经连续接管。
+uma.430 = {
+	type = character_event
+	title = uma.430.title
+	desc = uma.430.desc
+	theme = realm
+	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
+	option = { name = uma.430.a }
+}

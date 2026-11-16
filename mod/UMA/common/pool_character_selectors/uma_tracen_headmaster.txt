@@ -1,0 +1,51 @@
+﻿# scope:base = 现任学园长。候选不足时引擎按 config 生成成年新人。
+uma_pool_tracen_headmaster_succession = {
+	valid_character = {
+		is_valid_auto_title_holder = yes
+		is_valid_auto_title_holder_non_clergy = yes
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	character_score = {
+		base = 1
+
+		# 创始育马家族只获得强优先权，不是绝对世袭权。
+		modifier = {
+			add = 10000
+			house ?= scope:base.primary_title.var:uma_tracen_founder_house
+		}
+		modifier = {
+			add = 2000
+			is_courtier_of = scope:base
+		}
+		modifier = {
+			add = 1500
+			has_trait = uma_trainer
+		}
+		modifier = {
+			add = 1200
+			has_trait = uma_horse_girl
+		}
+		modifier = {
+			add = 200
+			has_same_culture_as = scope:base
+		}
+		compare_modifier = { value = learning }
+		compare_modifier = { value = stewardship }
+		compare_modifier = { value = diplomacy }
+		modifier = {
+			add = 50
+			age >= 30
+		}
+	}
+
+	config = {
+		age = { 25 55 }
+	}
+
+	selection_count = 50
+	pool = faith
+	court = yes
+	gender = gender_law
+}

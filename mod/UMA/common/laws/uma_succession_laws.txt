@@ -1,0 +1,17 @@
+﻿# 特雷森学园不按血缘直接世袭，而是像男爵主教和骑士团一样从人物池选择或生成继任者。
+uma_tracen_headmaster_succession_law = {
+	law_group_type = succession_order_laws
+	index = 100
+
+	can_keep = { government_has_flag = uma_government_is_tracen_academy }
+	can_have = { government_has_flag = uma_government_is_tracen_academy }
+	can_pass = { government_has_flag = uma_government_is_tracen_academy }
+	should_start_with = { government_has_flag = uma_government_is_tracen_academy }
+
+	succession = {
+		order_of_succession = theocratic
+		pool_character_config = uma_pool_tracen_headmaster_succession
+	}
+
+	potential = { government_has_flag = uma_government_is_tracen_academy }
+}
