@@ -78,7 +78,7 @@
       aspect-ratio: 1;
       place-items: center;
       border-radius: 50%;
-      background: conic-gradient(var(--violet) 0 50%, #332e42 50% 100%);
+      background: conic-gradient(var(--violet) 0 47%, #332e42 47% 100%);
     }
     .ring::before { content: ""; width: 82px; aspect-ratio: 1; border-radius: inherit; background: #201c2c; }
     .ring strong { position: absolute; font-size: 25px; }
@@ -195,35 +195,35 @@
       <div>
         <div class="eyebrow">Horse Girls and Cavalry Remake</div>
         <h1>UMA Cavalry<br>实现进度仪表盘</h1>
-        <p class="lede">把 84 个稳定需求、九个实现包、暂定数值和后台验证证据放在同一张可交互的中文进度图上。这里展示的是保守工程估计，不把“脚本能加载”误写成“玩法已经终验”。</p>
+        <p class="lede">把 103 个稳定需求、十个实现包、暂定数值和后台验证证据放在同一张可交互的中文进度图上。育马者协会四阶段局势、独立财政、G1/G2/G3 赛历与内部治理已经纳入基线；这里展示的是保守工程估计，不把“写入计划”误写成“玩法已经实现”。</p>
         <div class="meta-row">
           <span class="pill">CK3 1.20.1.2</span>
-          <span class="pill">快照 2026-11-13 18:55 CST</span>
+          <span class="pill">快照 2026-11-16 CST</span>
           <span class="pill">主分支 main</span>
           <span class="pill">本地网页 · 未发布</span>
         </div>
       </div>
-      <div class="overall-card" aria-label="整体完成度 57%">
-        <div class="ring"><strong>57%</strong></div>
-        <div><small>整体完成度估计</small><b>担当可以进入特雷森进修</b><small>资格、静默生日成长、结业奖励与死亡清理已接入</small></div>
+      <div class="overall-card" aria-label="整体完成度 47%">
+        <div class="ring"><strong>47%</strong></div>
+        <div><small>整体完成度估计</small><b>协会需求基线已完整登记</b><small>新增 19 项扩大分母；既有实现量没有倒退</small></div>
       </div>
     </div>
   </header>
 
   <main class="shell">
     <section class="metric-grid" aria-label="关键指标">
-      <div class="metric"><span>稳定需求</span><strong>84</strong><em>UMA-001 → UMA-084</em></div>
+      <div class="metric"><span>稳定需求</span><strong>103</strong><em>UMA-001 → UMA-103</em></div>
       <div class="metric"><span>已载入事件</span><strong>45</strong><em>后台 CK3 实机解析</em></div>
       <div class="metric"><span>UMA 日志错误</span><strong>0</strong><em>最近一次隐藏启动</em></div>
-      <div class="metric"><span>Git 提交</span><strong>44</strong><em>含本次担当进修检查点</em></div>
+      <div class="metric"><span>Git 提交</span><strong>45</strong><em>含本次协会规划检查点</em></div>
       <div class="metric"><span>工作文件</span><strong>70</strong><em>不含 .git 内部文件</em></div>
-      <div class="metric"><span>文件总大小</span><strong>10.02 MiB</strong><em>10,506,717 字节，不含 .git</em></div>
+      <div class="metric"><span>文件总大小</span><strong>10.05 MiB</strong><em>10,534,042 字节，不含 .git</em></div>
     </section>
 
     <section>
       <div class="section-head">
-        <div><div class="eyebrow">Implementation packages</div><h2>九个实现包</h2></div>
-        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计；担当进修已经接入共用静默成长和结业奖励，但地图旅行与实际点击仍待验收，整体上调至 57%。</p>
+        <div><div class="eyebrow">Implementation packages</div><h2>十个实现包</h2></div>
+        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计。P10 新增 19 项且当前为 0%，因此整体按新分母重算为 47%；这反映范围扩大，不代表既有功能退步。</p>
       </div>
       <div id="phaseGrid" class="phase-grid"></div>
     </section>
@@ -254,6 +254,7 @@
         <div class="eyebrow">Verification evidence</div>
         <h2>当前验证证据</h2>
         <ul class="check-list">
+          <li>育马者协会规划基线已建立<small>UMA-085—UMA-103 共19项，覆盖四阶段局势、建会、独立财政、G1/G2/G3、主席与七元老、腐败和殿堂马娘；C级赛事将在重构时直接删除，本批没有改游戏脚本。</small></li>
           <li>CK3 隐藏窗口加载成功<small>Horse Girls and Cavalry Remake 已挂载，45 个 UMA 事件全部载入。</small></li>
           <li>担当毕业与成年关系通过解析<small>五维分档奖励教师经验；玩家可选择挚友、恋人或灵魂伴侣，提前满心则进入独立负面分支。</small></li>
           <li>三路线五级框架通过解析<small>25 / 75 / 150 / 250 / 400 点五级门槛；教师和爱马者加成已生效，金牌赛事效果等待 P4。</small></li>
@@ -290,6 +291,8 @@
         <div class="eyebrow">Git ledger</div>
         <h2>检查点</h2>
         <ul class="commit-list">
+          <li><code>第45次</code> 育马者协会局势规划<small>四阶段、两种建会路径、独立财政、G1/G2/G3、内部选举及殿堂马娘共19项稳定需求。</small></li>
+          <li><code>a17ca69</code> 特雷森担当进修<small>主资助者/合作方资格、一年进修、共用静默生日加成、结业奖励和死亡清理。</small></li>
           <li><code>第44次</code> 特雷森担当进修<small>主资助者/合作方资格、一年进修、共用静默生日加成、结业奖励和死亡清理。</small></li>
           <li><code>54b63fb</code> 特雷森限期合作席位<small>两个基础名额、学园长审批、500金币等额转账、五年反馈、到期/死亡清理与占用概况。</small></li>
           <li><code>b967055</code> 特雷森建校与只读概况<small>明确选择创始育马者和直辖城堡领，转封唯一学园并登记创始家族、主资助者和可查看的机构归属。</small></li>
@@ -359,9 +362,9 @@
             <tr><td>训练日记研读</td><td>所有训练员相同 · 仅限他人书籍 · 每人一次 · 三路线各+10</td></tr>
             <tr><td>书籍持有者加速</td><td>3/4/5级书籍约+25%/+50%/+75%；失去宝物即失效</td></tr>
             <tr><td>大赛活动</td><td>300金币 · 4周 · 2年冷却 · 当前赛马必需参加</td></tr>
-            <tr><td>C / B / A / S 赛事基准</td><td>1800 / 2400 / 3000 / 3600 分；最终名次按真实参赛者总分排序</td></tr>
+            <tr><td>现有 C / B / A / S 赛事基准</td><td>1800 / 2400 / 3000 / 3600 分；P10 将删除 C，并把 B/A/S 迁移为 G3/G2/G1</td></tr>
             <tr><td>大赛席位</td><td>固定12席；真实训练员—赛马组合优先，不足部分由赛事级 NPC 补齐</td></tr>
-            <tr><td>C / B / A / S NPC 五维</td><td>约240 / 340 / 460 / 600；在80 / 120 / 180 / 260初始化上追加160 / 220 / 280 / 340</td></tr>
+            <tr><td>现有 C / B / A / S NPC 五维</td><td>约240 / 340 / 460 / 600；C 档随赛事删除，其余映射到 G3/G2/G1</td></tr>
             <tr><td>比赛距离耐力需求</td><td>短距离600 · 英里800 · 中距离1050 · 长距离1400</td></tr>
             <tr><td>序盘 / 中盘</td><td>序盘看力量、智慧、加速；中盘看耐力、智慧、节奏；各自随机±75</td></tr>
             <tr><td>终盘</td><td>速度×3、耐力、力量×1.25、毅力、末脚；耐力检查+100至-400，随机±125</td></tr>
@@ -373,9 +376,13 @@
             <tr><td>赛事主办等级</td><td>A级要求王国级以上；普通S级要求帝国级；点名特殊主办者仅对本赛事例外</td></tr>
             <tr><td>固定S级赛历</td><td>七项赛事固定顺序轮转 · 每10年最多一项 · 对应头衔不存在则跳过</td></tr>
             <tr><td>S级主办收支</td><td>普通S支付300金币且无补贴；固定S专场免举办费且不另发补助</td></tr>
-            <tr><td>大赛因子边界</td><td>C级不产生因子；七项固定S级赛事各有独立因子并预留彩蛋角色关联</td></tr>
+            <tr><td>大赛因子边界</td><td>当前C级不产生因子且将在P10删除；七项固定S因子迁移为G1专属因子</td></tr>
             <tr><td>B / A / S 因子星级概率</td><td>B：70%/25%/5%；A：30%/55%/15%；S与特殊S：10%/50%/40%</td></tr>
             <tr><td>冠军名声</td><td>马娘与实际训练员各5级 · 每次第一名升1级 · 五级封顶 · 普通参赛不提升</td></tr>
+            <tr><td>协会创建决议</td><td>帝国级 · 最高威望/奉献 · 训练员任一路线5级 · 10000金币 · 初始金库10000</td></tr>
+            <tr><td>协会职位</td><td>1名终身主席 · 7名终身元老 · 初始七元老免入会费</td></tr>
+            <tr><td>协会会费示例</td><td>训练员200 · 后续元老2000；均为附件示例，尚未确认为最终平衡值</td></tr>
+            <tr><td>年度分红示例</td><td>友好20% · 均衡10% · 冲突/黑暗时代0%；分红基数尚待确认</td></tr>
           </tbody>
         </table>
       </div>
@@ -385,7 +392,8 @@
         <ul class="check-list">
           <li>不得简化已确认条目<small>若技术上需要改变，必须停下来讨论。</small></li>
           <li>持续维护简体中文目录<small>新增玩家可见键必须同批补齐中文。</small></li>
-          <li>工作电脑不显示 CK3 / Blender<small>仅允许隐藏窗口或后台模式。</small></li>
+          <li>工作电脑不显示 CK3 / Blender<small>仅允许隐藏窗口或后台模式；本地网页也不主动打开。</small></li>
+          <li>协会示例数值保持暂定<small>200/2000会费与20%/10%/0%分红不会在未确认前伪装成最终平衡值。</small></li>
           <li>最终必须整体数值平衡<small>在主要系统完成并取得样本后统一处理 UMA-079。</small></li>
         </ul>
       </div>
@@ -399,11 +407,12 @@
         <article><b>01 · 军事顾问专属收益</b><p>职位与熟练度已接入；下一步解决逐兵种加成与原版轻重骑兵克制标签的兼容。</p></article>
         <article><b>02 · 固定赛历长期验证</b><p>进行至少七十年隐藏自动运行，验证缺席跳过、十年间隔、轮转存档和 AI 实际开赛率。</p></article>
         <article><b>03 · 配种市场 AI 扩展</b><p>把主动报价从本领地稳妥扩展到独立领地，同时维持低频扫描与可控性能。</p></article>
+        <article><b>04 · 协会技术预研</b><p>在进入 P10 实现前，用 CK3 1.20 后台探针核对局势阶段、成员范围、独立财政与旧赛历迁移接口。</p></article>
       </div>
     </section>
   </main>
 
-  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-13 的本地静态快照，后续提交应同步更新。</div></footer>
+  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-16 的本地静态快照，后续提交应同步更新。</div></footer>
 
   <script>
     const phases = [
@@ -415,7 +424,8 @@
       { id:'P6', name:'传播、学院与家族庄园', percent:58, count:4, note:'政府、建筑、庄园、建校、合作席位及担当一年进修已载入；家族继任、旅行表现和争夺规则待接入。', ids:[58,59,60,61] },
       { id:'P7', name:'伪成就、血脉与马娘帝国', percent:0, count:7, note:'训练员与马娘的帝国级终局链。', ids:[64,65,66,67,68,69,70] },
       { id:'P8', name:'AI、性能与可选互动', percent:0, count:4, note:'AI 将采用低频批量结算；可选互动不阻塞首版。', ids:[44,48,62,63] },
-      { id:'P9', name:'管理、美术、多语言与收尾', percent:3, count:8, note:'需求已记录；管理菜单、美术、多语言和最终平衡待后期。', ids:[72,73,74,75,76,77,78,79] }
+      { id:'P9', name:'管理、美术、多语言与收尾', percent:3, count:8, note:'需求已记录；管理菜单、美术、多语言和最终平衡待后期。', ids:[72,73,74,75,76,77,78,79] },
+      { id:'P10', name:'育马者协会局势与赛事治理', percent:0, count:19, note:'四阶段、独立财政、G1/G2/G3、主席与七元老、腐败及殿堂马娘已完整记录，尚未开始脚本。', ids:[85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103] }
     ];
 
     const names = {
@@ -425,12 +435,13 @@
       49:'大型“大赛”活动',50:'“赛马”宫廷职位',51:'简化比赛与名次结算',52:'比赛过程与结果报道',57:'大赛胜者舞台特效',53:'大赛等级与 NPC 马娘生成',54:'最高级大赛史实名驹彩蛋',55:'大赛奖励与赌马',56:'冠军训练员与马娘名声特质',
       26:'基础马娘轻骑兵',27:'基础马娘重骑兵',28:'轻骑兵军事顾问',29:'重骑兵军事顾问',30:'文化特殊兵种招募决议',31:'特殊马娘兵士框架',32:'马娘无视性别要求担任将领',71:'马娘帝国兵种招募规则',
       58:'马娘文化宣传活动',59:'有地特雷森学园机构封臣',60:'合作席位与担当赴学园进修',61:'学园长的育马者专用住所',64:'三路线满级训练员伪成就',65:'训练员荣誉的后代降级特质与家族修正',66:'拥立最伟大马娘的资格与选项',67:'头衔转让与马娘帝国建立',68:'最伟大的马娘及后代特质',69:'最伟大马娘背后的伴侣特质与傀儡权',70:'马娘帝国游牧制、名称与选举继承',
-      44:'AI 简化培育结算',48:'AI 低概率成为训练员',62:'“马儿跳”囚犯分支',63:'“马儿跳”儿童分支',72:'打开 MOD 管理菜单的决议',73:'管理菜单内的可调节参数',74:'马娘人口控制',75:'加载界面插图',76:'兵种与活动插图',77:'马娘特质 Logo',78:'多语言翻译',79:'最终整体数值平衡',80:'跨宫廷配种市场与优胜溢价',81:'马娘永久公开的大赛优胜记录',82:'A/S级赛事主办者等级限制',83:'七项固定S级大赛的十年轮转赛历',84:'固定S级大赛专属因子与彩蛋关联'
+      44:'AI 简化培育结算',48:'AI 低概率成为训练员',62:'“马儿跳”囚犯分支',63:'“马儿跳”儿童分支',72:'打开 MOD 管理菜单的决议',73:'管理菜单内的可调节参数',74:'马娘人口控制',75:'加载界面插图',76:'兵种与活动插图',77:'马娘特质 Logo',78:'多语言翻译',79:'最终整体数值平衡',80:'跨宫廷配种市场与优胜溢价',81:'马娘永久公开的大赛优胜记录',82:'A/S级赛事主办者等级限制',83:'七项固定S级大赛的十年轮转赛历',84:'固定S级大赛专属因子与彩蛋关联',
+      85:'育马者协会参与者与全局局势',86:'黑暗/冲突/均衡/友好四阶段',87:'黑暗时代解散与战争强化',88:'自然形成协会及首届治理层',89:'帝国级付费创建协会',90:'删除C级并将S/A/B迁移为G1/G2/G3',91:'七项G1赛事十年轮转',92:'五大赛区G2赛历',93:'G3常规主办申请',94:'重大赛事一年筹备与赞助者',95:'赛事补贴档位与阶段成本',96:'主办意愿、拒绝与贿赂',97:'协会演出补贴',98:'博彩抽成、会费与元老费',99:'年度分红、债务与阶段压力',100:'终身主席、七元老与内部选举',101:'腐败、阶段倾向与多数预算',102:'主席指令演出与额外G2',103:'G1胜场与殿堂马娘'
     };
 
     const partial = new Set([2,3,5,10,11,12,15,16,17,18,19,21,22,23,28,29,34,36,38,41,42,43,49,59,60,61,82]);
     const prototype = new Set([1,4,6,7,8,9,13,14,20,25,26,27,30,31,32,33,35,37,39,40,45,46,47,50,51,52,53,55,56,57,80,81,83,84]);
-    const confirmed = new Set([72,73,74,75,76,77,78,79]);
+    const confirmed = new Set([72,73,74,75,76,77,78,79,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103]);
     const statusLabel = { prototype:'已验证原型', partial:'部分完成', confirmed:'已确认待做', planned:'待实现' };
     const statusNote = {
       prototype:'已有可加载、可复用的脚本原型；仍需随完整玩法进行游戏内终验。',
