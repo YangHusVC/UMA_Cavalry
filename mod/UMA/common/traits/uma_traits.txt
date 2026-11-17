@@ -57,6 +57,78 @@ uma_training_legend_descendant = {
 	desc = trait_uma_training_legend_descendant_desc
 }
 
+# UMA-066/068：五维均达到1200并由灵魂伴侣让位后获得的最高荣誉；后代使用独立弱化版。
+uma_greatest_horse_girl = {
+	icon = "beauty_good_3.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_greatest_horse_girl_descendant }
+	diplomacy = 5
+	martial = 5
+	prowess = 8
+	general_opinion = 15
+	monthly_prestige = 2
+	health = 0.5
+	desc = trait_uma_greatest_horse_girl_desc
+}
+
+uma_greatest_horse_girl_descendant = {
+	icon = "beauty_good_3.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_greatest_horse_girl }
+	diplomacy = 2
+	martial = 2
+	prowess = 3
+	general_opinion = 5
+	monthly_prestige = 0.5
+	desc = trait_uma_greatest_horse_girl_descendant_desc
+}
+
+# UMA-069：让位者按性别显示不同名称；两者数值一致，后代继承弱化版。
+uma_greatest_horse_girl_partner_male = {
+	icon = "lifestyle_administrator.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_greatest_horse_girl_partner_female uma_greatest_horse_girl_partner_descendant }
+	diplomacy = 3
+	stewardship = 2
+	intrigue = 3
+	general_opinion = 8
+	monthly_prestige = 1
+	desc = trait_uma_greatest_horse_girl_partner_male_desc
+}
+
+uma_greatest_horse_girl_partner_female = {
+	icon = "lifestyle_administrator.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_greatest_horse_girl_partner_male uma_greatest_horse_girl_partner_descendant }
+	diplomacy = 3
+	stewardship = 2
+	intrigue = 3
+	general_opinion = 8
+	monthly_prestige = 1
+	desc = trait_uma_greatest_horse_girl_partner_female_desc
+}
+
+uma_greatest_horse_girl_partner_descendant = {
+	icon = "lifestyle_administrator.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_greatest_horse_girl_partner_male uma_greatest_horse_girl_partner_female }
+	diplomacy = 1
+	intrigue = 1
+	general_opinion = 3
+	monthly_prestige = 0.2
+	desc = trait_uma_greatest_horse_girl_partner_descendant_desc
+}
+
 uma_race_skill_acceleration = {
 	icon = "blademaster.dds"
 	category = lifestyle

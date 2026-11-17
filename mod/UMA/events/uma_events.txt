@@ -1956,3 +1956,83 @@ uma.451 = {
 		}
 	}
 }
+
+# UMA-068：沿“最伟大马娘”本人现有子女递归传播；新生儿由 on_birth_child 接续。
+uma.452 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		OR = {
+			mother ?= {
+				OR = {
+					has_trait = uma_greatest_horse_girl
+					has_trait = uma_greatest_horse_girl_descendant
+				}
+			}
+			father ?= {
+				OR = {
+					has_trait = uma_greatest_horse_girl
+					has_trait = uma_greatest_horse_girl_descendant
+				}
+			}
+		}
+		NOR = {
+			has_trait = uma_greatest_horse_girl
+			has_trait = uma_greatest_horse_girl_descendant
+		}
+	}
+	immediate = {
+		add_trait = uma_greatest_horse_girl_descendant
+		every_child = {
+			even_if_dead = yes
+			trigger_event = uma.452
+		}
+	}
+}
+
+# UMA-069：让位者的现有直系后代获得弱化荣誉，并继续递归至后世。
+uma.453 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		OR = {
+			mother ?= {
+				OR = {
+					has_trait = uma_greatest_horse_girl_partner_male
+					has_trait = uma_greatest_horse_girl_partner_female
+					has_trait = uma_greatest_horse_girl_partner_descendant
+				}
+			}
+			father ?= {
+				OR = {
+					has_trait = uma_greatest_horse_girl_partner_male
+					has_trait = uma_greatest_horse_girl_partner_female
+					has_trait = uma_greatest_horse_girl_partner_descendant
+				}
+			}
+		}
+		NOR = {
+			has_trait = uma_greatest_horse_girl_partner_male
+			has_trait = uma_greatest_horse_girl_partner_female
+			has_trait = uma_greatest_horse_girl_partner_descendant
+		}
+	}
+	immediate = {
+		add_trait = uma_greatest_horse_girl_partner_descendant
+		every_child = {
+			even_if_dead = yes
+			trigger_event = uma.453
+		}
+	}
+}
+
+# UMA-066/067：让位完成后的单次结果说明；傀儡关系是否建立取决于原生接口资格。
+uma.454 = {
+	type = character_event
+	title = uma.454.title
+	desc = uma.454.desc
+	theme = realm
+	left_portrait = { character = scope:uma_greatest_founder animation = happiness }
+	right_portrait = { character = root animation = admiration }
+	option = { name = uma.454.a }
+}

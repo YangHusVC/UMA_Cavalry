@@ -715,3 +715,222 @@ uma_send_trainee_to_tracen_interaction = {
 
 	ai_will_do = { base = 0 }
 }
+
+# UMA-066/067：独立统治者把主头衔和最多两个随机直辖头衔让给五维1200的灵魂伴侣马娘。
+# 首都伯爵领不会进入随机附赠池；公爵及以上因此仍能保留自己的首都与政治身份。
+uma_enthrone_greatest_horse_girl_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 125
+	desc = uma_enthrone_greatest_horse_girl_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			has_trait = uma_horse_girl
+			is_spouse_of = scope:actor
+			has_relation_soulmate = scope:actor
+		}
+		NOT = { exists = global_var:uma_greatest_horse_girl_founder }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_at_war = no
+			exists = primary_title
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = uma_enthrone_greatest_horse_girl_five_stats_tt
+				exists = var:uma_speed
+				exists = var:uma_stamina
+				exists = var:uma_power
+				exists = var:uma_guts
+				exists = var:uma_wisdom
+				var:uma_speed >= 1200
+				var:uma_stamina >= 1200
+				var:uma_power >= 1200
+				var:uma_guts >= 1200
+				var:uma_wisdom >= 1200
+			}
+		}
+	}
+
+	on_auto_accept = {
+		scope:actor = {
+			save_scope_as = uma_greatest_partner
+			primary_title = { save_scope_as = uma_greatest_primary_title }
+			capital_county = { save_scope_as = uma_greatest_retained_capital }
+			random_held_title = {
+				limit = {
+					tier >= tier_county
+					this != scope:uma_greatest_primary_title
+					this != scope:uma_greatest_retained_capital
+					scope:uma_greatest_primary_title = { is_de_jure_liege_or_above_target = prev }
+				}
+				save_scope_as = uma_greatest_bonus_title_1
+			}
+			if = {
+				limit = { exists = scope:uma_greatest_bonus_title_1 }
+				random_held_title = {
+					limit = {
+						tier >= tier_county
+						this != scope:uma_greatest_primary_title
+						this != scope:uma_greatest_retained_capital
+						this != scope:uma_greatest_bonus_title_1
+						scope:uma_greatest_primary_title = { is_de_jure_liege_or_above_target = prev }
+					}
+					save_scope_as = uma_greatest_bonus_title_2
+				}
+			}
+		}
+		scope:recipient = {
+			save_scope_as = uma_greatest_founder
+			add_trait = uma_greatest_horse_girl
+			every_child = {
+				even_if_dead = yes
+				trigger_event = uma.452
+			}
+		}
+		set_global_variable = {
+			name = uma_greatest_horse_girl_founder
+			value = scope:uma_greatest_founder
+		}
+		scope:uma_greatest_partner = {
+			if = {
+				limit = { is_male = yes }
+				add_trait = uma_greatest_horse_girl_partner_male
+			}
+			else = { add_trait = uma_greatest_horse_girl_partner_female }
+			every_child = {
+				even_if_dead = yes
+				trigger_event = uma.453
+			}
+		}
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = uma_greatest_title_change
+			add_claim_on_loss = no
+		}
+		if = {
+			limit = { exists = scope:uma_greatest_bonus_title_1 }
+			scope:uma_greatest_bonus_title_1 = {
+				change_title_holder = {
+					holder = scope:uma_greatest_founder
+					change = scope:uma_greatest_title_change
+					take_baronies = yes
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:uma_greatest_bonus_title_2 }
+			scope:uma_greatest_bonus_title_2 = {
+				change_title_holder = {
+					holder = scope:uma_greatest_founder
+					change = scope:uma_greatest_title_change
+					take_baronies = yes
+				}
+			}
+		}
+		scope:uma_greatest_primary_title = {
+			change_title_holder = {
+				holder = scope:uma_greatest_founder
+				change = scope:uma_greatest_title_change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:uma_greatest_title_change
+
+		# 原生对外统治者傀儡仅在《权力之路》接口有效且让位者仍为伯爵级以上时建立。
+		if = {
+			limit = {
+				has_pam_dlc_trigger = yes
+				scope:uma_greatest_partner = {
+					can_have_external_ruler_puppet_trigger = yes
+					NOT = { exists = puppet:external_ruler_puppet }
+				}
+				scope:uma_greatest_founder = {
+					is_ai = yes
+					NOT = { exists = puppeteer }
+				}
+			}
+			scope:uma_greatest_partner = {
+				set_puppet = {
+					target = scope:uma_greatest_founder
+					type = external_ruler_puppet
+				}
+			}
+		}
+		scope:uma_greatest_partner = { trigger_event = uma.454 }
+	}
+
+	ai_will_do = { base = 0 }
+}
+
+# UMA-069：两系血脉之间的永久权利；没有费用和接受检定，但服从原生单一对外傀儡槽位。
+uma_puppet_greatest_horse_girl_interaction = {
+	icon = designate_favorite
+	category = interaction_category_diplomacy
+	interface_priority = 120
+	desc = uma_puppet_greatest_horse_girl_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+		scope:actor = {
+			is_ai = no
+			OR = {
+				has_trait = uma_greatest_horse_girl_partner_male
+				has_trait = uma_greatest_horse_girl_partner_female
+				has_trait = uma_greatest_horse_girl_partner_descendant
+			}
+		}
+		scope:recipient = {
+			is_ai = yes
+			is_landed = yes
+			OR = {
+				has_trait = uma_greatest_horse_girl
+				has_trait = uma_greatest_horse_girl_descendant
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_have_external_ruler_puppet_trigger = yes
+			custom_tooltip = {
+				text = uma_greatest_horse_girl_puppet_slot_tt
+				NOT = { exists = puppet:external_ruler_puppet }
+			}
+		}
+		scope:recipient = {
+			is_alive = yes
+			custom_tooltip = {
+				text = uma_greatest_horse_girl_not_puppet_tt
+				NOT = { exists = puppeteer }
+			}
+		}
+	}
+
+	on_auto_accept = {
+		scope:actor = {
+			set_puppet = {
+				target = scope:recipient
+				type = external_ruler_puppet
+			}
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}

@@ -34,6 +34,38 @@ uma_on_birth_child = {
 			}
 			trigger_event = uma.451
 		}
+		if = {
+			limit = {
+				any_parent = {
+					OR = {
+						has_trait = uma_greatest_horse_girl
+						has_trait = uma_greatest_horse_girl_descendant
+					}
+				}
+				NOR = {
+					has_trait = uma_greatest_horse_girl
+					has_trait = uma_greatest_horse_girl_descendant
+				}
+			}
+			trigger_event = uma.452
+		}
+		if = {
+			limit = {
+				any_parent = {
+					OR = {
+						has_trait = uma_greatest_horse_girl_partner_male
+						has_trait = uma_greatest_horse_girl_partner_female
+						has_trait = uma_greatest_horse_girl_partner_descendant
+					}
+				}
+				NOR = {
+					has_trait = uma_greatest_horse_girl_partner_male
+					has_trait = uma_greatest_horse_girl_partner_female
+					has_trait = uma_greatest_horse_girl_partner_descendant
+				}
+			}
+			trigger_event = uma.453
+		}
 	}
 }
 
