@@ -1913,3 +1913,46 @@ uma.441 = {
 		remove_variable = uma_cultural_promotion_horse_girls
 	}
 }
+
+# UMA-064：只向达成三路线五级的玩家训练员显示一次荣誉通知。
+uma.450 = {
+	type = character_event
+	title = uma.450.title
+	desc = uma.450.desc
+	theme = education
+	left_portrait = root
+	option = { name = uma.450.a }
+}
+
+# UMA-065：仿照原版救世主后裔事件，沿现有子女与未来新生儿递归传播降级特质。
+uma.451 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		OR = {
+			mother ?= {
+				OR = {
+					has_trait = uma_training_legend
+					has_trait = uma_training_legend_descendant
+				}
+			}
+			father ?= {
+				OR = {
+					has_trait = uma_training_legend
+					has_trait = uma_training_legend_descendant
+				}
+			}
+		}
+		NOR = {
+			has_trait = uma_training_legend
+			has_trait = uma_training_legend_descendant
+		}
+	}
+	immediate = {
+		add_trait = uma_training_legend_descendant
+		every_child = {
+			even_if_dead = yes
+			trigger_event = uma.451
+		}
+	}
+}

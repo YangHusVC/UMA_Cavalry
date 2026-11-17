@@ -78,7 +78,7 @@
       aspect-ratio: 1;
       place-items: center;
       border-radius: 50%;
-      background: conic-gradient(var(--violet) 0 50%, #332e42 50% 100%);
+      background: conic-gradient(var(--violet) 0 51%, #332e42 51% 100%);
     }
     .ring::before { content: ""; width: 82px; aspect-ratio: 1; border-radius: inherit; background: #201c2c; }
     .ring strong { position: absolute; font-size: 25px; }
@@ -198,14 +198,15 @@
         <p class="lede">把 103 个稳定需求、十个实现包、暂定数值和后台验证证据放在同一张可交互的中文进度图上。育马者协会四阶段局势、独立财政、G1/G2/G3 赛历与内部治理已经纳入基线；这里展示的是保守工程估计，不把“写入计划”误写成“玩法已经实现”。</p>
         <div class="meta-row">
           <span class="pill">CK3 1.20.1.2</span>
-          <span class="pill">快照 2026-11-16 CST</span>
+          <span class="pill">快照 2026-11-17 CST</span>
           <span class="pill">主分支 main</span>
           <span class="pill">本地网页 · 未发布</span>
+          <span class="pill">新版兼容复检待执行</span>
         </div>
       </div>
-      <div class="overall-card" aria-label="整体完成度 50%">
-        <div class="ring"><strong>50%</strong></div>
-        <div><small>整体完成度估计</small><b>马娘文化宣传会已接入</b><small>三种侧重；来宾、宫廷与直属封臣统一结算</small></div>
+      <div class="overall-card" aria-label="整体完成度 51%">
+        <div class="ring"><strong>51%</strong></div>
+        <div><small>整体完成度估计</small><b>训练员传世荣誉已接入</b><small>本人名声、宗族传统与直系后裔降级特质</small></div>
       </div>
     </div>
   </header>
@@ -213,17 +214,17 @@
   <main class="shell">
     <section class="metric-grid" aria-label="关键指标">
       <div class="metric"><span>稳定需求</span><strong>103</strong><em>UMA-001 → UMA-103</em></div>
-      <div class="metric"><span>已载入事件</span><strong>48</strong><em>后台 CK3 实机解析</em></div>
+      <div class="metric"><span>已载入事件</span><strong>50</strong><em>后台 CK3 1.20.1.2 解析</em></div>
       <div class="metric"><span>UMA 日志错误</span><strong>0</strong><em>最近一次隐藏启动</em></div>
-      <div class="metric"><span>Git 提交</span><strong>48</strong><em>含本次文化宣传检查点</em></div>
+      <div class="metric"><span>Git 提交</span><strong>49</strong><em>含本次训练宗师检查点</em></div>
       <div class="metric"><span>工作文件</span><strong>74</strong><em>不含 .git 内部文件</em></div>
-      <div class="metric"><span>文件总大小</span><strong>10.15 MiB</strong><em>10,638,717 字节，不含 .git</em></div>
+      <div class="metric"><span>文件总大小</span><strong>10.15 MiB</strong><em>10,645,564 字节，不含 .git</em></div>
     </section>
 
     <section>
       <div class="section-head">
         <div><div class="eyebrow">Implementation packages</div><h2>十个实现包</h2></div>
-        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计。P10 新增19项扩大了总范围；P6男爵领继任与文化宣传活动均形成可解析闭环后，整体回升至50%。</p>
+        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计。P6形成区域原型，P7训练员宗师与后裔传承开始接入后，整体回升至51%。</p>
       </div>
       <div id="phaseGrid" class="phase-grid"></div>
     </section>
@@ -255,7 +256,7 @@
         <h2>当前验证证据</h2>
         <ul class="check-list">
           <li>育马者协会规划基线已建立<small>UMA-085—UMA-103 共19项，覆盖四阶段局势、名义协会头衔、独立财政、三条主席可选政策、G1/G2/G3、七元老、腐败和殿堂马娘；C级赛事将在重构时直接删除。</small></li>
-          <li>CK3 隐藏窗口加载成功<small>Horse Girls and Cavalry Remake 已挂载，48 个 UMA 事件全部载入。</small></li>
+          <li>CK3 隐藏窗口加载成功<small>Horse Girls and Cavalry Remake 已挂载，50 个 UMA 事件全部载入。</small></li>
           <li>马娘文化宣传会通过解析<small>一个月活动、最多20名来宾、三种宣传侧重和三年冷却已载入；普通成年人概率成为训练员，马娘概率永久取得智慧与外交成长，来宾、宫廷与直属封臣统一去重结算。</small></li>
           <li>担当毕业与成年关系通过解析<small>五维分档奖励教师经验；玩家可选择挚友、恋人或灵魂伴侣，提前满心则进入独立负面分支。</small></li>
           <li>三路线五级框架通过解析<small>25 / 75 / 150 / 250 / 400 点五级门槛；教师和爱马者加成已生效，金牌赛事效果等待 P4。</small></li>
@@ -284,15 +285,18 @@
           <li>担当一年进修通过解析<small>主资助者或合作方可委派当前6—15岁担当；职位和可见故事保持，生日静默加成、结业五维/干劲/教师路线奖励及死亡清理均已接入。</small></li>
           <li>特雷森人物池继任通过解析<small>每次评估50个现存或生成候选人；创始家族+10000，宫廷成员、训练员、马娘、同文化和三项能力另行加分，被囚者不得入选。</small></li>
           <li>全体成长与担当剧情严格分层<small>所有马娘生日时静默结算成长；只有玩家担当创建可见故事，教师训练也不会为其他马娘逐一弹剧情。</small></li>
-          <li>最新日志 UMA 错误为 0<small>48个UMA事件、文化宣传活动、男爵领建校、人物池继任、撤销保护、学园建筑与庄园均通过最终隐藏启动解析。</small></li>
+          <li>训练员传世荣誉通过解析<small>三路线全部五级自动授予宗师名声；宗族永久修正只添加一次，现有及未来直系后代递归获得较弱特质，AI可达成而不弹玩家事件。</small></li>
+          <li>新版兼容复检已强制排期<small>当前结论只覆盖CK3 1.20.1.2；2026-11-17稍晚新版安装后，将重新检查全量语法、数据库注册、事件数量和错误日志。</small></li>
+          <li>最新日志 UMA 错误为 0<small>50个UMA事件、训练宗师与后裔传承、文化宣传、男爵领建校、人物池继任及学园庄园均通过当前版本最终隐藏启动解析。</small></li>
           <li>模型工具链可重复运行<small>Blender 4.1 + IO PDX Mesh 0.91.0 后台导出/回读成功；马耳、马尾仍待允许显示环境下目视验收。</small></li>
-          <li>文本约束通过<small>新增文化宣传活动文件已转为 UTF-8 BOM；脚本定义花括号平衡，561个简体中文键无重复。</small></li>
+          <li>文本约束通过<small>脚本定义花括号平衡，570个简体中文键无重复；新版安装后仍需重新执行引擎检查。</small></li>
         </ul>
       </div>
       <div class="ledger">
         <div class="eyebrow">Git ledger</div>
         <h2>检查点</h2>
         <ul class="commit-list">
+          <li><code>第49次</code> 训练员传世荣誉<small>三路线五级宗师、一次性宗族传统、现有与未来直系后裔递归传承。</small></li>
           <li><code>第48次</code> 马娘文化宣传活动<small>三种宣传侧重、20名来宾、训练员传播、马娘永久成长与本地领地扩散。</small></li>
           <li><code>第47次</code> 特雷森男爵领继任<small>男爵领建校、人物池自动继任、创始家族高分、新人托底、撤销保护及专属庄园。</small></li>
           <li><code>第46次</code> 协会头衔与独立财政政策<small>赛事补贴、演出补贴、年度分红由主席选择并经元老多数表决，不再由局势阶段自动指定。</small></li>
@@ -420,7 +424,7 @@
     </section>
   </main>
 
-  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-16 的本地静态快照，后续提交应同步更新。</div></footer>
+  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-17 的本地静态快照；新版CK3安装后必须重跑全量兼容检查。</div></footer>
 
   <script>
     const phases = [
@@ -430,7 +434,7 @@
       { id:'P4', name:'大赛、演出与奖励', percent:78, count:12, note:'十二席、分级NPC、榜单、因子、优胜记录、五级冠军名声、完整独赢盘口与胜者舞台已有原型；长期赛历验证和彩蛋待完成。', ids:[49,50,51,52,57,53,54,55,56,81,82,83] },
       { id:'P5', name:'马娘兵士与军事顾问', percent:63, count:8, note:'两种基础兵团、三种文化特殊兵团、两类顾问职位和将领性别例外已接入；顾问专属收益仍待可靠接口。', ids:[26,27,28,29,30,31,32,71] },
       { id:'P6', name:'传播、学院与家族庄园', percent:76, count:4, note:'文化宣传会、男爵领建校、政府、建筑、庄园、合作、进修及人物池继任已载入；实际概率样本、死亡继承/伯爵领换主存档、旅行表现和专用争夺待验证或接入。', ids:[58,59,60,61] },
-      { id:'P7', name:'伪成就、血脉与马娘帝国', percent:0, count:7, note:'训练员与马娘的帝国级终局链。', ids:[64,65,66,67,68,69,70] },
+      { id:'P7', name:'伪成就、血脉与马娘帝国', percent:24, count:7, note:'三路线五级宗师、宗族永久传统和直系后裔降级特质已载入；拥立最伟大马娘与帝国终局链待实现。', ids:[64,65,66,67,68,69,70] },
       { id:'P8', name:'AI、性能与可选互动', percent:0, count:4, note:'AI 将采用低频批量结算；可选互动不阻塞首版。', ids:[44,48,62,63] },
       { id:'P9', name:'管理、美术、多语言与收尾', percent:3, count:8, note:'需求已记录；管理菜单、美术、多语言和最终平衡待后期。', ids:[72,73,74,75,76,77,78,79] },
       { id:'P10', name:'育马者协会局势与赛事治理', percent:0, count:19, note:'四阶段、名义协会头衔、三条独立财政政策、G1/G2/G3、主席与七元老、腐败及殿堂马娘已完整记录，尚未开始脚本。', ids:[85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103] }
@@ -448,7 +452,7 @@
     };
 
     const partial = new Set([2,3,5,10,11,12,15,16,17,18,19,21,22,23,28,29,34,36,38,41,42,43,49,59,60,61,82]);
-    const prototype = new Set([1,4,6,7,8,9,13,14,20,25,26,27,30,31,32,33,35,37,39,40,45,46,47,50,51,52,53,55,56,57,58,80,81,83,84]);
+    const prototype = new Set([1,4,6,7,8,9,13,14,20,25,26,27,30,31,32,33,35,37,39,40,45,46,47,50,51,52,53,55,56,57,58,64,65,80,81,83,84]);
     const confirmed = new Set([72,73,74,75,76,77,78,79,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103]);
     const statusLabel = { prototype:'已验证原型', partial:'部分完成', confirmed:'已确认待做', planned:'待实现' };
     const statusNote = {

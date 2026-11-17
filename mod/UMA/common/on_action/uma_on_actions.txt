@@ -19,6 +19,21 @@ uma_on_birth_child = {
 			uma_initialize_horse_girl_effect = { BASE = 0 }
 			uma_inherit_maternal_factors_effect = yes
 		}
+		if = {
+			limit = {
+				any_parent = {
+					OR = {
+						has_trait = uma_training_legend
+						has_trait = uma_training_legend_descendant
+					}
+				}
+				NOR = {
+					has_trait = uma_training_legend
+					has_trait = uma_training_legend_descendant
+				}
+			}
+			trigger_event = uma.451
+		}
 	}
 }
 

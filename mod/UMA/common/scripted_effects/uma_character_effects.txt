@@ -156,6 +156,31 @@ uma_update_trainer_route_levels_effect = {
 	else = { set_variable = { name = uma_horse_lover_route_level value = 0 } }
 
 	uma_refresh_human_disapproval_effect = yes
+
+	# UMA-064/065：三路线均达到五级时只授予一次本人荣誉，并建立宗族与后裔传承。
+	if = {
+		limit = {
+			var:uma_teacher_route_level = 5
+			var:uma_gold_trainer_route_level = 5
+			var:uma_horse_lover_route_level = 5
+			NOT = { has_trait = uma_training_legend }
+		}
+		add_trait = uma_training_legend
+		dynasty ?= {
+			if = {
+				limit = { NOT = { has_dynasty_modifier = uma_training_legend_dynasty_modifier } }
+				add_dynasty_modifier = uma_training_legend_dynasty_modifier
+			}
+		}
+		every_child = {
+			even_if_dead = yes
+			trigger_event = uma.451
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = uma.450
+		}
+	}
 }
 
 uma_apply_human_disapproval_effect = {

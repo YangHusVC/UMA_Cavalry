@@ -106,3 +106,11 @@ uma_tracen_student_modifier = {
 	learning = 1
 	monthly_prestige = 0.1
 }
+
+# UMA-065：首位三路线满级训练员为整个宗族留下永久训练传统。
+uma_training_legend_dynasty_modifier = {
+	icon = learning_positive
+	learning = 1
+	diplomacy = 1
+	monthly_prestige_gain_mult = 0.1
+}

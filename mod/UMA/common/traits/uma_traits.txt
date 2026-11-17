@@ -29,6 +29,34 @@ uma_trainer = {
 	desc = trait_uma_trainer_desc
 }
 
+# UMA-064/065：三条训练员路线全部五级后的本人荣誉，以及沿直系后代传播的降级荣誉。
+uma_training_legend = {
+	icon = "lifestyle_scholar.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_training_legend_descendant }
+	diplomacy = 3
+	learning = 3
+	prowess = 2
+	general_opinion = 10
+	monthly_prestige = 1
+	desc = trait_uma_training_legend_desc
+}
+
+uma_training_legend_descendant = {
+	icon = "lifestyle_scholar.dds"
+	category = fame
+	shown_in_ruler_designer = no
+	random_creation = 0
+	opposites = { uma_training_legend }
+	diplomacy = 1
+	learning = 1
+	general_opinion = 3
+	monthly_prestige = 0.2
+	desc = trait_uma_training_legend_descendant_desc
+}
+
 uma_race_skill_acceleration = {
 	icon = "blademaster.dds"
 	category = lifestyle
