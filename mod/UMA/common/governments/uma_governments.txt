@@ -6,6 +6,7 @@
 		legitimacy = yes
 		sticky_government = yes
 		allow_accolades = yes
+		distribution_trade_routes = yes
 		disable_regnal_numbers = yes
 	}
 

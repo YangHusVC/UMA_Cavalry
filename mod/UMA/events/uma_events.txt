@@ -9,6 +9,7 @@ uma.100 = {
 
 	option = {
 		name = uma.100.c
+		ai_chance = { base = 100 }
 		trigger = { gold >= uma_recruit_cost_c }
 		add_gold = { value = uma_recruit_cost_c multiply = -1 }
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
@@ -25,6 +26,7 @@ uma.100 = {
 
 	option = {
 		name = uma.100.b
+		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_b }
 		add_gold = { value = uma_recruit_cost_b multiply = -1 }
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
@@ -41,6 +43,7 @@ uma.100 = {
 
 	option = {
 		name = uma.100.a
+		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_a }
 		add_gold = { value = uma_recruit_cost_a multiply = -1 }
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
@@ -57,6 +60,7 @@ uma.100 = {
 
 	option = {
 		name = uma.100.s
+		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_s }
 		add_gold = { value = uma_recruit_cost_s multiply = -1 }
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
@@ -88,6 +92,7 @@ uma.100 = {
 
 	option = {
 		name = uma.100.cancel
+		ai_chance = { base = 0 }
 	}
 }
 
@@ -2035,4 +2040,212 @@ uma.454 = {
 	left_portrait = { character = scope:uma_greatest_founder animation = happiness }
 	right_portrait = { character = root animation = admiration }
 	option = { name = uma.454.a }
+}
+
+# UMA-072—074：MOD管理总览。每次打开才重算一次人口，避免后台高频遍历。
+uma.470 = {
+	type = character_event
+	title = uma.470.title
+	desc = {
+		desc = uma.470.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = global_var:uma_horse_girl_population_soft_cap
+					global_var:uma_horse_girl_population_soft_cap = 100
+				}
+				desc = uma.470.desc.cap_100
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:uma_horse_girl_population_soft_cap
+					global_var:uma_horse_girl_population_soft_cap = 250
+				}
+				desc = uma.470.desc.cap_250
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:uma_horse_girl_population_soft_cap
+					global_var:uma_horse_girl_population_soft_cap = 500
+				}
+				desc = uma.470.desc.cap_500
+			}
+			desc = uma.470.desc.cap_unlimited
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:uma_ai_trainer_recruitment_enabled = 0 }
+				desc = uma.470.desc.ai_disabled
+			}
+			desc = uma.470.desc.ai_enabled
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = uma_training_reports_disabled }
+				desc = uma.470.desc.reports_disabled
+			}
+			desc = uma.470.desc.reports_enabled
+		}
+	}
+	theme = realm
+	left_portrait = root
+	immediate = { uma_refresh_horse_girl_population_count_effect = yes }
+
+	option = {
+		name = uma.470.population
+		trigger = { exists = var:uma_management_population_count }
+		trigger_event = uma.471
+	}
+	option = {
+		name = uma.470.association
+		trigger_event = uma.472
+	}
+	option = {
+		name = uma.470.disable_ai
+		trigger = { uma_ai_trainer_recruitment_enabled_trigger = yes }
+		set_global_variable = { name = uma_ai_trainer_recruitment_enabled value = 0 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.470.enable_ai
+		trigger = { global_var:uma_ai_trainer_recruitment_enabled = 0 }
+		set_global_variable = { name = uma_ai_trainer_recruitment_enabled value = 1 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.470.disable_reports
+		trigger = { NOT = { has_character_flag = uma_training_reports_disabled } }
+		add_character_flag = uma_training_reports_disabled
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.470.enable_reports
+		trigger = { has_character_flag = uma_training_reports_disabled }
+		remove_character_flag = uma_training_reports_disabled
+		trigger_event = uma.470
+	}
+	option = { name = uma.470.close }
+}
+
+uma.471 = {
+	type = character_event
+	title = uma.471.title
+	desc = uma.471.desc
+	theme = realm
+	left_portrait = root
+
+	option = {
+		name = uma.471.unlimited
+		set_global_variable = { name = uma_horse_girl_population_soft_cap value = 0 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.471.cap_100
+		set_global_variable = { name = uma_horse_girl_population_soft_cap value = 100 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.471.cap_250
+		set_global_variable = { name = uma_horse_girl_population_soft_cap value = 250 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.471.cap_500
+		set_global_variable = { name = uma_horse_girl_population_soft_cap value = 500 }
+		trigger_event = uma.470
+	}
+	option = {
+		name = uma.471.back
+		trigger_event = uma.470
+	}
+}
+
+# UMA-085/089/100：协会总览。创会后从名义头衔读取主席、金库、阶段与元老人数。
+uma.472 = {
+	type = character_event
+	title = uma.472.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { uma_breeders_association_active_trigger = yes }
+				desc = uma.472.desc.active
+			}
+			desc = uma.472.desc.inactive
+		}
+	}
+	theme = realm
+	left_portrait = root
+	immediate = {
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			title:d_uma_breeders_association = {
+				holder = { save_scope_as = uma_association_president }
+				if = {
+					limit = { exists = var:uma_association_treasury }
+					root = {
+						set_variable = {
+							name = uma_management_association_treasury
+							value = title:d_uma_breeders_association.var:uma_association_treasury
+						}
+					}
+					if = {
+						limit = { exists = var:uma_association_elder_count }
+						root = {
+							set_variable = {
+								name = uma_management_association_elder_count
+								value = title:d_uma_breeders_association.var:uma_association_elder_count
+							}
+						}
+					}
+					if = {
+						limit = { exists = var:uma_association_phase }
+						root = {
+							set_variable = {
+								name = uma_management_association_phase
+								value = title:d_uma_breeders_association.var:uma_association_phase
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = uma.472.back
+		trigger = {
+			OR = {
+				NOT = { uma_breeders_association_active_trigger = yes }
+				exists = var:uma_management_association_treasury
+			}
+		}
+		trigger_event = uma.470
+	}
+}
+
+# UMA-089：付费创会完成回执。
+uma.473 = {
+	type = character_event
+	title = uma.473.title
+	desc = uma.473.desc
+	theme = realm
+	left_portrait = root
+
+	immediate = {
+		title:d_uma_breeders_association = {
+			if = {
+				limit = { exists = var:uma_association_elder_count }
+				root = {
+					set_variable = {
+						name = uma_management_association_elder_count
+						value = title:d_uma_breeders_association.var:uma_association_elder_count
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = uma.473.open_overview
+		trigger_event = uma.472
+	}
+	option = { name = uma.473.close }
 }

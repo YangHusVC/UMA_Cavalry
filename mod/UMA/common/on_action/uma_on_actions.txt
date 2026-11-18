@@ -146,9 +146,50 @@ uma_on_birthday = {
 
 on_death = {
 	on_actions = {
+		uma_horse_girl_population_on_death
 		uma_tracen_cooperator_on_death
 		uma_tracen_student_on_death
 		uma_tracen_patron_on_death
+		uma_association_elder_on_death
+	}
+}
+
+# UMA-100：死亡元老立即从协会永久名单移除，避免继任人物池继续给死人加权。
+uma_association_elder_on_death = {
+	effect = {
+		if = {
+			limit = {
+				title:d_uma_breeders_association = {
+					is_target_in_variable_list = {
+						name = uma_association_elders
+						target = root
+					}
+				}
+			}
+			title:d_uma_breeders_association = {
+				remove_list_variable = {
+					name = uma_association_elders
+					target = root
+				}
+				change_variable = { name = uma_association_elder_count subtract = 1 }
+			}
+		}
+	}
+}
+
+# 已登记马娘死亡时递减缓存；旧存档未登记角色不会产生负数，菜单重开时会全量校正。
+uma_horse_girl_population_on_death = {
+	effect = {
+		if = {
+			limit = {
+				has_trait = uma_horse_girl
+				has_character_flag = uma_horse_girl_population_counted
+				exists = global_var:uma_horse_girl_population_count
+				global_var:uma_horse_girl_population_count > 0
+			}
+			change_global_variable = { name = uma_horse_girl_population_count subtract = 1 }
+			remove_character_flag = uma_horse_girl_population_counted
+		}
 	}
 }
 
@@ -232,6 +273,32 @@ on_title_gain = {
 
 uma_tracen_title_on_gain = {
 	effect = {
+		# UMA-100：协会头衔一旦通过后续创会/继任被授予，立即建立唯一财政数据槽。
+		if = {
+			limit = { scope:title = title:d_uma_breeders_association }
+			scope:title = {
+				if = {
+					limit = { NOT = { exists = var:uma_association_treasury } }
+					set_variable = { name = uma_association_treasury value = 0 }
+				}
+				if = {
+					limit = { NOT = { has_title_law = uma_breeders_association_succession_law } }
+					add_title_law = uma_breeders_association_succession_law
+				}
+			}
+			scope:previous_holder ?= { remove_character_flag = uma_association_president }
+			add_character_flag = uma_association_president
+			# 人物池生成的托底主席正式登记为训练员，以便继续参与协会系统。
+			if = {
+				limit = {
+					NOR = {
+						has_trait = uma_trainer
+						has_trait = uma_horse_girl
+					}
+				}
+				uma_initialize_trainer_effect = yes
+			}
+		}
 		if = {
 			limit = {
 				exists = global_var:uma_tracen_academy_title
@@ -307,6 +374,36 @@ uma_tracen_title_on_gain = {
 				}
 				save_scope_as = uma_tracen_headmaster
 				trigger_event = { id = uma.430 }
+			}
+		}
+		# UMA-070：选举产生的新持有者继续采用游牧制，头衔名称和马娘推举制也不可自然脱落。
+		if = {
+			limit = {
+				scope:title = { has_variable = uma_horse_girl_empire_title }
+				has_mpo_dlc_trigger = yes
+			}
+			scope:title = {
+				set_title_name = uma_horse_girl_empire
+				set_definitive_form = yes
+				set_can_be_named_after_dynasty = no
+				set_can_use_nomadic_naming = no
+				if = {
+					limit = { NOT = { has_title_law = uma_horse_girl_elective_succession_law } }
+					add_title_law = uma_horse_girl_elective_succession_law
+				}
+			}
+			if = {
+				limit = { exists = capital_county }
+				capital_county.title_province = {
+					if = {
+						limit = { NOT = { has_holding_type = nomad_holding } }
+						set_holding_type = nomad_holding
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_government = nomad_government } }
+				change_government = nomad_government
 			}
 		}
 	}

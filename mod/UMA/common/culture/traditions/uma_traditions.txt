@@ -1,0 +1,21 @@
+﻿# CK3 1.21贸易适配：马娘高强度训练形成稳定的食物、甜品、服装与药品进口需求。
+# 数值沿用原版传统常见的0.75%—1%购买价格修正，避免单一文化扰乱全球价格。
+tradition_uma_training_consumption = {
+	category = societal
+
+	layers = {
+		0 = steward
+		1 = mena
+		4 = horses.dds
+	}
+
+	is_shown = { always = no }
+
+	character_modifier = {
+		trade_good_grain_buy_price_mult = -0.01
+		trade_good_fruit_buy_price_mult = -0.0075
+		trade_good_sugar_buy_price_mult = -0.0075
+		trade_good_textiles_buy_price_mult = -0.0075
+		trade_good_medicaments_buy_price_mult = -0.0075
+	}
+}

@@ -4,4 +4,4 @@ tags={
 	"Gameplay"
 }
 name="Horse Girls and Cavalry Remake"
-supported_version="1.20.1.2"
+supported_version="1.21.*"

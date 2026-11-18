@@ -1,5 +1,15 @@
 ﻿uma_initialize_horse_girl_effect = {
 	add_trait = uma_horse_girl
+	# 人口计数只登记一次；管理菜单可按需执行全量重算以兼容旧存档。
+	if = {
+		limit = { NOT = { has_character_flag = uma_horse_girl_population_counted } }
+		if = {
+			limit = { NOT = { exists = global_var:uma_horse_girl_population_count } }
+			set_global_variable = { name = uma_horse_girl_population_count value = 0 }
+		}
+		add_character_flag = uma_horse_girl_population_counted
+		change_global_variable = { name = uma_horse_girl_population_count add = 1 }
+	}
 	set_culture = culture:uma
 	set_immortal_age = 18
 	add_character_modifier = ignores_gender_army_rules
@@ -12,6 +22,92 @@
 	set_variable = { name = uma_wisdom value = $BASE$ }
 	set_variable = { name = uma_motivation value = uma_initial_motivation }
 	set_variable = { name = uma_heart value = 0 }
+}
+
+# UMA-089：付费创会。调用前必须在决议中重新校验全部门槛。
+uma_found_breeders_association_effect = {
+	add_gold = { value = uma_breeders_association_founding_cost multiply = -1 }
+
+	title:d_uma_breeders_association = {
+		set_variable = {
+			name = uma_association_treasury
+			value = uma_breeders_association_initial_treasury
+		}
+		set_variable = { name = uma_association_phase value = 2 }
+		set_variable = { name = uma_association_elder_count value = 0 }
+		set_variable = { name = uma_association_founder_house value = root.house }
+	}
+
+	# 从全世界现有成年参与者中随机选出至多七名首届元老；创会首届免加入费。
+	every_living_character = {
+		limit = {
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { this = root }
+			uma_breeders_association_participant_trigger = yes
+		}
+		add_to_list = uma_association_elder_candidates
+	}
+	while = {
+		count = 7
+		random_in_list = {
+			list = uma_association_elder_candidates
+			limit = {
+				title:d_uma_breeders_association = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = uma_association_elders
+							target = prev
+						}
+					}
+				}
+			}
+			remove_from_list = uma_association_elder_candidates
+			save_scope_as = uma_new_association_elder
+			title:d_uma_breeders_association = {
+				add_to_variable_list = {
+					name = uma_association_elders
+					target = scope:uma_new_association_elder
+				}
+				change_variable = { name = uma_association_elder_count add = 1 }
+			}
+		}
+	}
+
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = uma_association_title_change
+		add_claim_on_loss = no
+	}
+	title:d_uma_breeders_association = {
+		change_title_holder = {
+			holder = root
+			change = scope:uma_association_title_change
+			take_baronies = no
+		}
+	}
+	resolve_title_and_vassal_change = scope:uma_association_title_change
+
+	add_prestige = 1000
+	add_piety = 500
+	trigger_event = uma.473
+}
+
+# UMA-072—074：仅在玩家打开管理菜单时扫描一次全世界，随后由出生/生成与死亡钩子维护。
+uma_refresh_horse_girl_population_count_effect = {
+	set_global_variable = { name = uma_horse_girl_population_count value = 0 }
+	every_living_character = {
+		limit = { has_trait = uma_horse_girl }
+		if = {
+			limit = { NOT = { has_character_flag = uma_horse_girl_population_counted } }
+			add_character_flag = uma_horse_girl_population_counted
+		}
+		change_global_variable = { name = uma_horse_girl_population_count add = 1 }
+	}
+	set_variable = {
+		name = uma_management_population_count
+		value = global_var:uma_horse_girl_population_count
+	}
 }
 
 uma_initialize_trainer_effect = {
@@ -1375,6 +1471,7 @@ uma_schedule_special_race_effect = {
 }
 
 # UMA-083：每十年从保存的轮转位置向后扫描，跳过无主头衔，每期最多安排一项。
+# 同一赛事的候选头衔按 if / else_if 顺序查找，命中第一个有效持有者后即停止。
 uma_run_special_race_rotation_effect = {
 	if = {
 		limit = { NOT = { exists = global_var:uma_special_race_rotation } }
@@ -1442,6 +1539,12 @@ uma_run_special_race_rotation_effect = {
 			limit = { global_var:uma_special_race_rotation = 6 }
 			set_global_variable = { name = uma_special_race_rotation value = 7 }
 			if = {
+				# CK3 1.21 的法兰克霸权合并法兰克帝国与神罗，故同时继承两场赛事的主办资格。
+				limit = { exists = title:h_carolingian.holder }
+				title:h_carolingian.holder = { uma_schedule_special_race_effect = { ID = 6 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+			else_if = {
 				limit = { exists = title:e_hre.holder }
 				title:e_hre.holder = { uma_schedule_special_race_effect = { ID = 6 } }
 				set_global_variable = { name = uma_special_race_found value = 1 }
@@ -1450,6 +1553,11 @@ uma_run_special_race_rotation_effect = {
 		else = {
 			set_global_variable = { name = uma_special_race_rotation value = 1 }
 			if = {
+				limit = { exists = title:h_carolingian.holder }
+				title:h_carolingian.holder = { uma_schedule_special_race_effect = { ID = 7 } }
+				set_global_variable = { name = uma_special_race_found value = 1 }
+			}
+			else_if = {
 				limit = { exists = title:e_france.holder }
 				title:e_france.holder = { uma_schedule_special_race_effect = { ID = 7 } }
 				set_global_variable = { name = uma_special_race_found value = 1 }

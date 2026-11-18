@@ -1,0 +1,64 @@
+﻿# scope:base = 协会现任主席。人物池优先元老与创始家族，候选不足时生成成年训练员托底。
+uma_pool_breeders_association_succession = {
+	valid_character = {
+		is_valid_auto_title_holder = yes
+		is_valid_auto_title_holder_non_clergy = yes
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	character_score = {
+		base = 1
+
+		modifier = {
+			add = 20000
+			title:d_uma_breeders_association = {
+				is_target_in_variable_list = {
+					name = uma_association_elders
+					target = root
+				}
+			}
+		}
+		# 同家族只有显著加分而非锁定继承，保留终身主席的人物池性质。
+		modifier = {
+			add = 10000
+			house ?= title:d_uma_breeders_association.var:uma_association_founder_house
+		}
+		modifier = {
+			add = 3000
+			has_trait = uma_trainer
+		}
+		modifier = {
+			add = 2500
+			has_trait = uma_horse_girl
+		}
+		modifier = {
+			add = 1500
+			var:uma_gold_trainer_route_level >= 5
+		}
+		modifier = {
+			add = 1000
+			var:uma_teacher_route_level >= 5
+		}
+		modifier = {
+			add = 1000
+			var:uma_horse_lover_route_level >= 5
+		}
+		compare_modifier = { value = diplomacy }
+		compare_modifier = { value = stewardship }
+		compare_modifier = { value = learning }
+		modifier = {
+			add = 100
+			age >= 30
+		}
+	}
+
+	config = {
+		age = { 25 60 }
+	}
+
+	selection_count = 50
+	pool = faith
+	court = yes
+	gender = random
+}

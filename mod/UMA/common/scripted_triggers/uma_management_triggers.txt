@@ -1,0 +1,33 @@
+﻿# UMA-074：人口软上限只限制脚本主动招募，不阻止自然出生、配种或既有角色。
+uma_horse_girl_population_allows_recruitment_trigger = {
+	OR = {
+		NOT = { exists = global_var:uma_horse_girl_population_soft_cap }
+		global_var:uma_horse_girl_population_soft_cap = 0
+		NOT = { exists = global_var:uma_horse_girl_population_count }
+		global_var:uma_horse_girl_population_count < global_var:uma_horse_girl_population_soft_cap
+	}
+}
+
+# UMA-073：缺少旧存档变量时回退到默认“允许AI成为训练员”。
+uma_ai_trainer_recruitment_enabled_trigger = {
+	OR = {
+		NOT = { exists = global_var:uma_ai_trainer_recruitment_enabled }
+		global_var:uma_ai_trainer_recruitment_enabled = 1
+	}
+}
+
+# UMA-085：先统一已存在的马娘与训练员资格；赛事赞助人将在UMA-094定义正式身份时加入。
+uma_breeders_association_participant_trigger = {
+	OR = {
+		has_trait = uma_horse_girl
+		has_trait = uma_trainer
+	}
+}
+
+# 协会存续以名义头衔拥有在世持有者为准，避免另设相互矛盾的活动开关。
+uma_breeders_association_active_trigger = {
+	title:d_uma_breeders_association = {
+		exists = holder
+		holder = { is_alive = yes }
+	}
+}

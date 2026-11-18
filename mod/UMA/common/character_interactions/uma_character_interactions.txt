@@ -747,6 +747,10 @@ uma_enthrone_greatest_horse_girl_interaction = {
 		scope:actor = {
 			is_at_war = no
 			exists = primary_title
+			custom_tooltip = {
+				text = uma_enthrone_greatest_horse_girl_mpo_tt
+				has_mpo_dlc_trigger = yes
+			}
 		}
 		scope:recipient = {
 			custom_tooltip = {
@@ -771,19 +775,27 @@ uma_enthrone_greatest_horse_girl_interaction = {
 			primary_title = { save_scope_as = uma_greatest_primary_title }
 			capital_county = { save_scope_as = uma_greatest_retained_capital }
 			random_held_title = {
+				title_tier = county
 				limit = {
-					tier >= tier_county
 					this != scope:uma_greatest_primary_title
 					this != scope:uma_greatest_retained_capital
 					scope:uma_greatest_primary_title = { is_de_jure_liege_or_above_target = prev }
 				}
 				save_scope_as = uma_greatest_bonus_title_1
 			}
+			# 若没有第二个直辖伯爵领，则把首都伯爵领一并移交，保证新统治者拥有实际直属领地。
+			if = {
+				limit = {
+					NOT = { exists = scope:uma_greatest_bonus_title_1 }
+					scope:uma_greatest_primary_title != scope:uma_greatest_retained_capital
+				}
+				scope:uma_greatest_retained_capital = { save_scope_as = uma_greatest_bonus_title_1 }
+			}
 			if = {
 				limit = { exists = scope:uma_greatest_bonus_title_1 }
 				random_held_title = {
+					title_tier = county
 					limit = {
-						tier >= tier_county
 						this != scope:uma_greatest_primary_title
 						this != scope:uma_greatest_retained_capital
 						this != scope:uma_greatest_bonus_title_1
@@ -850,6 +862,25 @@ uma_enthrone_greatest_horse_girl_interaction = {
 			}
 		}
 		resolve_title_and_vassal_change = scope:uma_greatest_title_change
+
+		# UMA-070：真实游牧制、永久头衔名称和带马娘候选加权的独立选举法。
+		scope:uma_greatest_primary_title = {
+			set_variable = { name = uma_horse_girl_empire_title value = yes }
+			set_title_name = uma_horse_girl_empire
+			set_definitive_form = yes
+			set_can_be_named_after_dynasty = no
+			set_can_use_nomadic_naming = no
+			add_title_law = uma_horse_girl_elective_succession_law
+		}
+		scope:uma_greatest_founder = {
+			capital_county.title_province = {
+				if = {
+					limit = { NOT = { has_holding_type = nomad_holding } }
+					set_holding_type = nomad_holding
+				}
+			}
+			change_government = nomad_government
+		}
 
 		# 原生对外统治者傀儡仅在《权力之路》接口有效且让位者仍为伯爵级以上时建立。
 		if = {

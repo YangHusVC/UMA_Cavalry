@@ -15,3 +15,43 @@ uma_tracen_headmaster_succession_law = {
 
 	potential = { government_has_flag = uma_government_is_tracen_academy }
 }
+
+# UMA-070：马娘帝国专用头衔选举法。选民与候选范围沿用游牧联盟选举，
+# 但具体投票分由 uma_horse_girl_elective 额外给予马娘候选人压倒性优势。
+uma_horse_girl_elective_succession_law = {
+	law_group_type = title_succession_laws
+	index = 100
+
+	can_title_have = {
+		has_variable = uma_horse_girl_empire_title
+	}
+	should_show_for_title = {
+		has_variable = uma_horse_girl_empire_title
+	}
+	can_remove_from_title = { always = no }
+
+	succession = {
+		order_of_succession = election
+		election_type = uma_horse_girl_elective
+	}
+	flag = elective_succession_law
+	title_allegiance_opinion = 10
+}
+
+# UMA-100：协会主席终身任职，但协会头衔本身不随主席的普通继承人转移。
+# 仅在这个名义头衔上使用神权式人物池继任，不改变主席拥有的任何领地继承法。
+uma_breeders_association_succession_law = {
+	law_group_type = title_succession_laws
+	index = 101
+
+	can_title_have = {
+		this = title:d_uma_breeders_association
+	}
+	should_show_for_title = { always = no }
+	can_remove_from_title = { always = no }
+
+	succession = {
+		order_of_succession = theocratic
+		pool_character_config = uma_pool_breeders_association_succession
+	}
+}

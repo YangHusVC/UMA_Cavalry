@@ -118,6 +118,20 @@ uma_special_paladin_recruit_cost = 800
 uma_special_gunpowder_recruit_cost = 1200
 uma_special_regiment_cooldown_years = 5
 
+# UMA-071：马娘帝国以原生游牧兵表替代定居型普通骑兵，并以决议廉价组建基础马娘兵团。
+# 1.20 暂不支持对单个 MAA 条目施加动态招募费修正，因此采用固定费用入口。
+uma_empire_light_runner_recruit_cost = 50
+uma_empire_heavy_runner_recruit_cost = 100
+uma_empire_runner_recruit_cooldown_years = 1
+
+# UMA-089、UMA-098—099：育马者协会财政基线。协会载体与继任完成前不会提前扣款。
+uma_breeders_association_founding_cost = 10000
+uma_breeders_association_initial_treasury = 10000
+uma_breeders_association_trainer_fee = 200
+uma_breeders_association_elder_fee = 2000
+uma_breeders_association_dividend_high_percent = 20
+uma_breeders_association_dividend_medium_percent = 10
+
 uma_race_activity_dynamic_cost = {
 	value = uma_race_activity_cost
 	if = {

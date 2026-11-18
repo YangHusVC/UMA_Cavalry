@@ -1,0 +1,18 @@
+﻿# UMA-100：育马者协会的无领土名义头衔。
+# 头衔本身不提供土地、税收、宣称或普通封臣关系；创会与终身主席继任完成后才会授予。
+d_uma_breeders_association = {
+	color = { 146 82 173 }
+	capital = c_roma
+	landless = yes
+	allow_domicile = no
+	no_automatic_claims = yes
+	definite_form = yes
+	can_be_named_after_dynasty = no
+	can_use_nomadic_naming = no
+	destroy_on_succession = no
+	always_follows_primary_heir = no
+
+	ai_primary_priority = { add = -1000 }
+	can_create = { always = no }
+	can_destroy = { always = no }
+}
