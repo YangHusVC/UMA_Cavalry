@@ -1078,7 +1078,16 @@ uma.342 = {
 uma.350 = {
 	type = character_event
 	title = uma.350.title
-	desc = uma.350.desc
+	desc = {
+		desc = uma.350.desc
+		first_valid = {
+			triggered_desc = { trigger = { var:uma_last_race_subsidy = 375 } desc = uma.350.desc.subsidy_extra }
+			triggered_desc = { trigger = { var:uma_last_race_subsidy = 300 } desc = uma.350.desc.subsidy_full }
+			triggered_desc = { trigger = { var:uma_last_race_subsidy = 150 } desc = uma.350.desc.subsidy_partial }
+			triggered_desc = { trigger = { has_character_flag = uma_special_race_scheduled } desc = uma.350.desc.special_free }
+			desc = uma.350.desc.no_subsidy
+		}
+	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 
@@ -2217,6 +2226,7 @@ uma.472 = {
 						set_variable = { name = uma_management_last_income value = title:d_uma_breeders_association.var:uma_association_last_income }
 						set_variable = { name = uma_management_last_expense value = title:d_uma_breeders_association.var:uma_association_last_expense }
 						set_variable = { name = uma_management_last_dividend value = title:d_uma_breeders_association.var:uma_association_last_dividend }
+						set_variable = { name = uma_management_last_race_subsidy value = title:d_uma_breeders_association.var:uma_association_last_race_subsidy }
 						set_variable = { name = uma_management_last_closing_balance value = title:d_uma_breeders_association.var:uma_association_last_closing_balance }
 					}
 				}
@@ -2292,6 +2302,7 @@ uma.474 = {
 					set_variable = { name = uma_management_last_income value = title:d_uma_breeders_association.var:uma_association_last_income }
 					set_variable = { name = uma_management_last_expense value = title:d_uma_breeders_association.var:uma_association_last_expense }
 					set_variable = { name = uma_management_last_dividend value = title:d_uma_breeders_association.var:uma_association_last_dividend }
+					set_variable = { name = uma_management_last_race_subsidy value = title:d_uma_breeders_association.var:uma_association_last_race_subsidy }
 					set_variable = { name = uma_management_last_closing_balance value = title:d_uma_breeders_association.var:uma_association_last_closing_balance }
 				}
 			}

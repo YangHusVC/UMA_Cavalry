@@ -48,6 +48,8 @@ uma_found_breeders_association_effect = {
 		set_variable = { name = uma_association_last_income value = 0 }
 		set_variable = { name = uma_association_last_expense value = 0 }
 		set_variable = { name = uma_association_last_dividend value = 0 }
+		set_variable = { name = uma_association_year_race_subsidy value = 0 }
+		set_variable = { name = uma_association_last_race_subsidy value = 0 }
 		set_variable = { name = uma_association_last_closing_balance value = uma_breeders_association_initial_treasury }
 	}
 
@@ -168,6 +170,54 @@ uma_collect_association_betting_levy_effect = {
 	}
 }
 
+# UMA-095：普通赛事按主席政策由协会支付真实补贴；固定G1轮值已经免费，不能再次领补贴。
+# 只有金库足以履行整个档位时才生效，因而不会制造负余额或把未支付金额登记为支出。
+uma_apply_association_race_subsidy_effect = {
+	remove_variable = uma_last_race_subsidy
+	if = {
+		limit = {
+			NOT = { has_character_flag = uma_special_race_scheduled }
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_race_subsidy_policy = 1
+				var:uma_association_treasury >= uma_breeders_association_race_subsidy_partial_amount
+			}
+		}
+		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_partial_amount }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_character_flag = uma_special_race_scheduled }
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_race_subsidy_policy = 2
+				var:uma_association_treasury >= uma_breeders_association_race_subsidy_full_amount
+			}
+		}
+		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_full_amount }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_character_flag = uma_special_race_scheduled }
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_race_subsidy_policy = 3
+				var:uma_association_treasury >= uma_breeders_association_race_subsidy_extra_amount
+			}
+		}
+		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_extra_amount }
+		add_gold = uma_breeders_association_race_subsidy_extra_host_bonus
+	}
+	if = {
+		limit = { exists = var:uma_last_race_subsidy }
+		title:d_uma_breeders_association = {
+			change_variable = { name = uma_association_treasury subtract = root.var:uma_last_race_subsidy }
+			change_variable = { name = uma_association_year_expense add = root.var:uma_last_race_subsidy }
+			change_variable = { name = uma_association_year_race_subsidy add = root.var:uma_last_race_subsidy }
+		}
+	}
+}
+
 # UMA-098：欠费训练员可随时补缴，会费完整进入协会金库并登记个人贡献。
 uma_pay_breeders_association_trainer_dues_effect = {
 	add_gold = { value = uma_breeders_association_trainer_fee multiply = -1 }
@@ -238,6 +288,14 @@ uma_ensure_association_finance_variables_effect = {
 		if = {
 			limit = { NOT = { exists = var:uma_association_last_dividend } }
 			set_variable = { name = uma_association_last_dividend value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_year_race_subsidy } }
+			set_variable = { name = uma_association_year_race_subsidy value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_race_subsidy } }
+			set_variable = { name = uma_association_last_race_subsidy value = 0 }
 		}
 		if = {
 			limit = { NOT = { exists = var:uma_association_last_closing_balance } }
@@ -467,9 +525,11 @@ uma_settle_association_finances_effect = {
 		set_variable = { name = uma_association_last_income value = var:uma_association_year_income }
 		set_variable = { name = uma_association_last_expense value = var:uma_association_year_expense }
 		set_variable = { name = uma_association_last_dividend value = var:uma_association_dividend_pool }
+		set_variable = { name = uma_association_last_race_subsidy value = var:uma_association_year_race_subsidy }
 		set_variable = { name = uma_association_last_closing_balance value = var:uma_association_treasury }
 		set_variable = { name = uma_association_year_income value = 0 }
 		set_variable = { name = uma_association_year_expense value = 0 }
+		set_variable = { name = uma_association_year_race_subsidy value = 0 }
 		remove_variable = uma_association_dividend_pool
 		remove_variable = uma_association_dividend_each
 		remove_variable = uma_association_dividend_recipients

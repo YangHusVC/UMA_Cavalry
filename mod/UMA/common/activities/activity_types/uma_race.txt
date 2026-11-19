@@ -58,6 +58,7 @@
 					scope:activity = { progress_activity_phase_after = { weeks = 4 } }
 					scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
 					scope:host = {
+						uma_apply_association_race_subsidy_effect = yes
 						trigger_event = uma.350
 						trigger_event = { id = uma.351 weeks = 2 }
 					}
