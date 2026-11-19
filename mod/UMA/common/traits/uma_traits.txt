@@ -89,7 +89,7 @@ uma_greatest_horse_girl_descendant = {
 
 # UMA-069：让位者按性别显示不同名称；两者数值一致，后代继承弱化版。
 uma_greatest_horse_girl_partner_male = {
-	icon = "lifestyle_administrator.dds"
+	icon = "administrator.dds"
 	category = fame
 	shown_in_ruler_designer = no
 	random_creation = 0
@@ -103,7 +103,7 @@ uma_greatest_horse_girl_partner_male = {
 }
 
 uma_greatest_horse_girl_partner_female = {
-	icon = "lifestyle_administrator.dds"
+	icon = "administrator.dds"
 	category = fame
 	shown_in_ruler_designer = no
 	random_creation = 0
@@ -117,7 +117,7 @@ uma_greatest_horse_girl_partner_female = {
 }
 
 uma_greatest_horse_girl_partner_descendant = {
-	icon = "lifestyle_administrator.dds"
+	icon = "administrator.dds"
 	category = fame
 	shown_in_ruler_designer = no
 	random_creation = 0

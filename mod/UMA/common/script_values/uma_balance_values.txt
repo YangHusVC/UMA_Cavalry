@@ -129,6 +129,16 @@ uma_breeders_association_founding_cost = 10000
 uma_breeders_association_initial_treasury = 10000
 uma_breeders_association_trainer_fee = 200
 uma_breeders_association_elder_fee = 2000
+uma_breeders_association_betting_levy_percent = 5
+uma_breeders_association_policy_cooldown_years = 5
+uma_breeders_association_race_subsidy_none_percent = 0
+uma_breeders_association_race_subsidy_partial_percent = 50
+uma_breeders_association_race_subsidy_full_percent = 100
+uma_breeders_association_race_subsidy_extra_percent = 125
+uma_breeders_association_show_subsidy_none_percent = 0
+uma_breeders_association_show_subsidy_partial_percent = 50
+uma_breeders_association_show_subsidy_full_percent = 100
+uma_breeders_association_show_subsidy_extra_percent = 125
 uma_breeders_association_dividend_high_percent = 20
 uma_breeders_association_dividend_medium_percent = 10
 

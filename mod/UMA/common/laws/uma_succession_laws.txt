@@ -37,21 +37,3 @@ uma_horse_girl_elective_succession_law = {
 	flag = elective_succession_law
 	title_allegiance_opinion = 10
 }
-
-# UMA-100：协会主席终身任职，但协会头衔本身不随主席的普通继承人转移。
-# 仅在这个名义头衔上使用神权式人物池继任，不改变主席拥有的任何领地继承法。
-uma_breeders_association_succession_law = {
-	law_group_type = title_succession_laws
-	index = 101
-
-	can_title_have = {
-		this = title:d_uma_breeders_association
-	}
-	should_show_for_title = { always = no }
-	can_remove_from_title = { always = no }
-
-	succession = {
-		order_of_succession = theocratic
-		pool_character_config = uma_pool_breeders_association_succession
-	}
-}

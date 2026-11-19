@@ -374,7 +374,8 @@ uma_found_tracen_academy_interaction = {
 			county = { holder = root }
 			title_province = {
 				has_holding = yes
-				has_special_building = no
+				NOT = { has_building_or_higher = uma_tracen_academy_01 }
+				holding_district = { has_free_building_slot = yes }
 				OR = {
 					has_holding_type = castle_holding
 					has_holding_type = city_holding
@@ -411,7 +412,8 @@ uma_found_tracen_academy_interaction = {
 			county = { holder = scope:actor }
 			title_province = {
 				has_holding = yes
-				has_special_building = no
+				NOT = { has_building_or_higher = uma_tracen_academy_01 }
+				holding_district = { has_free_building_slot = yes }
 				OR = {
 					has_holding_type = castle_holding
 					has_holding_type = city_holding
@@ -498,13 +500,7 @@ uma_found_tracen_academy_interaction = {
 		}
 
 		scope:uma_tracen_title.title_province = {
-			if = {
-				limit = { has_special_building_slot = no }
-				add_special_building_slot = uma_tracen_academy_01
-			}
-			else = {
-				add_special_building = uma_tracen_academy_01
-			}
+			holding_district = { add_building = uma_tracen_academy_01 }
 		}
 	}
 

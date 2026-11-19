@@ -150,7 +150,76 @@ on_death = {
 		uma_tracen_cooperator_on_death
 		uma_tracen_student_on_death
 		uma_tracen_patron_on_death
+		uma_association_president_on_death
 		uma_association_elder_on_death
+	}
+}
+
+# UMA-100 / CK3 1.21：协会头衔不能把神权人物池继承伪装成单头衔法律。
+# 因此在主席真正死亡前，从七元老中按资历加权选出继任者；无人可用时才生成训练员托底。
+uma_association_president_on_death = {
+	effect = {
+		if = {
+			limit = { has_title = title:d_uma_breeders_association }
+			title:d_uma_breeders_association = {
+				if = {
+					limit = {
+						any_in_list = {
+							list = uma_association_elders
+							is_alive = yes
+							is_adult = yes
+							is_imprisoned = no
+						}
+					}
+					random_in_list = {
+						list = uma_association_elders
+						limit = {
+							is_alive = yes
+							is_adult = yes
+							is_imprisoned = no
+						}
+						weight = {
+							base = 10
+							modifier = {
+								add = 100
+								house ?= title:d_uma_breeders_association.var:uma_association_founder_house
+							}
+							modifier = { add = 40 var:uma_gold_trainer_route_level >= 5 }
+							modifier = { add = 30 var:uma_teacher_route_level >= 5 }
+							modifier = { add = 30 var:uma_horse_lover_route_level >= 5 }
+							modifier = { add = 20 has_trait = uma_horse_girl }
+							modifier = { add = 15 prestige_level >= high_prestige_level }
+							modifier = { add = 10 piety_level >= high_piety_level }
+							modifier = { add = 10 diplomacy >= 15 }
+							modifier = { add = 10 stewardship >= 15 }
+						}
+						save_scope_as = uma_association_successor
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:uma_association_successor } }
+				create_character = {
+					template = uma_race_trainer_template
+					employer = root
+					save_scope_as = uma_association_successor
+				}
+				scope:uma_association_successor = { uma_initialize_trainer_effect = yes }
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = uma_association_succession_change
+				add_claim_on_loss = no
+			}
+			title:d_uma_breeders_association = {
+				change_title_holder = {
+					holder = scope:uma_association_successor
+					change = scope:uma_association_succession_change
+					take_baronies = no
+				}
+			}
+			resolve_title_and_vassal_change = scope:uma_association_succession_change
+		}
 	}
 }
 
@@ -303,10 +372,6 @@ uma_tracen_title_on_gain = {
 					limit = { NOT = { exists = var:uma_association_treasury } }
 					set_variable = { name = uma_association_treasury value = 0 }
 				}
-				if = {
-					limit = { NOT = { has_title_law = uma_breeders_association_succession_law } }
-					add_title_law = uma_breeders_association_succession_law
-				}
 			}
 			scope:previous_holder ?= {
 				remove_character_flag = uma_association_president
@@ -314,7 +379,7 @@ uma_tracen_title_on_gain = {
 			}
 			add_character_flag = uma_association_president
 			add_character_modifier = { modifier = uma_association_president_modifier }
-			# 人物池生成的托底主席正式登记为训练员，以便继续参与协会系统。
+			# 元老不足时生成的托底主席正式登记为训练员，以便继续参与协会系统。
 			if = {
 				limit = {
 					NOR = {
@@ -516,6 +581,13 @@ uma_association_yearly_pulse = {
 					}
 					uma_join_breeders_association_elder_effect = yes
 				}
+			}
+		}
+		# 完成补席后结算上一财政年度；元老会费、训练员会费和盘口抽成均进入同一账本。
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			title:d_uma_breeders_association = {
+				holder = { uma_settle_association_finances_effect = yes }
 			}
 		}
 	}

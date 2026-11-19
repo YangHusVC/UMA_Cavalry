@@ -1,20 +1,18 @@
 ﻿@uma_tracen_build_time = 1095
 
 uma_tracen_academy_01 = {
-	type = special
 	construction_time = @uma_tracen_build_time
-	type_icon = "icon_building_university.dds"
+	type_icon = "special_buildings/university.dds"
 	can_construct_potential = { always = no }
 	show_disabled = no
-	cost_gold = 1000
+	cost = { gold = 1000 }
 	character_modifier = {
 		monthly_prestige = 0.25
 		monthly_lifestyle_xp_gain_mult = 0.05
 		knight_effectiveness_mult = 0.05
 	}
 	county_modifier = {
-		development_growth = 0.05
-		development_growth_factor = 0.05
+		prosperity_growth = 0.05
 		supply_limit_mult = 0.05
 	}
 	next_building = uma_tracen_academy_02
@@ -24,13 +22,12 @@ uma_tracen_academy_01 = {
 }
 
 uma_tracen_academy_02 = {
-	type = special
 	construction_time = @uma_tracen_build_time
-	type_icon = "icon_building_university.dds"
+	type_icon = "special_buildings/university.dds"
 	can_construct_potential = {
 		scope:holder = { has_government = uma_tracen_academy_government }
 	}
-	cost_gold = 1500
+	cost = { gold = 1500 }
 	character_modifier = {
 		monthly_prestige = 0.5
 		monthly_lifestyle_xp_gain_mult = 0.1
@@ -38,8 +35,7 @@ uma_tracen_academy_02 = {
 		men_at_arms_limit = 1
 	}
 	county_modifier = {
-		development_growth = 0.1
-		development_growth_factor = 0.1
+		prosperity_growth = 0.1
 		supply_limit_mult = 0.1
 	}
 	next_building = uma_tracen_academy_03
@@ -49,13 +45,12 @@ uma_tracen_academy_02 = {
 }
 
 uma_tracen_academy_03 = {
-	type = special
 	construction_time = @uma_tracen_build_time
-	type_icon = "icon_building_university.dds"
+	type_icon = "special_buildings/university.dds"
 	can_construct_potential = {
 		scope:holder = { has_government = uma_tracen_academy_government }
 	}
-	cost_gold = 2500
+	cost = { gold = 2500 }
 	character_modifier = {
 		monthly_prestige = 1
 		monthly_lifestyle_xp_gain_mult = 0.15
@@ -63,8 +58,7 @@ uma_tracen_academy_03 = {
 		men_at_arms_limit = 2
 	}
 	county_modifier = {
-		development_growth = 0.2
-		development_growth_factor = 0.15
+		prosperity_growth = 0.2
 		supply_limit_mult = 0.15
 	}
 	flag = travel_point_of_interest_learning

@@ -36,6 +36,19 @@ uma_found_breeders_association_effect = {
 		set_variable = { name = uma_association_phase value = 2 }
 		set_variable = { name = uma_association_elder_count value = 0 }
 		set_variable = { name = uma_association_founder_house value = root.house }
+		# 三条政策互相独立：2=全额赛事补贴，1=不足额演出补贴，0=不分红。
+		set_variable = { name = uma_association_race_subsidy_policy value = 2 }
+		set_variable = { name = uma_association_show_subsidy_policy value = 1 }
+		set_variable = { name = uma_association_dividend_policy value = 0 }
+		set_variable = { name = uma_association_race_policy_cooldown value = 0 }
+		set_variable = { name = uma_association_show_policy_cooldown value = 0 }
+		set_variable = { name = uma_association_dividend_policy_cooldown value = 0 }
+		set_variable = { name = uma_association_year_income value = 0 }
+		set_variable = { name = uma_association_year_expense value = 0 }
+		set_variable = { name = uma_association_last_income value = 0 }
+		set_variable = { name = uma_association_last_expense value = 0 }
+		set_variable = { name = uma_association_last_dividend value = 0 }
+		set_variable = { name = uma_association_last_closing_balance value = uma_breeders_association_initial_treasury }
 	}
 
 	# 从全世界现有成年参与者中随机选出至多七名首届元老；创会首届免加入费。
@@ -101,6 +114,10 @@ uma_join_breeders_association_elder_effect = {
 	add_gold = { value = uma_breeders_association_elder_fee multiply = -1 }
 	add_character_flag = uma_association_elder
 	add_character_modifier = { modifier = uma_association_elder_modifier }
+	if = {
+		limit = { NOT = { exists = var:uma_association_contribution } }
+		set_variable = { name = uma_association_contribution value = 0 }
+	}
 	change_variable = {
 		name = uma_association_contribution
 		add = uma_breeders_association_elder_fee
@@ -116,8 +133,360 @@ uma_join_breeders_association_elder_effect = {
 			name = uma_association_treasury
 			add = uma_breeders_association_elder_fee
 		}
+		change_variable = {
+			name = uma_association_year_income
+			add = uma_breeders_association_elder_fee
+		}
 	}
 	add_prestige = 250
+}
+
+# UMA-098：把既有投注额的一部分从金币销毁池转入协会，而不是向下注者重复收费或凭空造币。
+uma_collect_association_betting_levy_effect = {
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			exists = var:uma_race_bet_stake
+		}
+		set_variable = { name = uma_association_betting_levy value = var:uma_race_bet_stake }
+		change_variable = {
+			name = uma_association_betting_levy
+			multiply = uma_breeders_association_betting_levy_percent
+		}
+		change_variable = { name = uma_association_betting_levy divide = 100 }
+		title:d_uma_breeders_association = {
+			change_variable = {
+				name = uma_association_treasury
+				add = root.var:uma_association_betting_levy
+			}
+			change_variable = {
+				name = uma_association_year_income
+				add = root.var:uma_association_betting_levy
+			}
+		}
+		remove_variable = uma_association_betting_levy
+	}
+}
+
+# UMA-098：欠费训练员可随时补缴，会费完整进入协会金库并登记个人贡献。
+uma_pay_breeders_association_trainer_dues_effect = {
+	add_gold = { value = uma_breeders_association_trainer_fee multiply = -1 }
+	remove_character_flag = uma_association_trainer_dues_unpaid
+	if = {
+		limit = { NOT = { exists = var:uma_association_contribution } }
+		set_variable = { name = uma_association_contribution value = 0 }
+	}
+	change_variable = {
+		name = uma_association_contribution
+		add = uma_breeders_association_trainer_fee
+	}
+	title:d_uma_breeders_association = {
+		change_variable = {
+			name = uma_association_treasury
+			add = uma_breeders_association_trainer_fee
+		}
+		change_variable = {
+			name = uma_association_year_income
+			add = uma_breeders_association_trainer_fee
+		}
+	}
+}
+
+# 为上一版存档补齐财政变量；只填缺失项，不覆盖已经表决通过的政策或既有账本。
+uma_ensure_association_finance_variables_effect = {
+	title:d_uma_breeders_association = {
+		if = {
+			limit = { NOT = { exists = var:uma_association_race_subsidy_policy } }
+			set_variable = { name = uma_association_race_subsidy_policy value = 2 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_show_subsidy_policy } }
+			set_variable = { name = uma_association_show_subsidy_policy value = 1 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_dividend_policy } }
+			set_variable = { name = uma_association_dividend_policy value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_race_policy_cooldown } }
+			set_variable = { name = uma_association_race_policy_cooldown value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_show_policy_cooldown } }
+			set_variable = { name = uma_association_show_policy_cooldown value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_dividend_policy_cooldown } }
+			set_variable = { name = uma_association_dividend_policy_cooldown value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_year_income } }
+			set_variable = { name = uma_association_year_income value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_year_expense } }
+			set_variable = { name = uma_association_year_expense value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_income } }
+			set_variable = { name = uma_association_last_income value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_expense } }
+			set_variable = { name = uma_association_last_expense value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_dividend } }
+			set_variable = { name = uma_association_last_dividend value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_closing_balance } }
+			set_variable = { name = uma_association_last_closing_balance value = var:uma_association_treasury }
+		}
+	}
+}
+
+# UMA-095/097/099/101：主席提出单项预算变更后，由所有现任元老一次性表决。
+# 投票既读取元老对主席的好感，也读取与提案方向匹配的性格；现任元老严格过半才生效。
+uma_resolve_association_policy_vote_effect = {
+	title:d_uma_breeders_association = {
+		set_variable = { name = uma_association_vote_support value = 0 }
+		set_variable = { name = uma_association_vote_electorate value = var:uma_association_elder_count }
+		every_in_list = {
+			variable = uma_association_elders
+			random = {
+				chance = {
+					value = 35
+					if = {
+						limit = { opinion = { target = root value >= 50 } }
+						add = 35
+					}
+					else_if = {
+						limit = { opinion = { target = root value >= 0 } }
+						add = 15
+					}
+					else = { subtract = 20 }
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_value >= 2
+								var:uma_association_pending_policy_kind <= 2
+							}
+							has_trait = generous
+						}
+						add = 20
+					}
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_value >= 2
+								var:uma_association_pending_policy_kind <= 2
+							}
+							has_trait = greedy
+						}
+						subtract = 25
+					}
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_value = 0
+								var:uma_association_pending_policy_kind <= 2
+							}
+							has_trait = greedy
+						}
+						add = 20
+					}
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_kind = 3
+								var:uma_association_pending_policy_value = 2
+							}
+							has_trait = greedy
+						}
+						add = 35
+					}
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_kind = 3
+								var:uma_association_pending_policy_value = 2
+							}
+							has_trait = generous
+						}
+						subtract = 30
+					}
+					if = {
+						limit = {
+							title:d_uma_breeders_association = {
+								var:uma_association_pending_policy_kind = 3
+								var:uma_association_pending_policy_value = 0
+							}
+							OR = { has_trait = honest has_trait = generous }
+						}
+						add = 25
+					}
+					if = { limit = { has_trait = ambitious } add = 10 }
+					if = { limit = { has_trait = content } subtract = 10 }
+				}
+				title:d_uma_breeders_association = {
+					change_variable = { name = uma_association_vote_support add = 1 }
+				}
+			}
+		}
+
+		set_variable = { name = uma_association_vote_majority value = var:uma_association_vote_electorate }
+		change_variable = { name = uma_association_vote_majority multiply = 0.5 }
+		if = {
+			limit = { var:uma_association_vote_support > var:uma_association_vote_majority }
+			set_variable = { name = uma_association_last_vote_passed value = 1 }
+			if = {
+				limit = { var:uma_association_pending_policy_kind = 1 }
+				set_variable = {
+					name = uma_association_race_subsidy_policy
+					value = var:uma_association_pending_policy_value
+				}
+				set_variable = {
+					name = uma_association_race_policy_cooldown
+					value = uma_breeders_association_policy_cooldown_years
+				}
+			}
+			else_if = {
+				limit = { var:uma_association_pending_policy_kind = 2 }
+				set_variable = {
+					name = uma_association_show_subsidy_policy
+					value = var:uma_association_pending_policy_value
+				}
+				set_variable = {
+					name = uma_association_show_policy_cooldown
+					value = uma_breeders_association_policy_cooldown_years
+				}
+			}
+			else_if = {
+				limit = { var:uma_association_pending_policy_kind = 3 }
+				set_variable = {
+					name = uma_association_dividend_policy
+					value = var:uma_association_pending_policy_value
+				}
+				set_variable = {
+					name = uma_association_dividend_policy_cooldown
+					value = uma_breeders_association_policy_cooldown_years
+				}
+			}
+		}
+		else = { set_variable = { name = uma_association_last_vote_passed value = 0 } }
+
+		root = {
+			set_variable = {
+				name = uma_management_vote_support
+				value = title:d_uma_breeders_association.var:uma_association_vote_support
+			}
+			set_variable = {
+				name = uma_management_vote_electorate
+				value = title:d_uma_breeders_association.var:uma_association_vote_electorate
+			}
+			set_variable = {
+				name = uma_management_vote_policy_kind
+				value = title:d_uma_breeders_association.var:uma_association_pending_policy_kind
+			}
+			set_variable = {
+				name = uma_management_vote_policy_value
+				value = title:d_uma_breeders_association.var:uma_association_pending_policy_value
+			}
+			set_variable = {
+				name = uma_management_vote_passed
+				value = title:d_uma_breeders_association.var:uma_association_last_vote_passed
+			}
+		}
+		remove_variable = uma_association_vote_majority
+		remove_variable = uma_association_pending_policy_kind
+		remove_variable = uma_association_pending_policy_value
+	}
+	trigger_event = uma.478
+}
+
+# UMA-099：年度账本只以当年净收入为分红基数，创会本金不会被分红政策迅速抽空。
+uma_settle_association_finances_effect = {
+	uma_ensure_association_finance_variables_effect = yes
+	title:d_uma_breeders_association = {
+		set_variable = { name = uma_association_dividend_pool value = var:uma_association_year_income }
+		change_variable = {
+			name = uma_association_dividend_pool
+			subtract = var:uma_association_year_expense
+		}
+		if = {
+			limit = { var:uma_association_dividend_pool < 0 }
+			set_variable = { name = uma_association_dividend_pool value = 0 }
+		}
+		if = {
+			limit = { var:uma_association_dividend_policy = 2 }
+			change_variable = {
+				name = uma_association_dividend_pool
+				multiply = uma_breeders_association_dividend_high_percent
+			}
+			change_variable = { name = uma_association_dividend_pool divide = 100 }
+		}
+		else_if = {
+			limit = { var:uma_association_dividend_policy = 1 }
+			change_variable = {
+				name = uma_association_dividend_pool
+				multiply = uma_breeders_association_dividend_medium_percent
+			}
+			change_variable = { name = uma_association_dividend_pool divide = 100 }
+		}
+		else = { set_variable = { name = uma_association_dividend_pool value = 0 } }
+		if = {
+			limit = { var:uma_association_dividend_pool > var:uma_association_treasury }
+			set_variable = { name = uma_association_dividend_pool value = var:uma_association_treasury }
+		}
+
+		set_variable = { name = uma_association_dividend_recipients value = var:uma_association_elder_count }
+		change_variable = { name = uma_association_dividend_recipients add = 1 }
+		set_variable = { name = uma_association_dividend_each value = var:uma_association_dividend_pool }
+		change_variable = {
+			name = uma_association_dividend_each
+			divide = var:uma_association_dividend_recipients
+		}
+		if = {
+			limit = { var:uma_association_dividend_pool > 0 }
+			holder = { add_gold = title:d_uma_breeders_association.var:uma_association_dividend_each }
+			every_in_list = {
+				variable = uma_association_elders
+				add_gold = title:d_uma_breeders_association.var:uma_association_dividend_each
+			}
+			change_variable = {
+				name = uma_association_treasury
+				subtract = var:uma_association_dividend_pool
+			}
+			change_variable = {
+				name = uma_association_year_expense
+				add = var:uma_association_dividend_pool
+			}
+		}
+
+		set_variable = { name = uma_association_last_income value = var:uma_association_year_income }
+		set_variable = { name = uma_association_last_expense value = var:uma_association_year_expense }
+		set_variable = { name = uma_association_last_dividend value = var:uma_association_dividend_pool }
+		set_variable = { name = uma_association_last_closing_balance value = var:uma_association_treasury }
+		set_variable = { name = uma_association_year_income value = 0 }
+		set_variable = { name = uma_association_year_expense value = 0 }
+		remove_variable = uma_association_dividend_pool
+		remove_variable = uma_association_dividend_each
+		remove_variable = uma_association_dividend_recipients
+
+		if = {
+			limit = { var:uma_association_race_policy_cooldown > 0 }
+			change_variable = { name = uma_association_race_policy_cooldown subtract = 1 }
+		}
+		if = {
+			limit = { var:uma_association_show_policy_cooldown > 0 }
+			change_variable = { name = uma_association_show_policy_cooldown subtract = 1 }
+		}
+		if = {
+			limit = { var:uma_association_dividend_policy_cooldown > 0 }
+			change_variable = { name = uma_association_dividend_policy_cooldown subtract = 1 }
+		}
+	}
 }
 
 # UMA-072—074：仅在玩家打开管理菜单时扫描一次全世界，随后由出生/生成与死亡钩子维护。
@@ -148,6 +517,33 @@ uma_initialize_trainer_effect = {
 		set_variable = { name = uma_teacher_route_level value = 0 }
 		set_variable = { name = uma_gold_trainer_route_level value = 0 }
 		set_variable = { name = uma_horse_lover_route_level value = 0 }
+		# 协会存续时，新训练员应缴纳一次会费；资金不足者保留身份但登记欠费。
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			if = {
+				limit = { gold >= uma_breeders_association_trainer_fee }
+				add_gold = { value = uma_breeders_association_trainer_fee multiply = -1 }
+				if = {
+					limit = { NOT = { exists = var:uma_association_contribution } }
+					set_variable = { name = uma_association_contribution value = 0 }
+				}
+				change_variable = {
+					name = uma_association_contribution
+					add = uma_breeders_association_trainer_fee
+				}
+				title:d_uma_breeders_association = {
+					change_variable = {
+						name = uma_association_treasury
+						add = uma_breeders_association_trainer_fee
+					}
+					change_variable = {
+						name = uma_association_year_income
+						add = uma_breeders_association_trainer_fee
+					}
+				}
+			}
+			else = { add_character_flag = uma_association_trainer_dues_unpaid }
+		}
 	}
 }
 

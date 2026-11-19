@@ -575,7 +575,7 @@ uma_found_breeders_association_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
 	desc = uma_found_breeders_association_decision_desc
 	selection_tooltip = uma_found_breeders_association_decision_tooltip
-	major = yes
+	ai_check_interval_by_tier = { barony = 0 county = 0 duchy = 0 kingdom = 0 empire = 12 hegemony = 12 }
 
 	is_shown = {
 		is_landed = yes
@@ -621,5 +621,42 @@ uma_found_breeders_association_decision = {
 			factor = 0
 			gold < 20000
 		}
+	}
+}
+
+# UMA-098：取得训练员身份时无力缴费者保留身份但记为欠费，可在协会存续时补缴。
+uma_pay_breeders_association_trainer_dues_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	desc = uma_pay_breeders_association_trainer_dues_decision_desc
+	selection_tooltip = uma_pay_breeders_association_trainer_dues_decision_tooltip
+	ai_check_interval_by_tier = { barony = 12 county = 12 duchy = 12 kingdom = 12 empire = 12 hegemony = 12 }
+
+	is_shown = {
+		has_character_flag = uma_association_trainer_dues_unpaid
+		uma_breeders_association_active_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available = yes
+		has_trait = uma_trainer
+		has_character_flag = uma_association_trainer_dues_unpaid
+		uma_breeders_association_active_trigger = yes
+		gold >= uma_breeders_association_trainer_fee
+	}
+	effect = {
+		if = {
+			limit = {
+				has_trait = uma_trainer
+				has_character_flag = uma_association_trainer_dues_unpaid
+				uma_breeders_association_active_trigger = yes
+				gold >= uma_breeders_association_trainer_fee
+			}
+			uma_pay_breeders_association_trainer_dues_effect = yes
+		}
+	}
+
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 100
+		modifier = { factor = 0 gold < 500 }
 	}
 }

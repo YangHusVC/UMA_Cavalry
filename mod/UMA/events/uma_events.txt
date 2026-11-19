@@ -1564,6 +1564,7 @@ uma.356 = {
 		trigger = { gold >= uma_race_bet_stake_small }
 		remove_short_term_gold = uma_race_bet_stake_small
 		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_small }
+		uma_collect_association_betting_levy_effect = yes
 		remove_variable = uma_race_odds_counter
 	}
 	option = {
@@ -1571,6 +1572,7 @@ uma.356 = {
 		trigger = { gold >= uma_race_bet_stake_medium }
 		remove_short_term_gold = uma_race_bet_stake_medium
 		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_medium }
+		uma_collect_association_betting_levy_effect = yes
 		remove_variable = uma_race_odds_counter
 	}
 	option = {
@@ -1578,6 +1580,7 @@ uma.356 = {
 		trigger = { gold >= uma_race_bet_stake_large }
 		remove_short_term_gold = uma_race_bet_stake_large
 		set_variable = { name = uma_race_bet_stake value = uma_race_bet_stake_large }
+		uma_collect_association_betting_levy_effect = yes
 		remove_variable = uma_race_odds_counter
 	}
 	option = {
@@ -2178,6 +2181,7 @@ uma.472 = {
 	immediate = {
 		if = {
 			limit = { uma_breeders_association_active_trigger = yes }
+			uma_ensure_association_finance_variables_effect = yes
 			title:d_uma_breeders_association = {
 				holder = { save_scope_as = uma_association_president }
 				if = {
@@ -2206,9 +2210,26 @@ uma.472 = {
 							}
 						}
 					}
+					root = {
+						set_variable = { name = uma_management_race_policy value = title:d_uma_breeders_association.var:uma_association_race_subsidy_policy }
+						set_variable = { name = uma_management_show_policy value = title:d_uma_breeders_association.var:uma_association_show_subsidy_policy }
+						set_variable = { name = uma_management_dividend_policy value = title:d_uma_breeders_association.var:uma_association_dividend_policy }
+						set_variable = { name = uma_management_last_income value = title:d_uma_breeders_association.var:uma_association_last_income }
+						set_variable = { name = uma_management_last_expense value = title:d_uma_breeders_association.var:uma_association_last_expense }
+						set_variable = { name = uma_management_last_dividend value = title:d_uma_breeders_association.var:uma_association_last_dividend }
+						set_variable = { name = uma_management_last_closing_balance value = title:d_uma_breeders_association.var:uma_association_last_closing_balance }
+					}
 				}
 			}
 		}
+	}
+	option = {
+		name = uma.472.finance
+		trigger = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = { holder = root }
+		}
+		trigger_event = uma.474
 	}
 	option = {
 		name = uma.472.back
@@ -2248,4 +2269,221 @@ uma.473 = {
 		trigger_event = uma.472
 	}
 	option = { name = uma.473.close }
+}
+
+# UMA-095/097/099/101：三条互相独立的协会财政政策总览。
+uma.474 = {
+	type = character_event
+	title = uma.474.title
+	desc = uma.474.desc
+	theme = stewardship
+	left_portrait = root
+	immediate = {
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			title:d_uma_breeders_association = {
+				root = {
+					set_variable = { name = uma_management_race_policy value = title:d_uma_breeders_association.var:uma_association_race_subsidy_policy }
+					set_variable = { name = uma_management_show_policy value = title:d_uma_breeders_association.var:uma_association_show_subsidy_policy }
+					set_variable = { name = uma_management_dividend_policy value = title:d_uma_breeders_association.var:uma_association_dividend_policy }
+					set_variable = { name = uma_management_race_policy_cooldown value = title:d_uma_breeders_association.var:uma_association_race_policy_cooldown }
+					set_variable = { name = uma_management_show_policy_cooldown value = title:d_uma_breeders_association.var:uma_association_show_policy_cooldown }
+					set_variable = { name = uma_management_dividend_policy_cooldown value = title:d_uma_breeders_association.var:uma_association_dividend_policy_cooldown }
+					set_variable = { name = uma_management_last_income value = title:d_uma_breeders_association.var:uma_association_last_income }
+					set_variable = { name = uma_management_last_expense value = title:d_uma_breeders_association.var:uma_association_last_expense }
+					set_variable = { name = uma_management_last_dividend value = title:d_uma_breeders_association.var:uma_association_last_dividend }
+					set_variable = { name = uma_management_last_closing_balance value = title:d_uma_breeders_association.var:uma_association_last_closing_balance }
+				}
+			}
+		}
+	}
+	option = {
+		name = uma.474.race
+		trigger = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				holder = root
+				var:uma_association_race_policy_cooldown <= 0
+			}
+		}
+		trigger_event = uma.475
+	}
+	option = {
+		name = uma.474.show
+		trigger = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				holder = root
+				var:uma_association_show_policy_cooldown <= 0
+			}
+		}
+		trigger_event = uma.476
+	}
+	option = {
+		name = uma.474.dividend
+		trigger = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				holder = root
+				var:uma_association_dividend_policy_cooldown <= 0
+			}
+		}
+		trigger_event = uma.477
+	}
+	option = { name = uma.474.back trigger_event = uma.472 }
+}
+
+uma.475 = {
+	type = character_event
+	title = uma.475.title
+	desc = uma.475.desc
+	theme = stewardship
+	left_portrait = root
+	option = {
+		name = uma.475.extra
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_race_subsidy_policy = 3 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 1 }
+			set_variable = { name = uma_association_pending_policy_value value = 3 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.475.full
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_race_subsidy_policy = 2 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 1 }
+			set_variable = { name = uma_association_pending_policy_value value = 2 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.475.partial
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_race_subsidy_policy = 1 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 1 }
+			set_variable = { name = uma_association_pending_policy_value value = 1 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.475.none
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_race_subsidy_policy = 0 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 1 }
+			set_variable = { name = uma_association_pending_policy_value value = 0 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = { name = uma.475.back trigger_event = uma.474 }
+}
+
+uma.476 = {
+	type = character_event
+	title = uma.476.title
+	desc = uma.476.desc
+	theme = stewardship
+	left_portrait = root
+	option = {
+		name = uma.476.extra
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_show_subsidy_policy = 3 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 2 }
+			set_variable = { name = uma_association_pending_policy_value value = 3 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.476.full
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_show_subsidy_policy = 2 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 2 }
+			set_variable = { name = uma_association_pending_policy_value value = 2 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.476.partial
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_show_subsidy_policy = 1 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 2 }
+			set_variable = { name = uma_association_pending_policy_value value = 1 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.476.none
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_show_subsidy_policy = 0 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 2 }
+			set_variable = { name = uma_association_pending_policy_value value = 0 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = { name = uma.476.back trigger_event = uma.474 }
+}
+
+uma.477 = {
+	type = character_event
+	title = uma.477.title
+	desc = uma.477.desc
+	theme = stewardship
+	left_portrait = root
+	option = {
+		name = uma.477.high
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_dividend_policy = 2 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 3 }
+			set_variable = { name = uma_association_pending_policy_value value = 2 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.477.medium
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_dividend_policy = 1 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 3 }
+			set_variable = { name = uma_association_pending_policy_value value = 1 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = {
+		name = uma.477.none
+		trigger = { title:d_uma_breeders_association = { NOT = { var:uma_association_dividend_policy = 0 } } }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_association_pending_policy_kind value = 3 }
+			set_variable = { name = uma_association_pending_policy_value value = 0 }
+		}
+		uma_resolve_association_policy_vote_effect = yes
+	}
+	option = { name = uma.477.back trigger_event = uma.474 }
+}
+
+uma.478 = {
+	type = character_event
+	title = uma.478.title
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 1 var:uma_management_vote_policy_value = 3 } desc = uma.478.proposal.race_extra }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 1 var:uma_management_vote_policy_value = 2 } desc = uma.478.proposal.race_full }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 1 var:uma_management_vote_policy_value = 1 } desc = uma.478.proposal.race_partial }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 1 var:uma_management_vote_policy_value = 0 } desc = uma.478.proposal.race_none }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 2 var:uma_management_vote_policy_value = 3 } desc = uma.478.proposal.show_extra }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 2 var:uma_management_vote_policy_value = 2 } desc = uma.478.proposal.show_full }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 2 var:uma_management_vote_policy_value = 1 } desc = uma.478.proposal.show_partial }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 2 var:uma_management_vote_policy_value = 0 } desc = uma.478.proposal.show_none }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 3 var:uma_management_vote_policy_value = 2 } desc = uma.478.proposal.dividend_high }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 3 var:uma_management_vote_policy_value = 1 } desc = uma.478.proposal.dividend_medium }
+			triggered_desc = { trigger = { var:uma_management_vote_policy_kind = 3 var:uma_management_vote_policy_value = 0 } desc = uma.478.proposal.dividend_none }
+			desc = uma.478.proposal.unknown
+		}
+		first_valid = {
+			triggered_desc = { trigger = { var:uma_management_vote_passed = 1 } desc = uma.478.desc.passed }
+			desc = uma.478.desc.failed
+		}
+		desc = uma.478.desc.tally
+	}
+	theme = stewardship
+	left_portrait = root
+	option = { name = uma.478.back trigger_event = uma.474 }
 }
