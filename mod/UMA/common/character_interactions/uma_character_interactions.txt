@@ -965,3 +965,143 @@ uma_puppet_greatest_horse_girl_interaction = {
 
 	ai_will_do = { base = 0 }
 }
+
+# UMA-100：玩家主席可邀请合格参与者填补元老空缺；受邀者接受后自行支付会费。
+uma_invite_association_elder_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 116
+	desc = uma_invite_association_elder_interaction_desc
+	common_interaction = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_character_flag = uma_association_president
+		}
+		scope:recipient = { uma_breeders_association_eligible_elder_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		uma_breeders_association_has_elder_vacancy_trigger = yes
+		title:d_uma_breeders_association = { holder = scope:actor }
+		scope:recipient = {
+			uma_breeders_association_eligible_elder_trigger = yes
+			gold >= uma_breeders_association_elder_fee
+		}
+	}
+
+	greeting = positive
+	notification_text = uma_invite_association_elder_interaction_notification
+
+	on_accept = {
+		if = {
+			limit = {
+				uma_breeders_association_has_elder_vacancy_trigger = yes
+				title:d_uma_breeders_association = { holder = scope:actor }
+				scope:recipient = {
+					uma_breeders_association_eligible_elder_trigger = yes
+					gold >= uma_breeders_association_elder_fee
+				}
+			}
+			scope:recipient = { uma_join_breeders_association_elder_effect = yes }
+		}
+	}
+
+	ai_accept = {
+		base = 60
+		modifier = {
+			add = 20
+			scope:recipient = { has_trait = ambitious }
+		}
+		modifier = {
+			add = -30
+			scope:recipient = { has_trait = content }
+		}
+		modifier = {
+			add = -40
+			scope:recipient = { gold < 4000 }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { opinion = { target = scope:actor value >= 50 } }
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}
+
+# UMA-100：玩家参与者也可向现任主席申请空缺席位；主席接受后才扣除申请者会费。
+uma_apply_association_elder_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 115
+	desc = uma_apply_association_elder_interaction_desc
+	common_interaction = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			uma_breeders_association_eligible_elder_trigger = yes
+		}
+		scope:recipient = { has_character_flag = uma_association_president }
+	}
+
+	is_valid_showing_failures_only = {
+		uma_breeders_association_has_elder_vacancy_trigger = yes
+		title:d_uma_breeders_association = { holder = scope:recipient }
+		scope:actor = {
+			uma_breeders_association_eligible_elder_trigger = yes
+			gold >= uma_breeders_association_elder_fee
+			NOT = { has_character_flag = uma_association_elder_application_cooldown }
+		}
+	}
+
+	greeting = positive
+	notification_text = uma_apply_association_elder_interaction_notification
+
+	on_send = {
+		scope:actor = {
+			add_character_flag = {
+				flag = uma_association_elder_application_cooldown
+				years = 3
+			}
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = {
+				uma_breeders_association_has_elder_vacancy_trigger = yes
+				title:d_uma_breeders_association = { holder = scope:recipient }
+				scope:actor = {
+					uma_breeders_association_eligible_elder_trigger = yes
+					gold >= uma_breeders_association_elder_fee
+				}
+			}
+			scope:actor = { uma_join_breeders_association_elder_effect = yes }
+		}
+	}
+
+	ai_accept = {
+		base = 25
+		modifier = {
+			add = 40
+			scope:recipient = { opinion = { target = scope:actor value >= 50 } }
+		}
+		modifier = {
+			add = 20
+			scope:actor = { var:uma_gold_trainer_route_level >= 5 }
+		}
+		modifier = {
+			add = 15
+			scope:actor = { var:uma_teacher_route_level >= 5 }
+		}
+		modifier = {
+			add = 15
+			scope:actor = { var:uma_horse_lover_route_level >= 5 }
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}

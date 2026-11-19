@@ -31,3 +31,31 @@ uma_breeders_association_active_trigger = {
 		holder = { is_alive = yes }
 	}
 }
+
+# UMA-100：协会始终最多保留七个独立于主席的终身元老席位。
+uma_breeders_association_has_elder_vacancy_trigger = {
+	uma_breeders_association_active_trigger = yes
+	title:d_uma_breeders_association = {
+		OR = {
+			NOT = { exists = var:uma_association_elder_count }
+			var:uma_association_elder_count < 7
+		}
+	}
+}
+
+# 元老候选必须是在世成年参与者，且不能是主席、囚犯或现任元老。
+uma_breeders_association_eligible_elder_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	uma_breeders_association_participant_trigger = yes
+	NOT = { has_character_flag = uma_association_president }
+	title:d_uma_breeders_association = {
+		NOT = {
+			is_target_in_variable_list = {
+				name = uma_association_elders
+				target = prev
+			}
+		}
+	}
+}

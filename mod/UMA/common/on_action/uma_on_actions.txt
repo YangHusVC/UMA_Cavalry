@@ -173,6 +173,8 @@ uma_association_elder_on_death = {
 				}
 				change_variable = { name = uma_association_elder_count subtract = 1 }
 			}
+			remove_character_flag = uma_association_elder
+			remove_character_modifier = uma_association_elder_modifier
 		}
 	}
 }
@@ -276,6 +278,26 @@ uma_tracen_title_on_gain = {
 		# UMA-100：协会头衔一旦通过后续创会/继任被授予，立即建立唯一财政数据槽。
 		if = {
 			limit = { scope:title = title:d_uma_breeders_association }
+			# 主席独立于七个元老席位；元老继任时立即释放原席位。
+			if = {
+				limit = {
+					scope:title = {
+						is_target_in_variable_list = {
+							name = uma_association_elders
+							target = root
+						}
+					}
+				}
+				scope:title = {
+					remove_list_variable = {
+						name = uma_association_elders
+						target = root
+					}
+					change_variable = { name = uma_association_elder_count subtract = 1 }
+				}
+				remove_character_flag = uma_association_elder
+				remove_character_modifier = uma_association_elder_modifier
+			}
 			scope:title = {
 				if = {
 					limit = { NOT = { exists = var:uma_association_treasury } }
@@ -286,8 +308,12 @@ uma_tracen_title_on_gain = {
 					add_title_law = uma_breeders_association_succession_law
 				}
 			}
-			scope:previous_holder ?= { remove_character_flag = uma_association_president }
+			scope:previous_holder ?= {
+				remove_character_flag = uma_association_president
+				remove_character_modifier = uma_association_president_modifier
+			}
 			add_character_flag = uma_association_president
+			add_character_modifier = { modifier = uma_association_president_modifier }
 			# 人物池生成的托底主席正式登记为训练员，以便继续参与协会系统。
 			if = {
 				limit = {
@@ -416,6 +442,11 @@ on_title_lost = {
 uma_tracen_title_on_lost = {
 	effect = {
 		if = {
+			limit = { scope:title = title:d_uma_breeders_association }
+			remove_character_flag = uma_association_president
+			remove_character_modifier = uma_association_president_modifier
+		}
+		if = {
 			limit = {
 				exists = global_var:uma_tracen_academy_title
 				scope:title = global_var:uma_tracen_academy_title
@@ -426,7 +457,68 @@ uma_tracen_title_on_lost = {
 }
 
 yearly_global_pulse = {
-	on_actions = { uma_special_race_yearly_pulse }
+	on_actions = {
+		uma_special_race_yearly_pulse
+		uma_association_yearly_pulse
+	}
+}
+
+# UMA-100：AI主席每年最多补任一名元老，避免死亡空缺永久冻结协会治理。
+# 玩家主席保留手动邀请权；玩家参与者也可主动申请。
+uma_association_yearly_pulse = {
+	effect = {
+		if = {
+			limit = {
+				uma_breeders_association_has_elder_vacancy_trigger = yes
+				title:d_uma_breeders_association = { holder = { is_ai = yes } }
+			}
+			title:d_uma_breeders_association = {
+				holder = { save_scope_as = uma_ai_association_president }
+			}
+			every_living_character = {
+				limit = {
+					is_ai = yes
+					uma_breeders_association_eligible_elder_trigger = yes
+					gold >= uma_breeders_association_elder_fee
+				}
+				add_to_list = uma_ai_association_elder_candidates
+			}
+			if = {
+				limit = { any_in_list = { list = uma_ai_association_elder_candidates } }
+				random_in_list = {
+					list = uma_ai_association_elder_candidates
+					weight = {
+						base = 1
+						modifier = {
+							add = 12
+							var:uma_gold_trainer_route_level >= 5
+						}
+						modifier = {
+							add = 10
+							var:uma_teacher_route_level >= 5
+						}
+						modifier = {
+							add = 10
+							var:uma_horse_lover_route_level >= 5
+						}
+						modifier = {
+							add = 8
+							has_trait = uma_horse_girl
+						}
+						modifier = {
+							add = 4
+							prestige_level >= high_prestige_level
+						}
+						modifier = {
+							add = 4
+							opinion = { target = scope:uma_ai_association_president value >= 50 }
+						}
+					}
+					uma_join_breeders_association_elder_effect = yes
+				}
+			}
+		}
+	}
 }
 
 uma_special_race_yearly_pulse = {

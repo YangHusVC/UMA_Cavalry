@@ -64,6 +64,8 @@ uma_found_breeders_association_effect = {
 			}
 			remove_from_list = uma_association_elder_candidates
 			save_scope_as = uma_new_association_elder
+			add_character_flag = uma_association_elder
+			add_character_modifier = { modifier = uma_association_elder_modifier }
 			title:d_uma_breeders_association = {
 				add_to_variable_list = {
 					name = uma_association_elders
@@ -91,6 +93,31 @@ uma_found_breeders_association_effect = {
 	add_prestige = 1000
 	add_piety = 500
 	trigger_event = uma.473
+}
+
+# UMA-098/100：非创会首届元老缴纳会费后加入七席名单。
+# 调用作用域必须是候选人；交互和AI补任均在执行前重新检查资格、资金和空缺。
+uma_join_breeders_association_elder_effect = {
+	add_gold = { value = uma_breeders_association_elder_fee multiply = -1 }
+	add_character_flag = uma_association_elder
+	add_character_modifier = { modifier = uma_association_elder_modifier }
+	change_variable = {
+		name = uma_association_contribution
+		add = uma_breeders_association_elder_fee
+	}
+	save_scope_as = uma_new_association_elder
+	title:d_uma_breeders_association = {
+		add_to_variable_list = {
+			name = uma_association_elders
+			target = scope:uma_new_association_elder
+		}
+		change_variable = { name = uma_association_elder_count add = 1 }
+		change_variable = {
+			name = uma_association_treasury
+			add = uma_breeders_association_elder_fee
+		}
+	}
+	add_prestige = 250
 }
 
 # UMA-072—074：仅在玩家打开管理菜单时扫描一次全世界，随后由出生/生成与死亡钩子维护。

@@ -78,7 +78,7 @@
       aspect-ratio: 1;
       place-items: center;
       border-radius: 50%;
-      background: conic-gradient(var(--violet) 0 61%, #332e42 61% 100%);
+      background: conic-gradient(var(--violet) 0 62%, #332e42 62% 100%);
     }
     .ring::before { content: ""; width: 82px; aspect-ratio: 1; border-radius: inherit; background: #201c2c; }
     .ring strong { position: absolute; font-size: 25px; }
@@ -199,15 +199,15 @@
         <p class="lede">把 103 个稳定需求、十个实现包、暂定数值和后台验证证据放在同一张可交互的中文进度图上。育马者协会四阶段局势、独立财政、G1/G2/G3 赛历与内部治理已经纳入基线；这里展示的是保守工程估计，不把“写入计划”误写成“玩法已经实现”。</p>
         <div class="meta-row">
           <span class="pill">CK3 1.21.0</span>
-          <span class="pill">快照 2026-11-18 CST</span>
+          <span class="pill">快照 2026-11-19 CST</span>
           <span class="pill">主分支 main</span>
           <span class="pill">本地网页 · 未发布</span>
           <span class="pill">Florin 兼容复检通过</span>
         </div>
       </div>
-      <div class="overall-card" aria-label="整体完成度 61%">
-        <div class="ring"><strong>61%</strong></div>
-        <div><small>整体完成度估计</small><b>协会创会与主席继任接入</b><small>独立金库、首届元老、1.21训练补给需求</small></div>
+      <div class="overall-card" aria-label="整体完成度 62%">
+        <div class="ring"><strong>62%</strong></div>
+        <div><small>整体完成度估计</small><b>协会元老治理闭环推进</b><small>邀请、申请、会费、AI补席与继任空缺</small></div>
       </div>
     </div>
   </header>
@@ -217,15 +217,15 @@
       <div class="metric"><span>稳定需求</span><strong>103</strong><em>UMA-001 → UMA-103</em></div>
       <div class="metric"><span>脚本事件</span><strong>57</strong><em>最近隐藏解析无 UMA 错误</em></div>
       <div class="metric"><span>UMA 日志错误</span><strong>0</strong><em>最近一次隐藏启动</em></div>
-      <div class="metric"><span>Git 提交</span><strong>51</strong><em>本页对应第51批检查点</em></div>
+      <div class="metric"><span>Git 提交</span><strong>52</strong><em>本页对应第52批检查点</em></div>
       <div class="metric"><span>工作文件</span><strong>79</strong><em>不含 .git 内部文件</em></div>
-      <div class="metric"><span>文件总大小</span><strong>10.22 MiB</strong><em>10,714,899 字节，不含 .git</em></div>
+      <div class="metric"><span>文件总大小</span><strong>10.23 MiB</strong><em>10,727,257 字节，不含 .git</em></div>
     </section>
 
     <section>
       <div class="section-head">
         <div><div class="eyebrow">Implementation packages</div><h2>十个实现包</h2></div>
-        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计。P10已从静态数据骨架推进到可付费创会、独立金库、首届元老和主席人物池继任，整体升至61%。</p>
+        <p>包内百分比按功能闭环、脚本验证与仍待目视/游戏内操作验收综合估计。P10已补齐元老邀请、申请、会费、死亡清理、继任空缺和AI年度补席，整体升至62%。</p>
       </div>
       <div id="phaseGrid" class="phase-grid"></div>
     </section>
@@ -293,17 +293,19 @@
           <li>AI培育与稀有训练员入口通过解析<small>所有AI马娘只在人物生日静默结算6—16岁成长，不运行玩家故事和活动；伯爵级以上AI每十年以采用权重1评估同一寻找马娘决议，只选C档且成为训练员后不再重复。</small></li>
           <li>MOD管理菜单通过解析<small>决议打开中文总览；显示存活马娘数并调整不限制/100/250/500软上限、AI训练员入口和玩家年度汇报。只在开菜单时全量计数，出生/生成与死亡增量维护；可见点击和长期人口样本仍待验收。</small></li>
           <li>育马者协会创会与主席继任通过解析<small>帝国级最高威望/虔诚、任一路线5级和10000金币可创会；等额独立金库、均衡阶段、至多七名首届元老与协会专属人物池继任已接入，不会改变主席其他领地继承。</small></li>
+          <li>七元老空缺补任通过解析<small>主席独立于七席；玩家主席可邀请，玩家参与者可申请，接受时2000金币等额进入协会金库。AI主席每年最多补任一名AI参与者，不会强制扣除玩家金币；元老继任主席时自动释放原席。</small></li>
           <li>马娘文化接入1.21商品需求<small>专属“训练补给体系”传统按原版0.75%—1%尺度提供谷物、水果、糖、纺织品和药物采购修正；未把马匹视作马娘消费品。</small></li>
           <li>CK3 1.21.0 Florin兼容复检通过<small>两轮隐藏启动均正常到达主菜单，UMA已挂载且最新UMA错误为0；版本声明已更新为1.21.*，特雷森政府参与新版贸易路线分配。</small></li>
           <li>最新日志 UMA 错误为 0<small>57个UMA事件以及新传统、协会法律、人物池、创会决议与管理总览均通过当前版本隐藏解析；唯一脚本键错误来自另一个重命名MOD。</small></li>
           <li>模型工具链可重复运行<small>Blender 4.1 + IO PDX Mesh 0.91.0 后台导出/回读成功；马耳、马尾仍待允许显示环境下目视验收。</small></li>
-          <li>文本约束通过<small>脚本定义花括号平衡，589个简体中文键无重复；1.21兼容修改后已重新执行引擎检查。</small></li>
+          <li>文本约束通过<small>脚本定义花括号平衡，599个简体中文键无重复；1.21兼容修改后已重新执行引擎检查。</small></li>
         </ul>
       </div>
       <div class="ledger">
         <div class="eyebrow">Git ledger</div>
         <h2>检查点</h2>
         <ul class="commit-list">
+          <li><code>第52次</code> 协会七元老补任<small>主席/七席分离、玩家邀请与申请、2000金币等额会费、AI年度补席、死亡和主席继任后的空缺清理。</small></li>
           <li><code>第51次</code> 1.21兼容、管理菜单与协会创会<small>游牧帝国、AI培育、人口控制、贸易路线适配、G1霸权优先级，以及协会独立金库、首届元老和主席继任。</small></li>
           <li><code>第50次</code> 最伟大马娘终局血脉<small>拥立资格、头衔移交、双方完整/后裔特质和CK3原生对外统治者傀儡权。</small></li>
           <li><code>第49次</code> 训练员传世荣誉<small>三路线五级宗师、一次性宗族传统、现有与未来直系后裔递归传承。</small></li>
@@ -434,7 +436,7 @@
     </section>
   </main>
 
-  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-18 的本地静态快照；当前运行基线为 CK3 1.21.0 “Florin”。</div></footer>
+  <footer><div class="shell">数据源：<code>docs/implementation/implementation-plan.md</code> 与 <code>implementation-status.md</code>。本页是 2026-11-19 的本地静态快照；当前运行基线为 CK3 1.21.0 “Florin”。</div></footer>
 
   <script>
     const phases = [
@@ -447,7 +449,7 @@
       { id:'P7', name:'伪成就、血脉与马娘帝国', percent:88, count:7, note:'宗师荣誉、最伟大马娘、双方血脉、原生傀儡权、真实游牧制与马娘优先选举均已载入；剩余工作是可见界面和继承实跑。', ids:[64,65,66,67,68,69,70] },
       { id:'P8', name:'AI、性能与可选互动', percent:45, count:4, note:'AI马娘按生日静默成长，伯爵级以上AI每十年以采用权重1评估训练员决议；长期密度与性能样本待补，可选互动不阻塞首版。', ids:[44,48,62,63] },
       { id:'P9', name:'管理、美术与收尾', percent:38, count:8, note:'中文管理菜单、人口软上限、AI训练员和年度汇报开关已通过隐藏解析；可见点击、长期样本、美术与最终平衡待后期，多语言不计入本次完成度。', ids:[72,73,74,75,76,77,78,79] },
-      { id:'P10', name:'育马者协会局势与赛事治理', percent:18, count:19, note:'参与者资格、付费创会、独立金库、首届元老、管理总览和主席人物池继任已接入；四阶段、自然重建、财政政策、完整治理与G1/G2/G3仍待实现。', ids:[85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103] }
+      { id:'P10', name:'育马者协会局势与赛事治理', percent:24, count:19, note:'参与者资格、付费创会、独立金库、首届元老、主席继任、邀请/申请补任、会费与AI年度补席已接入；四阶段、自然重建、其余财政政策、可见表决与G1/G2/G3仍待实现。', ids:[85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103] }
     ];
 
     const names = {
