@@ -170,52 +170,137 @@ uma_collect_association_betting_levy_effect = {
 	}
 }
 
-# UMA-095：普通赛事按主席政策由协会支付真实补贴；固定G1轮值已经免费，不能再次领补贴。
-# 只有金库足以履行整个档位时才生效，因而不会制造负余额或把未支付金额登记为支出。
-uma_apply_association_race_subsidy_effect = {
+# UMA-090/095：读取活动规划时选定的G3/G2/G1，按该赛事基础经费乘以当前政策比例。
+# 固定七项赛事只锁定G1，不再免费。若开赛前金库不足，协会支付剩余余额，缺口由主办者补足。
+uma_prepare_race_grade_and_finances_effect = {
+	remove_variable = uma_last_race_base_cost
 	remove_variable = uma_last_race_subsidy
+	remove_variable = uma_last_race_host_bonus
+	remove_variable = uma_last_race_host_cost
+	remove_variable = uma_last_race_grade
+
 	if = {
 		limit = {
-			NOT = { has_character_flag = uma_special_race_scheduled }
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 1
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_partial_amount
+			scope:activity = {
+				has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g1 }
 			}
 		}
-		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_partial_amount }
+		set_variable = { name = uma_last_race_grade value = 3 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g1 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 4 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_s }
+		}
 	}
 	else_if = {
 		limit = {
-			NOT = { has_character_flag = uma_special_race_scheduled }
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 2
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_full_amount
+			scope:activity = {
+				has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g2 }
 			}
 		}
-		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_full_amount }
+		set_variable = { name = uma_last_race_grade value = 2 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g2 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 3 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_a }
+		}
+	}
+	else = {
+		set_variable = { name = uma_last_race_grade value = 1 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g3 }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_grade value = 2 }
+			set_variable = { name = uma_race_target_score value = uma_race_target_b }
+		}
+	}
+
+	# 固定G1专属因子继续由轮值ID决定；只删除免费特例，不删除七赛本身。
+	if = {
+		limit = { has_character_flag = uma_special_race_scheduled exists = var:uma_pending_special_race_id }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_special_id value = root.var:uma_pending_special_race_id }
+		}
+		remove_character_flag = uma_special_race_scheduled
+		remove_variable = uma_pending_special_race_id
+	}
+
+	set_variable = { name = uma_race_promised_subsidy value = 0 }
+	if = {
+		limit = { uma_breeders_association_active_trigger = yes }
+		uma_ensure_association_finance_variables_effect = yes
+		set_variable = { name = uma_race_promised_subsidy value = var:uma_last_race_base_cost }
+		if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 } }
+			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_partial_percent }
+			change_variable = { name = uma_race_promised_subsidy divide = 100 }
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 2 } }
+			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_full_percent }
+			change_variable = { name = uma_race_promised_subsidy divide = 100 }
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 3 } }
+			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_extra_percent }
+			change_variable = { name = uma_race_promised_subsidy divide = 100 }
+		}
+		else = { set_variable = { name = uma_race_promised_subsidy value = 0 } }
+	}
+
+	set_variable = { name = uma_last_race_subsidy value = var:uma_race_promised_subsidy }
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_treasury < root.var:uma_last_race_subsidy
+			}
+		}
+		set_variable = {
+			name = uma_last_race_subsidy
+			value = title:d_uma_breeders_association.var:uma_association_treasury
+		}
+	}
+
+	# 活动选项已经按政策承诺额预扣主办者自付额；这里补算金库临时不足造成的缺口或超额奖励。
+	set_variable = { name = uma_race_planned_host_cost value = var:uma_last_race_base_cost }
+	change_variable = { name = uma_race_planned_host_cost subtract = var:uma_race_promised_subsidy }
+	if = {
+		limit = { var:uma_race_planned_host_cost < 0 }
+		set_variable = { name = uma_race_planned_host_cost value = 0 }
+	}
+	set_variable = { name = uma_race_actual_host_net value = var:uma_last_race_base_cost }
+	change_variable = { name = uma_race_actual_host_net subtract = var:uma_last_race_subsidy }
+	set_variable = { name = uma_race_host_adjustment value = var:uma_race_actual_host_net }
+	change_variable = { name = uma_race_host_adjustment subtract = var:uma_race_planned_host_cost }
+	if = {
+		limit = { var:uma_race_host_adjustment > 0 }
+		add_gold = { value = var:uma_race_host_adjustment multiply = -1 }
 	}
 	else_if = {
-		limit = {
-			NOT = { has_character_flag = uma_special_race_scheduled }
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 3
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_extra_amount
-			}
-		}
-		set_variable = { name = uma_last_race_subsidy value = uma_breeders_association_race_subsidy_extra_amount }
-		add_gold = uma_breeders_association_race_subsidy_extra_host_bonus
+		limit = { var:uma_race_host_adjustment < 0 }
+		set_variable = { name = uma_last_race_host_bonus value = var:uma_race_host_adjustment }
+		change_variable = { name = uma_last_race_host_bonus multiply = -1 }
+		add_gold = var:uma_last_race_host_bonus
+	}
+
+	set_variable = { name = uma_last_race_host_cost value = var:uma_race_actual_host_net }
+	if = {
+		limit = { var:uma_last_race_host_cost < 0 }
+		set_variable = { name = uma_last_race_host_cost value = 0 }
 	}
 	if = {
-		limit = { exists = var:uma_last_race_subsidy }
+		limit = { var:uma_last_race_subsidy > 0 }
 		title:d_uma_breeders_association = {
 			change_variable = { name = uma_association_treasury subtract = root.var:uma_last_race_subsidy }
 			change_variable = { name = uma_association_year_expense add = root.var:uma_last_race_subsidy }
 			change_variable = { name = uma_association_year_race_subsidy add = root.var:uma_last_race_subsidy }
 		}
 	}
+
+	remove_variable = uma_race_promised_subsidy
+	remove_variable = uma_race_planned_host_cost
+	remove_variable = uma_race_actual_host_net
+	remove_variable = uma_race_host_adjustment
 }
 
 # UMA-098：欠费训练员可随时补缴，会费完整进入协会金库并登记个人贡献。
@@ -1273,22 +1358,11 @@ uma_calculate_cross_court_breeding_price_effect = {
 		}
 		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_b }
 	}
-	else_if = {
-		limit = {
-			OR = {
-				scope:uma_breeding_first = { has_character_modifier = uma_race_winner_record_c }
-				scope:uma_breeding_second = { has_character_modifier = uma_race_winner_record_c }
-			}
-		}
-		set_variable = { name = uma_cross_court_breeding_price value = uma_cross_court_breeding_price_c }
-	}
-
 	# 双方都至少拥有一项公开优胜履历时，按较高档位再乘溢价。
 	if = {
 		limit = {
 			scope:uma_breeding_first = {
 				OR = {
-					has_character_modifier = uma_race_winner_record_c
 					has_character_modifier = uma_race_winner_record_b
 					has_character_modifier = uma_race_winner_record_a
 					has_character_modifier = uma_race_winner_record_s
@@ -1296,7 +1370,6 @@ uma_calculate_cross_court_breeding_price_effect = {
 			}
 			scope:uma_breeding_second = {
 				OR = {
-					has_character_modifier = uma_race_winner_record_c
 					has_character_modifier = uma_race_winner_record_b
 					has_character_modifier = uma_race_winner_record_a
 					has_character_modifier = uma_race_winner_record_s
@@ -1622,7 +1695,6 @@ uma_lifespan_birthday_effect = {
 uma_apply_race_winner_record_effect = {
 	if = {
 		limit = { var:uma_race_grade >= 4 }
-		remove_character_modifier = uma_race_winner_record_c
 		remove_character_modifier = uma_race_winner_record_b
 		remove_character_modifier = uma_race_winner_record_a
 		add_character_modifier = uma_race_winner_record_s
@@ -1632,7 +1704,6 @@ uma_apply_race_winner_record_effect = {
 			var:uma_race_grade = 3
 			NOT = { has_character_modifier = uma_race_winner_record_s }
 		}
-		remove_character_modifier = uma_race_winner_record_c
 		remove_character_modifier = uma_race_winner_record_b
 		add_character_modifier = uma_race_winner_record_a
 	}
@@ -1642,21 +1713,11 @@ uma_apply_race_winner_record_effect = {
 			NOT = { has_character_modifier = uma_race_winner_record_s }
 			NOT = { has_character_modifier = uma_race_winner_record_a }
 		}
-		remove_character_modifier = uma_race_winner_record_c
 		add_character_modifier = uma_race_winner_record_b
-	}
-	else_if = {
-		limit = {
-			var:uma_race_grade = 1
-			NOT = { has_character_modifier = uma_race_winner_record_s }
-			NOT = { has_character_modifier = uma_race_winner_record_a }
-			NOT = { has_character_modifier = uma_race_winner_record_b }
-		}
-		add_character_modifier = uma_race_winner_record_c
 	}
 }
 
-# UMA-013/084：C级明确不授予因子；B/A/普通S及七项固定S各自拥有独立1—3星槽位。
+# UMA-013/084/090：旧C级已删除；G3/G2/普通G1及七项固定G1各自拥有独立1—3星槽位。
 uma_keep_higher_race_factor_effect = {
 	if = {
 		limit = { NOT = { exists = var:$FACTOR$ } }
@@ -1737,15 +1798,6 @@ uma_award_race_factor_effect = {
 # 赛事级NPC强度：先使用既有分档初始化，再按等级追加成年赛事能力。
 uma_prepare_generated_racehorse_effect = {
 	if = {
-		limit = { var:uma_race_grade = 1 }
-		uma_apply_recruit_tier_c_effect = yes
-		change_variable = { name = uma_speed add = uma_race_npc_bonus_c }
-		change_variable = { name = uma_stamina add = uma_race_npc_bonus_c }
-		change_variable = { name = uma_power add = uma_race_npc_bonus_c }
-		change_variable = { name = uma_guts add = uma_race_npc_bonus_c }
-		change_variable = { name = uma_wisdom add = uma_race_npc_bonus_c }
-	}
-	else_if = {
 		limit = { var:uma_race_grade = 2 }
 		uma_apply_recruit_tier_b_effect = yes
 		change_variable = { name = uma_speed add = uma_race_npc_bonus_b }
@@ -1920,7 +1972,7 @@ uma_clear_race_entry_state_effect = {
 	remove_variable = uma_race_odds
 }
 
-# 固定S级赛历主办者若尚未进入训练员体系，则自动获得一名符合资格的S级赛马。
+# 固定G1赛历主办者若尚未进入训练员体系，则自动获得一名符合资格的G1规格赛马。
 uma_prepare_special_race_host_effect = {
 	uma_initialize_trainer_effect = yes
 	if = {

@@ -1079,150 +1079,24 @@ uma.350 = {
 	type = character_event
 	title = uma.350.title
 	desc = {
-		desc = uma.350.desc
 		first_valid = {
-			triggered_desc = { trigger = { var:uma_last_race_subsidy = 375 } desc = uma.350.desc.subsidy_extra }
-			triggered_desc = { trigger = { var:uma_last_race_subsidy = 300 } desc = uma.350.desc.subsidy_full }
-			triggered_desc = { trigger = { var:uma_last_race_subsidy = 150 } desc = uma.350.desc.subsidy_partial }
-			triggered_desc = { trigger = { has_character_flag = uma_special_race_scheduled } desc = uma.350.desc.special_free }
-			desc = uma.350.desc.no_subsidy
+			triggered_desc = { trigger = { var:uma_last_race_grade = 3 } desc = uma.350.desc.g1 }
+			triggered_desc = { trigger = { var:uma_last_race_grade = 2 } desc = uma.350.desc.g2 }
+			desc = uma.350.desc.g3
 		}
+		desc = uma.350.desc.finance
+		triggered_desc = { trigger = { exists = var:uma_last_race_host_bonus } desc = uma.350.desc.bonus }
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
 
 	option = {
-		name = uma.350.special.tenno
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 1 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 1 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.qiji
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 2 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 2 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.breeders
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 3 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 3 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.constantinople
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 4 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 4 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.harun
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 5 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 5 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.kaiser
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 6 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 6 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.special.charlemagne
-		trigger = { has_character_flag = uma_special_race_scheduled var:uma_pending_special_race_id = 7 }
-		ai_chance = { base = 1000 }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-			set_variable = { name = uma_race_special_id value = 7 }
-		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.c
-		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 1 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_c }
-		}
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.b
-		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 2 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_b }
-		}
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.a
-		trigger = { highest_held_title_tier >= tier_kingdom }
-		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 3 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_a }
-		}
-		trigger_event = uma.353
-	}
-	option = {
-		name = uma.350.s
-		trigger = { highest_held_title_tier >= tier_empire }
-		ai_chance = { base = 10 modifier = { factor = 0 has_character_flag = uma_special_race_scheduled } }
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_grade value = 4 }
-			set_variable = { name = uma_race_target_score value = uma_race_target_s }
-		}
+		name = uma.350.begin
 		trigger_event = uma.353
 	}
 }
 
-# 固定S级赛事轮转到当前头衔时的主办通知；AI会凭高权重自动规划免费专场。
+# 固定G1赛事轮转到当前头衔时的主办通知；AI会凭高权重规划活动，但必须遵守同一费用与补贴规则。
 uma.360 = {
 	type = character_event
 	title = uma.360.title

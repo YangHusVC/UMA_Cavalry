@@ -15,7 +15,6 @@ uma_divine_breeding_cooldown_years = 3
 
 # UMA-080：跨宫廷配种市场。只有请求获准后才发生等额转账。
 uma_cross_court_breeding_base_price = 500
-uma_cross_court_breeding_price_c = 2000
 uma_cross_court_breeding_price_b = 4000
 uma_cross_court_breeding_price_a = 8000
 uma_cross_court_breeding_price_s = 12000
@@ -84,9 +83,11 @@ uma_cultural_promotion_guest_horse_girl_chance = 50
 uma_cultural_promotion_local_horse_girl_chance = 30
 uma_cultural_promotion_wisdom_gain = 20
 
-# UMA-049—UMA-052：大赛活动第一版暂定值。
-uma_race_activity_cost = 300
-uma_race_target_c = 1800
+# UMA-049—UMA-052、UMA-090/095：赛事等级在活动规划阶段选择，费用按等级独立。
+# G3/G2/G1 暂定基础经费为300/600/1200；补贴政策只保存比例，不保存固定金额。
+uma_race_base_cost_g3 = 300
+uma_race_base_cost_g2 = 600
+uma_race_base_cost_g1 = 1200
 uma_race_target_b = 2400
 uma_race_target_a = 3000
 uma_race_target_s = 3600
@@ -97,7 +98,6 @@ uma_race_hp_long = 1400
 
 # 每场大赛固定十二席；真实到场者优先，不足部分按赛事等级生成训练员—马娘组合。
 uma_race_field_size = 12
-uma_race_npc_bonus_c = 160
 uma_race_npc_bonus_b = 220
 uma_race_npc_bonus_a = 280
 uma_race_npc_bonus_s = 340
@@ -141,44 +141,57 @@ uma_breeders_association_show_subsidy_full_percent = 100
 uma_breeders_association_show_subsidy_extra_percent = 125
 uma_breeders_association_dividend_high_percent = 20
 uma_breeders_association_dividend_medium_percent = 10
-uma_breeders_association_race_subsidy_partial_amount = 150
-uma_breeders_association_race_subsidy_full_amount = 300
-uma_breeders_association_race_subsidy_extra_amount = 375
-uma_breeders_association_race_subsidy_extra_host_bonus = 75
 
-uma_race_activity_dynamic_cost = {
-	value = uma_race_activity_cost
+# 活动选项向主办者收取“基础经费－政策承诺补贴”；协会实际支付在开赛时从独立金库扣除。
+uma_race_host_cost_g3 = {
+	value = uma_race_base_cost_g3
 	if = {
-		limit = { has_character_flag = uma_special_race_scheduled }
-		multiply = 0
-	}
-	else_if = {
 		limit = {
 			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 1
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_partial_amount
-			}
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
 		}
 		multiply = 0.5
 	}
 	else_if = {
 		limit = {
 			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 2
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_full_amount
-			}
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
 		}
 		multiply = 0
+	}
+}
+
+uma_race_host_cost_g2 = {
+	value = uma_race_base_cost_g2
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
+		}
+		multiply = 0.5
 	}
 	else_if = {
 		limit = {
 			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_race_subsidy_policy = 3
-				var:uma_association_treasury >= uma_breeders_association_race_subsidy_extra_amount
-			}
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
+		}
+		multiply = 0
+	}
+}
+
+uma_race_host_cost_g1 = {
+	value = uma_race_base_cost_g1
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
+		}
+		multiply = 0.5
+	}
+	else_if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
 		}
 		multiply = 0
 	}

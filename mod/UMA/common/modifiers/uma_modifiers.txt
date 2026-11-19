@@ -72,7 +72,6 @@ uma_horse_lover_route_level_4 = { icon = diplomacy_positive diplomacy = 4 }
 uma_horse_lover_route_level_5 = { icon = diplomacy_positive diplomacy = 5 }
 
 # UMA-081：后天赛事履历永久公开，并与隐藏、可遗传的大赛因子分离。
-uma_race_winner_record_c = { icon = prestige_positive }
 uma_race_winner_record_b = { icon = prestige_positive }
 uma_race_winner_record_a = { icon = prestige_positive }
 uma_race_winner_record_s = { icon = prestige_positive }

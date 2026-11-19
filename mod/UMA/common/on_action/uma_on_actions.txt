@@ -596,17 +596,25 @@ uma_association_yearly_pulse = {
 uma_special_race_yearly_pulse = {
 	effect = {
 		if = {
-			limit = { NOT = { exists = global_var:uma_next_special_race_year } }
-			set_global_variable = {
-				name = uma_next_special_race_year
-				value = { value = current_year add = 10 }
+			limit = { uma_breeders_association_active_trigger = yes }
+			if = {
+				limit = { NOT = { exists = global_var:uma_next_special_race_year } }
+				set_global_variable = {
+					name = uma_next_special_race_year
+					value = { value = current_year add = 10 }
+				}
+				set_global_variable = { name = uma_special_race_rotation value = 1 }
 			}
-			set_global_variable = { name = uma_special_race_rotation value = 1 }
+			else_if = {
+				limit = { current_year >= global_var:uma_next_special_race_year }
+				uma_run_special_race_rotation_effect = yes
+				change_global_variable = { name = uma_next_special_race_year add = 10 }
+			}
 		}
-		else_if = {
-			limit = { current_year >= global_var:uma_next_special_race_year }
-			uma_run_special_race_rotation_effect = yes
-			change_global_variable = { name = uma_next_special_race_year add = 10 }
+		else = {
+			# 黑暗时代没有协会赛历；重建后从新十年周期和天皇赏位置重新开始。
+			remove_global_variable = uma_next_special_race_year
+			remove_global_variable = uma_special_race_rotation
 		}
 	}
 }

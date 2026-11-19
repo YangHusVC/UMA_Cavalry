@@ -14,7 +14,6 @@
 			has_character_flag = uma_special_race_scheduled
 		}
 		is_available = yes
-		gold >= uma_race_activity_dynamic_cost
 		exists = court_position:uma_racehorse_court_position
 	}
 
@@ -42,10 +41,53 @@
 	province_description = { desc = activity_uma_race_province_desc }
 	province_score = { value = 100 }
 
-	cost = { gold = { value = uma_race_activity_dynamic_cost } }
-	ui_predicted_cost = { gold = { value = uma_race_activity_dynamic_cost } }
+	# 等级费用全部由下方活动选项提供；基础活动本身不再统一预扣300金币。
+	cost = { gold = 0 }
+	ui_predicted_cost = { gold = 0 }
 	cooldown = { years = 2 }
 	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_chariot_race.dds"
+
+	# UMA-090/095：黑暗时代的普通主办者可选G3/G2/G1；协会存续后普通入口只保留G3。
+	# 固定七项赛事由赛历旗标锁定G1，但仍按同一比例补贴规则结算。
+	options = {
+		uma_race_grade_option = {
+			uma_race_grade_g3 = {
+				is_valid = { NOT = { has_character_flag = uma_special_race_scheduled } }
+				default = { NOT = { has_character_flag = uma_special_race_scheduled } }
+				ai_will_do = { value = 100 }
+				cost = { gold = { value = uma_race_host_cost_g3 } }
+			}
+			uma_race_grade_g2 = {
+				is_valid = {
+					NOT = { uma_breeders_association_active_trigger = yes }
+					NOT = { has_character_flag = uma_special_race_scheduled }
+					highest_held_title_tier >= tier_kingdom
+				}
+				ai_will_do = { value = 40 }
+				cost = { gold = { value = uma_race_host_cost_g2 } }
+			}
+			uma_race_grade_g1 = {
+				is_valid = {
+					OR = {
+						has_character_flag = uma_special_race_scheduled
+						AND = {
+							NOT = { uma_breeders_association_active_trigger = yes }
+							highest_held_title_tier >= tier_empire
+						}
+					}
+				}
+				default = { has_character_flag = uma_special_race_scheduled }
+				ai_will_do = {
+					value = 15
+					if = {
+						limit = { has_character_flag = uma_special_race_scheduled }
+						add = 1000
+					}
+				}
+				cost = { gold = { value = uma_race_host_cost_g1 } }
+			}
+		}
+	}
 
 	phases = {
 		tournament_phase_horse_race = {
@@ -58,7 +100,7 @@
 					scope:activity = { progress_activity_phase_after = { weeks = 4 } }
 					scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
 					scope:host = {
-						uma_apply_association_race_subsidy_effect = yes
+						uma_prepare_race_grade_and_finances_effect = yes
 						trigger_event = uma.350
 						trigger_event = { id = uma.351 weeks = 2 }
 					}
