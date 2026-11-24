@@ -1,0 +1,9 @@
+﻿uma_association_start_phase = {
+	categories = { setup }
+	default = uma_association_start_dark
+
+	uma_association_start_dark = {}
+	uma_association_start_conflict = {}
+	uma_association_start_balance = {}
+	uma_association_start_friendly = {}
+}

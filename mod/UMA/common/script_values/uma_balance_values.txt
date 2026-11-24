@@ -236,6 +236,8 @@ uma_empire_runner_recruit_cooldown_years = 1
 # UMA-089、UMA-098—099：育马者协会财政基线。协会载体与继任完成前不会提前扣款。
 uma_breeders_association_founding_cost = 10000
 uma_breeders_association_initial_treasury = 10000
+# 已成立的开局情景使用独立预算，不从任一角色扣款。
+uma_association_scenario_starting_treasury = 3000
 uma_breeders_association_trainer_fee = 200
 uma_breeders_association_elder_fee = 2000
 uma_breeders_association_betting_levy_percent = 5

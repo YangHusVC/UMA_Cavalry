@@ -540,7 +540,11 @@ uma_tracen_title_on_lost = {
 }
 
 on_game_start_after_lobby = {
-	on_actions = { uma_world_association_setup }
+	on_actions = { uma_new_game_association_setup }
+}
+
+uma_new_game_association_setup = {
+	effect = { uma_initialize_association_from_game_rule_effect = yes }
 }
 
 uma_world_association_setup = {

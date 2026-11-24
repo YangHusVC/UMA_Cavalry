@@ -3,6 +3,26 @@ uma_ensure_association_situation_effect = {
 	if = {
 		limit = { NOT = { exists = situation:uma_breeders_association } }
 		if = {
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				title:d_uma_breeders_association = { var:uma_association_phase = 1 }
+			}
+			start_situation = {
+				type = uma_breeders_association
+				start_phase = uma_association_phase_conflict
+			}
+		}
+		else_if = {
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				title:d_uma_breeders_association = { var:uma_association_phase = 3 }
+			}
+			start_situation = {
+				type = uma_breeders_association
+				start_phase = uma_association_phase_friendly
+			}
+		}
+		else_if = {
 			limit = { uma_breeders_association_active_trigger = yes }
 			start_situation = {
 				type = uma_breeders_association
@@ -17,13 +37,103 @@ uma_ensure_association_situation_effect = {
 	}
 }
 
+# 开局规则只消费一次。年度维护和存档中的自然重建不重读游戏规则。
+uma_initialize_association_from_game_rule_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:uma_association_start_rule_applied } }
+		set_global_variable = { name = uma_association_start_rule_applied value = 1 }
+		if = {
+			limit = {
+				NOR = {
+					exists = situation:uma_breeders_association
+					uma_breeders_association_active_trigger = yes
+					has_game_rule = uma_association_start_dark
+				}
+			}
+			if = {
+				limit = { has_game_rule = uma_association_start_conflict }
+				uma_create_opening_association_effect = { PHASE = 1 }
+			}
+			else_if = {
+				limit = { has_game_rule = uma_association_start_balance }
+				uma_create_opening_association_effect = { PHASE = 2 }
+			}
+			else_if = {
+				limit = { has_game_rule = uma_association_start_friendly }
+				uma_create_opening_association_effect = { PHASE = 3 }
+			}
+		}
+		uma_ensure_association_situation_effect = yes
+	}
+}
+
+uma_create_opening_association_effect = {
+	# 选一个有宫廷的AI作生成地点，现有统治者无需出任会长或支付费用。
+	random_ruler = {
+		limit = {
+			is_ai = yes
+			is_landed = yes
+			is_adult = yes
+			highest_held_title_tier >= tier_county
+			exists = capital_province
+		}
+		save_scope_as = uma_startup_court
+	}
+	if = {
+		limit = { NOT = { exists = scope:uma_startup_court } }
+		title:c_roma.holder ?= { save_scope_as = uma_startup_court }
+	}
+	if = {
+		limit = { exists = scope:uma_startup_court }
+		uma_generate_opening_trainer_effect = { SAVE_AS = uma_startup_chair }
+		scope:uma_startup_chair ?= {
+			uma_form_association_effect = {
+				PHASE = $PHASE$
+				TREASURY = uma_association_scenario_starting_treasury
+				FILL_SEATS = yes
+			}
+		}
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			set_global_variable = { name = uma_next_special_race_year value = { value = current_year add = 10 } }
+			set_global_variable = { name = uma_special_race_rotation value = 1 }
+			set_global_variable = { name = uma_g2_next_offer_year value = { value = current_year add = 1 } }
+			set_global_variable = { name = uma_g2_next_region value = 1 }
+		}
+	}
+}
+
+uma_generate_opening_trainer_effect = {
+	create_character = {
+		employer = scope:uma_startup_court
+		culture = scope:uma_startup_court.culture
+		faith = scope:uma_startup_court.faith
+		dynasty = none
+		age = { 28 48 }
+		random_traits = yes
+		gender_female_chance = 50
+		diplomacy = { 8 16 }
+		martial = { 6 14 }
+		stewardship = { 8 16 }
+		intrigue = { 5 12 }
+		learning = { 8 16 }
+		save_scope_as = $SAVE_AS$
+	}
+	scope:$SAVE_AS$ ?= { uma_initialize_trainer_effect = yes }
+}
+
 uma_register_association_participant_effect = {
 	situation:uma_breeders_association ?= { add_manual_participant = prev }
 }
 
 uma_association_catalyst_effect = {
 	uma_ensure_association_situation_effect = yes
-	situation:uma_breeders_association ?= { trigger_situation_catalyst = $CATALYST$ }
+	# 赛事和财政可发生在不同领地。统一写入马会唯一的全球子区域。
+	situation:uma_breeders_association ?= {
+		every_situation_sub_region = {
+			trigger_sub_region_catalyst = { catalyst = $CATALYST$ }
+		}
+	}
 }
 
 uma_set_association_phase_effect = {
@@ -49,7 +159,7 @@ uma_naturally_rebuild_association_effect = {
 			list = uma_rebuilding_chair_candidates
 			order_by = uma_natural_chair_score
 			max = 1
-			uma_form_association_effect = { PHASE = 1 TREASURY = 0 }
+			uma_form_association_effect = { PHASE = 1 TREASURY = 0 FILL_SEATS = no }
 			if = { limit = { is_ai = no } trigger_event = uma.480 }
 		}
 	}

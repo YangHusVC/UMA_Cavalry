@@ -29,7 +29,7 @@
 uma_found_breeders_association_effect = {
 	uma_ensure_association_situation_effect = yes
 	add_gold = { value = uma_breeders_association_founding_cost multiply = -1 }
-	uma_form_association_effect = { PHASE = 2 TREASURY = uma_breeders_association_initial_treasury }
+	uma_form_association_effect = { PHASE = 2 TREASURY = uma_breeders_association_initial_treasury FILL_SEATS = no }
 	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_foundation }
 	add_prestige = 1000
 	add_piety = 500
@@ -86,28 +86,19 @@ uma_form_association_effect = {
 	}
 	while = {
 		count = 7
-		random_in_list = {
-			list = uma_association_elder_candidates
-			limit = {
-				title:d_uma_breeders_association = {
-					NOT = {
-						is_target_in_variable_list = {
-							name = uma_association_elders
-							target = prev
-						}
-					}
-				}
+		if = {
+			limit = { any_in_list = { list = uma_association_elder_candidates always = yes } }
+			random_in_list = {
+				list = uma_association_elder_candidates
+				remove_from_list = uma_association_elder_candidates
+				uma_register_charter_elder_effect = yes
 			}
-			remove_from_list = uma_association_elder_candidates
-			save_scope_as = uma_new_association_elder
-			add_character_flag = uma_association_elder
-			add_character_modifier = { modifier = uma_association_elder_modifier }
-			title:d_uma_breeders_association = {
-				add_to_variable_list = {
-					name = uma_association_elders
-					target = scope:uma_new_association_elder
-				}
-				change_variable = { name = uma_association_elder_count add = 1 }
+		}
+		else_if = {
+			limit = { always = $FILL_SEATS$ }
+			uma_generate_opening_trainer_effect = { SAVE_AS = uma_startup_elder }
+			scope:uma_startup_elder ?= {
+				uma_register_charter_elder_effect = yes
 			}
 		}
 	}
@@ -125,7 +116,18 @@ uma_form_association_effect = {
 		}
 	}
 	resolve_title_and_vassal_change = scope:uma_association_title_change
+}
 
+uma_register_charter_elder_effect = {
+	add_character_flag = uma_association_elder
+	add_character_modifier = { modifier = uma_association_elder_modifier }
+	title:d_uma_breeders_association = {
+		add_to_variable_list = {
+			name = uma_association_elders
+			target = prev
+		}
+		change_variable = { name = uma_association_elder_count add = 1 }
+	}
 }
 
 # UMA-098/100：非创会首届元老缴纳会费后加入七席名单。
