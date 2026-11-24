@@ -1128,6 +1128,7 @@ uma.361 = {
 			triggered_desc = { trigger = { var:uma_pending_g2_region = 2 } desc = uma.361.east }
 			triggered_desc = { trigger = { var:uma_pending_g2_region = 3 } desc = uma.361.arabia }
 			triggered_desc = { trigger = { var:uma_pending_g2_region = 4 } desc = uma.361.east_asia }
+			triggered_desc = { trigger = { var:uma_pending_g2_region = 6 } desc = uma.361.extra }
 			desc = uma.361.steppe
 		}
 		desc = uma.361.desc
@@ -1150,7 +1151,7 @@ uma.361 = {
 		}
 		ai_chance = {
 			base = 100
-			modifier = { factor = 0.5 uma_race_g2_expected_host_cost > 0 has_trait = greedy }
+			modifier = { factor = 0.5 uma_race_host_cost_g2 > 0 has_trait = greedy }
 			modifier = { factor = 1.5 has_trait = generous }
 			modifier = { factor = 1.25 has_trait = ambitious }
 		}
@@ -1161,12 +1162,62 @@ uma.361 = {
 		name = uma.361.decline
 		ai_chance = {
 			base = 0
-			modifier = { add = 25 uma_race_g2_expected_host_cost > 0 }
-			modifier = { add = 35 uma_race_g2_expected_host_cost >= 300 }
-			modifier = { add = 30 uma_race_g2_expected_host_cost >= 600 }
+			modifier = { add = 25 uma_race_host_cost_g2 > 0 }
+			modifier = { add = 35 uma_race_host_cost_g2 >= 300 }
+			modifier = { add = 30 uma_race_host_cost_g2 >= 600 }
 		}
 		remove_variable = uma_pending_g2_region
 	}
+}
+
+uma.362 = {
+	type = character_event
+	title = uma.362.title
+	desc = uma.362.desc
+	theme = realm
+	left_portrait = scope:uma_g3_requester
+	trigger = {
+		scope:uma_g3_requester ?= { has_character_flag = uma_g3_request_pending }
+	}
+	option = {
+		name = uma.362.accept
+		trigger = { uma_g3_request_can_approve_trigger = yes }
+		ai_chance = { base = 100 }
+		scope:uma_g3_requester = {
+			remove_character_flag = uma_g3_request_pending
+			add_character_flag = { flag = uma_g3_host_approved years = 1 }
+			if = { limit = { is_ai = no } trigger_event = uma.363 }
+		}
+	}
+	option = {
+		name = uma.362.decline
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { uma_g3_request_can_approve_trigger = yes } }
+		}
+		scope:uma_g3_requester = {
+			remove_character_flag = uma_g3_request_pending
+			if = { limit = { is_ai = no } trigger_event = uma.364 }
+		}
+	}
+}
+
+uma.363 = {
+	type = character_event
+	title = uma.363.title
+	desc = uma.363.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.363.a }
+}
+
+uma.364 = {
+	type = character_event
+	title = uma.364.title
+	desc = uma.364.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.364.a }
 }
 
 uma.353 = {

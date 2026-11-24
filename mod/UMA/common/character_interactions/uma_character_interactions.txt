@@ -1027,6 +1027,42 @@ uma_invite_association_elder_interaction = {
 	ai_will_do = { base = 0 }
 }
 
+# UMA-102：额外G2只占用协会头衔的独立十年额度。
+uma_designate_extra_g2_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 117
+	desc = uma_designate_extra_g2_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { has_title = title:d_uma_breeders_association is_ai = no }
+		scope:recipient = {
+			highest_held_title_tier = tier_kingdom
+			OR = {
+				has_trait = uma_trainer
+				has_character_modifier = uma_association_race_sponsor
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		uma_extra_g2_slot_open_trigger = yes
+		scope:recipient = { uma_extra_g2_target_trigger = yes }
+	}
+	on_auto_accept = {
+		if = {
+			limit = {
+				uma_extra_g2_slot_open_trigger = yes
+				title:d_uma_breeders_association = { holder = scope:actor }
+				scope:recipient = { uma_extra_g2_target_trigger = yes }
+			}
+			scope:recipient = { uma_offer_extra_g2_effect = yes }
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
 # UMA-100：玩家参与者也可向现任主席申请空缺席位；主席接受后才扣除申请者会费。
 uma_apply_association_elder_interaction = {
 	icon = designate_favorite

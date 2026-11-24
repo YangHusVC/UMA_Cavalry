@@ -165,14 +165,14 @@ uma_association_president_on_death = {
 				if = {
 					limit = {
 						any_in_list = {
-							list = uma_association_elders
+							variable = uma_association_elders
 							is_alive = yes
 							is_adult = yes
 							is_imprisoned = no
 						}
 					}
 					random_in_list = {
-						list = uma_association_elders
+						variable = uma_association_elders
 						limit = {
 							is_alive = yes
 							is_adult = yes
@@ -192,6 +192,10 @@ uma_association_president_on_death = {
 							modifier = { add = 10 piety_level >= high_piety_level }
 							modifier = { add = 10 diplomacy >= 15 }
 							modifier = { add = 10 stewardship >= 15 }
+							modifier = {
+								exists = var:uma_association_races_hosted
+								add = { value = var:uma_association_races_hosted multiply = 5 max = 40 }
+							}
 						}
 						save_scope_as = uma_association_successor
 					}
@@ -589,6 +593,30 @@ uma_association_yearly_pulse = {
 			limit = { uma_breeders_association_active_trigger = yes }
 			title:d_uma_breeders_association = {
 				holder = { uma_settle_association_finances_effect = yes }
+			}
+		}
+		# 只在AI主席任内自动产生申请和额外赛邀约，每年各检查一次。
+		if = {
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				title:d_uma_breeders_association = { holder = { is_ai = yes } }
+			}
+			if = {
+				limit = { uma_extra_g2_slot_open_trigger = yes }
+				random_ruler = {
+					limit = { is_ai = yes uma_extra_g2_target_trigger = yes }
+					uma_offer_extra_g2_effect = yes
+				}
+			}
+			random_ruler = {
+				limit = {
+					is_ai = yes
+					NOT = { has_title = title:d_uma_breeders_association }
+					has_trait = uma_trainer
+					exists = court_position:uma_racehorse_court_position
+					uma_g3_can_submit_trigger = yes
+				}
+				uma_submit_g3_request_effect = yes
 			}
 		}
 	}

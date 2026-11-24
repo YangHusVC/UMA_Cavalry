@@ -624,6 +624,29 @@ uma_found_breeders_association_decision = {
 	}
 }
 
+# UMA-093：有地统治者可随时递交申请，赛马职位在活动筹备时检查。
+uma_apply_to_host_g3_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	desc = uma_apply_to_host_g3_decision_desc
+	selection_tooltip = uma_apply_to_host_g3_decision_tooltip
+	ai_check_interval = 0
+
+	is_shown = {
+		is_landed = yes
+		uma_breeders_association_active_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		uma_g3_can_submit_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = { uma_g3_can_submit_trigger = yes }
+			uma_submit_g3_request_effect = yes
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
 # UMA-098：取得训练员身份时无力缴费者保留身份但记为欠费，可在协会存续时补缴。
 uma_pay_breeders_association_trainer_dues_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }

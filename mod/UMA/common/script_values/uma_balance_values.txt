@@ -160,80 +160,83 @@ uma_calendar_race_wait_months = {
 	}
 }
 
-# 这两个值用于轮值G2的邀约和开赛检查。金库不足时按余额计算。
-uma_race_g2_expected_host_cost = {
-	value = uma_race_base_cost_g2
+# 三档赛事共用政策比例和金库余额。超额部分在开赛时另行发放。
+uma_race_subsidy_fraction = {
+	value = 0
+	if = {
+		limit = { uma_breeders_association_active_trigger = yes }
+		if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 } }
+			add = uma_breeders_association_race_subsidy_partial_percent
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 2 } }
+			add = uma_breeders_association_race_subsidy_full_percent
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 3 } }
+			add = uma_breeders_association_race_subsidy_extra_percent
+		}
+		divide = 100
+	}
+}
+
+uma_race_available_treasury = {
+	value = 0
 	if = {
 		limit = {
 			uma_breeders_association_active_trigger = yes
 			title:d_uma_breeders_association = { exists = var:uma_association_treasury }
 		}
-		subtract = {
-			value = uma_race_base_cost_g2
-			if = {
-				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 } }
-				multiply = uma_breeders_association_race_subsidy_partial_percent
-			}
-			else_if = {
-				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 2 } }
-				multiply = uma_breeders_association_race_subsidy_full_percent
-			}
-			else_if = {
-				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 3 } }
-				multiply = uma_breeders_association_race_subsidy_extra_percent
-			}
-			else = { multiply = 0 }
-			divide = 100
-			max = title:d_uma_breeders_association.var:uma_association_treasury
-			min = 0
-		}
+		add = title:d_uma_breeders_association.var:uma_association_treasury
 	}
 	min = 0
 }
 
-# 活动选项向主办者收取“基础经费－政策承诺补贴”；协会实际支付在开赛时从独立金库扣除。
 uma_race_host_cost_g3 = {
 	value = uma_race_base_cost_g3
-	if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
-		}
-		multiply = 0.5
+	subtract = {
+		value = uma_race_base_cost_g3
+		multiply = uma_race_subsidy_fraction
+		max = uma_race_available_treasury
 	}
-	else_if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
-		}
-		multiply = 0
-	}
+	min = 0
+}
+
+uma_race_g3_unpaid_host_cost = {
+	value = uma_race_host_cost_g3
+	subtract = scope:activity.var:uma_race_paid_host_cost
+	min = 0
 }
 
 uma_race_host_cost_g2 = {
-	value = uma_race_g2_expected_host_cost
+	value = uma_race_base_cost_g2
+	subtract = {
+		value = uma_race_base_cost_g2
+		multiply = uma_race_subsidy_fraction
+		max = uma_race_available_treasury
+	}
+	min = 0
 }
 
 uma_race_g2_unpaid_host_cost = {
-	value = uma_race_g2_expected_host_cost
+	value = uma_race_host_cost_g2
 	subtract = scope:activity.var:uma_race_paid_host_cost
 	min = 0
 }
 
 uma_race_host_cost_g1 = {
 	value = uma_race_base_cost_g1
-	if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
-		}
-		multiply = 0.5
+	subtract = {
+		value = uma_race_base_cost_g1
+		multiply = uma_race_subsidy_fraction
+		max = uma_race_available_treasury
 	}
-	else_if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
-		}
-		multiply = 0
-	}
+	min = 0
+}
+
+uma_race_g1_unpaid_host_cost = {
+	value = uma_race_host_cost_g1
+	subtract = scope:activity.var:uma_race_paid_host_cost
+	min = 0
 }

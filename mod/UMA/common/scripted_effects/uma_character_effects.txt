@@ -189,6 +189,7 @@ uma_snapshot_race_booking_effect = {
 		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g2 }
 		if = {
 			limit = {
+				uma_breeders_association_active_trigger = yes
 				scope:host = {
 					has_character_flag = uma_regional_g2_accepted
 					exists = var:uma_pending_g2_region
@@ -203,6 +204,14 @@ uma_snapshot_race_booking_effect = {
 	}
 	else = {
 		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g3 }
+		if = {
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				scope:host = { has_character_flag = uma_g3_host_approved }
+			}
+			set_variable = { name = uma_activity_g3_approved value = 1 }
+			scope:host = { remove_character_flag = uma_g3_host_approved }
+		}
 	}
 }
 
@@ -271,40 +280,16 @@ uma_prepare_race_grade_and_finances_effect = {
 		remove_variable = uma_pending_special_race_id
 	}
 
-	set_variable = { name = uma_race_promised_subsidy value = 0 }
 	if = {
 		limit = { uma_breeders_association_active_trigger = yes }
 		uma_ensure_association_finance_variables_effect = yes
-		set_variable = { name = uma_race_promised_subsidy value = var:uma_last_race_base_cost }
-		if = {
-			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 } }
-			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_partial_percent }
-			change_variable = { name = uma_race_promised_subsidy divide = 100 }
-		}
-		else_if = {
-			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 2 } }
-			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_full_percent }
-			change_variable = { name = uma_race_promised_subsidy divide = 100 }
-		}
-		else_if = {
-			limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 3 } }
-			change_variable = { name = uma_race_promised_subsidy multiply = uma_breeders_association_race_subsidy_extra_percent }
-			change_variable = { name = uma_race_promised_subsidy divide = 100 }
-		}
-		else = { set_variable = { name = uma_race_promised_subsidy value = 0 } }
 	}
-
-	set_variable = { name = uma_last_race_subsidy value = var:uma_race_promised_subsidy }
-	if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = {
-				var:uma_association_treasury < root.var:uma_last_race_subsidy
-			}
-		}
-		set_variable = {
-			name = uma_last_race_subsidy
-			value = title:d_uma_breeders_association.var:uma_association_treasury
+	set_variable = {
+		name = uma_last_race_subsidy
+		value = {
+			value = var:uma_last_race_base_cost
+			multiply = uma_race_subsidy_fraction
+			max = uma_race_available_treasury
 		}
 	}
 
@@ -315,7 +300,10 @@ uma_prepare_race_grade_and_finances_effect = {
 	}
 	else = {
 		set_variable = { name = uma_race_planned_host_cost value = var:uma_last_race_base_cost }
-		change_variable = { name = uma_race_planned_host_cost subtract = var:uma_race_promised_subsidy }
+		change_variable = {
+			name = uma_race_planned_host_cost
+			subtract = { value = var:uma_last_race_base_cost multiply = uma_race_subsidy_fraction }
+		}
 		if = {
 			limit = { var:uma_race_planned_host_cost < 0 }
 			set_variable = { name = uma_race_planned_host_cost value = 0 }
@@ -349,7 +337,6 @@ uma_prepare_race_grade_and_finances_effect = {
 		}
 	}
 
-	remove_variable = uma_race_promised_subsidy
 	remove_variable = uma_race_planned_host_cost
 	remove_variable = uma_race_actual_host_net
 	remove_variable = uma_race_host_adjustment
@@ -2061,13 +2048,8 @@ uma_schedule_special_race_effect = {
 uma_offer_next_regional_g2_effect = {
 	random_ruler = {
 		limit = {
-			uma_g2_host_eligible_trigger = yes
-			is_available = yes
-			uma_g2_host_can_afford_trigger = yes
-			NOR = {
-				has_character_flag = uma_special_race_scheduled
-				has_character_flag = uma_regional_g2_recent_selection
-			}
+			uma_g2_host_open_for_offer_trigger = yes
+			NOT = { has_character_flag = uma_regional_g2_recent_selection }
 			OR = {
 				AND = { global_var:uma_g2_next_region = 1 uma_g2_region_1_trigger = yes }
 				AND = { global_var:uma_g2_next_region = 2 uma_g2_region_2_trigger = yes }
@@ -2085,6 +2067,36 @@ uma_offer_next_regional_g2_effect = {
 		set_global_variable = { name = uma_g2_next_region value = 1 }
 	}
 	else = { change_global_variable = { name = uma_g2_next_region add = 1 } }
+}
+
+uma_offer_extra_g2_effect = {
+	title:d_uma_breeders_association = {
+		set_variable = { name = uma_extra_g2_cooldown value = 1 years = 10 }
+	}
+	set_variable = { name = uma_pending_g2_region value = 6 months = 4 }
+	trigger_event = uma.361
+}
+
+uma_submit_g3_request_effect = {
+	save_scope_as = uma_g3_requester
+	add_character_flag = { flag = uma_g3_request_pending months = 4 }
+	add_character_flag = { flag = uma_g3_request_cooldown years = 2 }
+	title:d_uma_breeders_association = {
+		# 会长本人提出申请时，优先由一位在任元老审批。
+		if = {
+			limit = { holder = scope:uma_g3_requester }
+			random_in_list = {
+				variable = uma_association_elders
+				limit = { is_alive = yes is_incapable = no is_imprisoned = no }
+				save_scope_as = uma_g3_reviewer
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:uma_g3_reviewer } }
+			holder = { save_scope_as = uma_g3_reviewer }
+		}
+	}
+	scope:uma_g3_reviewer = { trigger_event = uma.362 }
 }
 
 # UMA-083：每十年从保存的轮转位置向后扫描，跳过无主头衔，每期最多安排一项。

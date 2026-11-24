@@ -3,6 +3,7 @@
 		OR = {
 			is_ai = no
 			uma_calendar_race_ready_trigger = yes
+			uma_g3_host_approved_trigger = yes
 		}
 		has_trait = uma_trainer
 		exists = court_position:uma_racehorse_court_position
@@ -15,6 +16,16 @@
 		}
 		is_available = yes
 		exists = court_position:uma_racehorse_court_position
+		trigger_if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			custom_tooltip = {
+				text = uma_race_requires_association_booking_tt
+				OR = {
+					uma_calendar_race_ready_trigger = yes
+					uma_g3_host_approved_trigger = yes
+				}
+			}
+		}
 	}
 
 	is_valid = {
@@ -36,6 +47,15 @@
 		trigger_if = {
 			limit = { exists = var:uma_activity_g1_id NOT = { exists = var:uma_race_finances_settled } }
 			uma_breeders_association_active_trigger = yes
+			scope:host = { gold >= uma_race_g1_unpaid_host_cost }
+		}
+		trigger_if = {
+			limit = { exists = var:uma_activity_g3_approved NOT = { exists = var:uma_race_finances_settled } }
+			uma_breeders_association_active_trigger = yes
+			scope:host = {
+				uma_g3_host_eligible_trigger = yes
+				gold >= uma_race_g3_unpaid_host_cost
+			}
 		}
 		scope:activity.special_guest:uma_racehorse = {
 			is_alive = yes
@@ -66,7 +86,13 @@
 	options = {
 		uma_race_grade_option = {
 			uma_race_grade_g3 = {
-				is_valid = { NOT = { uma_calendar_race_ready_trigger = yes } }
+				is_valid = {
+					NOT = { uma_calendar_race_ready_trigger = yes }
+					OR = {
+						NOT = { uma_breeders_association_active_trigger = yes }
+						uma_g3_host_approved_trigger = yes
+					}
+				}
 				default = { NOT = { uma_calendar_race_ready_trigger = yes } }
 				ai_will_do = { value = 100 }
 				cost = { gold = { value = uma_race_host_cost_g3 } }
@@ -198,7 +224,12 @@
 	ai_will_do = {
 		value = 0
 		if = {
-			limit = { uma_calendar_race_ready_trigger = yes }
+			limit = {
+				OR = {
+					uma_calendar_race_ready_trigger = yes
+					uma_g3_host_approved_trigger = yes
+				}
+			}
 			add = 1000
 		}
 	}
