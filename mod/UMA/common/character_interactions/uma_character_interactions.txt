@@ -1027,6 +1027,37 @@ uma_invite_association_elder_interaction = {
 	ai_will_do = { base = 0 }
 }
 
+# UMA-102：会长可邀请在任有地元老筹办独立演出。
+uma_invite_elder_to_host_show_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	desc = uma_invite_elder_to_host_show_interaction_desc
+	notification_text = uma_invite_elder_to_host_show_interaction_notification
+	cooldown_against_recipient = { years = 3 }
+	is_shown = {
+		scope:actor = { has_title = title:d_uma_breeders_association is_ai = no }
+		scope:recipient = { has_character_flag = uma_association_elder is_landed = yes }
+	}
+	is_valid_showing_failures_only = {
+		uma_breeders_association_active_trigger = yes
+		scope:recipient = { uma_show_host_available_trigger = yes }
+	}
+	on_accept = {
+		if = {
+			limit = {
+				title:d_uma_breeders_association = { holder = scope:actor }
+				scope:recipient = {
+					has_character_flag = uma_association_elder
+					uma_show_host_available_trigger = yes
+				}
+			}
+			scope:recipient = { add_character_flag = { flag = uma_association_show_invited years = 1 } }
+		}
+	}
+	ai_accept = { base = 100 }
+	ai_will_do = { base = 0 }
+}
+
 # UMA-102：额外G2只占用协会头衔的独立十年额度。
 uma_designate_extra_g2_interaction = {
 	icon = designate_favorite

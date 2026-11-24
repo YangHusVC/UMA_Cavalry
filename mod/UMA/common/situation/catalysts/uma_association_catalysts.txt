@@ -1,0 +1,7 @@
+﻿catalyst_uma_association_race = {}
+catalyst_uma_association_show = {}
+catalyst_uma_association_foundation = {}
+catalyst_uma_association_high_dividend = {}
+catalyst_uma_association_medium_dividend = {}
+catalyst_uma_association_debt = {}
+catalyst_uma_association_default = {}

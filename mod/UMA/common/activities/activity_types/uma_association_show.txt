@@ -1,0 +1,78 @@
+﻿activity_uma_association_show = {
+	is_shown = {
+		is_landed = yes
+		uma_breeders_association_participant_trigger = yes
+	}
+	can_start_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+		NOT = { is_activity_type_on_cooldown = activity_uma_association_show }
+		gold >= uma_show_host_cost
+	}
+	is_valid = {
+		scope:host = { is_alive = yes is_imprisoned = no is_incapable = no is_landed = yes is_at_war = no }
+		trigger_if = {
+			limit = { exists = var:uma_show_paid_cost NOT = { exists = var:uma_show_settled } }
+			scope:host = { gold >= uma_show_unpaid_host_cost }
+		}
+	}
+	province_filter = capital
+	ai_province_filter = capital
+	max_province_icons = 1
+	allow_zero_guest_invites = yes
+	open_invite = yes
+	province_description = { desc = activity_uma_association_show_province_desc }
+	province_score = { value = 100 }
+	cost = { gold = { value = uma_show_host_cost } }
+	ui_predicted_cost = { gold = { value = uma_show_host_cost } }
+	cooldown = { years = 3 }
+	max_guest_arrival_delay_time = { months = 2 }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_festival.dds"
+	on_start = {
+		set_variable = { name = uma_show_paid_cost value = scope:host.uma_show_host_cost }
+		scope:host = { remove_character_flag = uma_association_show_invited }
+	}
+	phases = {
+		# 使用原版朗诵阶段的图标占位，活动流程仍由本段定义。
+		tournament_phase_recital = {
+			is_predefined = yes
+			location_source = pickable
+			ai_will_do = { value = 100 }
+			on_phase_active = {
+				if = {
+					limit = {
+						this = scope:host
+						scope:activity = { NOT = { exists = var:uma_show_settled } }
+					}
+					scope:activity = {
+						progress_activity_phase_after = { weeks = 2 }
+						uma_settle_show_booking_effect = yes
+					}
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host scope:activity = { exists = var:uma_show_settled } }
+					add_prestige = 60
+					uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_show }
+					trigger_event = uma.482
+				}
+			}
+		}
+	}
+	max_guests = 20
+	host_intents = { intents = { reduce_stress_intent } default = reduce_stress_intent }
+	guest_intents = { intents = { reduce_stress_intent } default = reduce_stress_intent }
+	can_be_activity_guest = { is_adult = yes }
+	guest_join_chance = {
+		base = 60
+		modifier = { add = 25 uma_breeders_association_participant_trigger = yes }
+	}
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { has_character_flag = uma_association_show_invited }
+			add = 1000
+		}
+	}
+}

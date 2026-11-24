@@ -1,0 +1,131 @@
+﻿# 全局单分区，协会财政与主席由现有名义头衔承载。
+uma_breeders_association = {
+	is_unique = yes
+	allow_negative_progress = no
+	situation_group_type = minor
+	illustration = "gfx/interface/illustrations/activity_header_backgrounds/activity_chariot_race.dds"
+	start_phase = uma_association_phase_dark
+	sub_regions = {
+		uma_association_world = {
+			geographical_regions = {
+				world_europe_west world_europe_north world_europe_south world_europe_east
+				world_asia_minor world_middle_east_jerusalem world_middle_east_arabia world_middle_east_persia
+				world_india_deccan world_india_bengal world_india_rajastan world_africa
+				world_steppe_west world_steppe_central world_steppe_east world_steppe_tarim
+				world_siberia world_tibet world_himalaya world_burma world_asia
+			}
+		}
+	}
+	participant_groups = {
+		uma_association_members = {
+			require_realm_in_sub_region = no
+			is_character_valid = { uma_breeders_association_participant_trigger = yes }
+		}
+	}
+	situation_decisions = { uma_found_breeders_association_decision uma_apply_to_host_g3_decision }
+	phases = {
+		uma_association_phase_dark = {
+			on_start = {
+				uma_dissolve_association_effect = yes
+			}
+			future_phases = {
+				uma_association_phase_conflict = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_uma_association_race = 20
+						catalyst_uma_association_show = 15
+					}
+				}
+				uma_association_phase_balance = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_uma_association_foundation = 100
+					}
+				}
+			}
+		}
+		uma_association_phase_conflict = {
+			on_start = {
+				uma_naturally_rebuild_association_effect = yes
+				uma_set_association_phase_effect = { PHASE = 1 }
+			}
+			future_phases = {
+				uma_association_phase_dark = {
+					takeover_type = points
+					takeover_points = 50
+					catalysts = {
+						catalyst_uma_association_race = -10
+						catalyst_uma_association_show = -6
+						catalyst_uma_association_high_dividend = 10
+						catalyst_uma_association_debt = 20
+						catalyst_uma_association_default = 15
+					}
+				}
+				uma_association_phase_balance = {
+					takeover_type = points
+					takeover_points = 60
+					catalysts = {
+						catalyst_uma_association_race = 20
+						catalyst_uma_association_show = 12
+						catalyst_uma_association_high_dividend = -10
+						catalyst_uma_association_medium_dividend = -5
+						catalyst_uma_association_debt = -12
+						catalyst_uma_association_default = -10
+					}
+				}
+			}
+		}
+		uma_association_phase_balance = {
+			on_start = {
+				uma_set_association_phase_effect = { PHASE = 2 }
+			}
+			future_phases = {
+				uma_association_phase_conflict = {
+					takeover_type = points
+					takeover_points = 50
+					catalysts = {
+						catalyst_uma_association_race = -12
+						catalyst_uma_association_show = -6
+						catalyst_uma_association_high_dividend = 10
+						catalyst_uma_association_medium_dividend = 5
+						catalyst_uma_association_debt = 20
+						catalyst_uma_association_default = 15
+					}
+				}
+				uma_association_phase_friendly = {
+					takeover_type = points
+					takeover_points = 60
+					catalysts = {
+						catalyst_uma_association_show = 25
+						catalyst_uma_association_race = -8
+						catalyst_uma_association_high_dividend = -10
+						catalyst_uma_association_medium_dividend = -5
+						catalyst_uma_association_debt = -12
+						catalyst_uma_association_default = -10
+					}
+				}
+			}
+		}
+		uma_association_phase_friendly = {
+			on_start = {
+				uma_set_association_phase_effect = { PHASE = 3 }
+			}
+			future_phases = {
+				uma_association_phase_balance = {
+					takeover_type = points
+					takeover_points = 40
+					catalysts = {
+						catalyst_uma_association_race = 12
+						catalyst_uma_association_show = -15
+						catalyst_uma_association_high_dividend = 10
+						catalyst_uma_association_medium_dividend = 5
+						catalyst_uma_association_debt = 20
+						catalyst_uma_association_default = 15
+					}
+				}
+			}
+		}
+	}
+}

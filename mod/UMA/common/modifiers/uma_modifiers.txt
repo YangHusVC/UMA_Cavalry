@@ -130,3 +130,8 @@ uma_association_elder_modifier = {
 uma_association_race_sponsor = {
 	icon = prestige_positive
 }
+
+uma_hall_of_fame_horse_girl = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+}

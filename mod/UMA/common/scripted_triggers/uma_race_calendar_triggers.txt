@@ -140,3 +140,12 @@ uma_calendar_race_ready_trigger = {
 		uma_regional_g2_ready_trigger = yes
 	}
 }
+
+uma_show_host_available_trigger = {
+	is_landed = yes
+	is_available_adult = yes
+	is_at_war = no
+	gold >= uma_show_host_cost
+	NOT = { is_activity_type_on_cooldown = activity_uma_association_show }
+	NOT = { has_character_flag = uma_association_show_invited }
+}

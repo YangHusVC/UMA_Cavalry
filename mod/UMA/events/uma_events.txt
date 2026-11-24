@@ -1629,6 +1629,23 @@ uma.352 = {
 					uma_apply_race_winner_record_effect = yes
 					uma_award_race_factor_effect = yes
 					uma_advance_champion_horse_girl_trait_effect = yes
+				if = {
+					limit = { var:uma_race_grade >= 4 }
+					if = {
+						limit = { NOT = { exists = var:uma_career_g1_wins } }
+						set_variable = { name = uma_career_g1_wins value = 0 }
+					}
+					change_variable = { name = uma_career_g1_wins add = 1 }
+					if = {
+						limit = {
+							OR = {
+								NOT = { exists = var:uma_career_best_g1_score }
+								var:uma_race_score > var:uma_career_best_g1_score
+							}
+						}
+						set_variable = { name = uma_career_best_g1_score value = var:uma_race_score }
+					}
+				}
 					change_variable = { name = uma_speed add = 15 }
 					change_variable = { name = uma_stamina add = 15 }
 					change_variable = { name = uma_power add = 15 }
@@ -1675,6 +1692,14 @@ uma.352 = {
 			else = { set_variable = { name = uma_race_bet_outcome value = 0 } }
 		}
 		scope:uma_race_winner.var:uma_race_trainer ?= { save_scope_as = uma_race_winning_trainer }
+	if = {
+		limit = {
+			exists = scope:uma_race_winner
+			scope:activity = { NOT = { exists = var:uma_race_completion_reported } }
+		}
+		scope:activity = { set_variable = { name = uma_race_completion_reported value = 1 } }
+		uma_record_completed_association_race_effect = yes
+	}
 	}
 	option = {
 		name = uma.352.a
@@ -2162,6 +2187,13 @@ uma.472 = {
 			}
 			desc = uma.472.desc.inactive
 		}
+		first_valid = {
+			triggered_desc = { trigger = { NOT = { uma_breeders_association_active_trigger = yes } } desc = uma.472.phase.dark }
+			triggered_desc = { trigger = { title:d_uma_breeders_association = { var:uma_association_phase = 1 } } desc = uma.472.phase.conflict }
+			triggered_desc = { trigger = { title:d_uma_breeders_association = { var:uma_association_phase = 3 } } desc = uma.472.phase.friendly }
+			desc = uma.472.phase.balance
+		}
+		triggered_desc = { trigger = { exists = scope:uma_hall_of_fame_holder } desc = uma.472.hall_of_fame }
 	}
 	theme = realm
 	left_portrait = root
@@ -2171,6 +2203,7 @@ uma.472 = {
 			uma_ensure_association_finance_variables_effect = yes
 			title:d_uma_breeders_association = {
 				holder = { save_scope_as = uma_association_president }
+			var:uma_association_hall_of_fame ?= { save_scope_as = uma_hall_of_fame_holder }
 				if = {
 					limit = { exists = var:uma_association_treasury }
 					root = {
@@ -2188,15 +2221,6 @@ uma.472 = {
 							}
 						}
 					}
-					if = {
-						limit = { exists = var:uma_association_phase }
-						root = {
-							set_variable = {
-								name = uma_management_association_phase
-								value = title:d_uma_breeders_association.var:uma_association_phase
-							}
-						}
-					}
 					root = {
 						set_variable = { name = uma_management_race_policy value = title:d_uma_breeders_association.var:uma_association_race_subsidy_policy }
 						set_variable = { name = uma_management_show_policy value = title:d_uma_breeders_association.var:uma_association_show_subsidy_policy }
@@ -2205,6 +2229,11 @@ uma.472 = {
 						set_variable = { name = uma_management_last_expense value = title:d_uma_breeders_association.var:uma_association_last_expense }
 						set_variable = { name = uma_management_last_dividend value = title:d_uma_breeders_association.var:uma_association_last_dividend }
 						set_variable = { name = uma_management_last_race_subsidy value = title:d_uma_breeders_association.var:uma_association_last_race_subsidy }
+				set_variable = { name = uma_management_last_show_subsidy value = 0 }
+				if = {
+					limit = { title:d_uma_breeders_association = { exists = var:uma_association_last_show_subsidy } }
+					set_variable = { name = uma_management_last_show_subsidy value = title:d_uma_breeders_association.var:uma_association_last_show_subsidy }
+				}
 						set_variable = { name = uma_management_last_closing_balance value = title:d_uma_breeders_association.var:uma_association_last_closing_balance }
 					}
 				}
@@ -2229,6 +2258,35 @@ uma.472 = {
 		}
 		trigger_event = uma.470
 	}
+}
+
+# UMA-088：自然重建回执。
+uma.480 = {
+	type = character_event
+	title = uma.480.title
+	desc = uma.480.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.480.a }
+}
+
+uma.481 = {
+	type = character_event
+	title = uma.481.title
+	desc = uma.481.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.481.a }
+}
+
+# UMA-097：独立公演结束，阶段进度在活动中结算。
+uma.482 = {
+	type = character_event
+	title = uma.482.title
+	desc = uma.482.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.482.a }
 }
 
 # UMA-089：付费创会完成回执。

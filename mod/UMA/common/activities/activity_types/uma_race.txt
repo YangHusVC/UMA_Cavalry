@@ -35,6 +35,11 @@
 			is_incapable = no
 			exists = court_position:uma_racehorse_court_position
 		}
+		trigger_if = {
+			limit = { exists = var:uma_race_association_generation NOT = { exists = var:uma_race_finances_settled } }
+			uma_breeders_association_active_trigger = yes
+			var:uma_race_association_generation = global_var:uma_association_generation
+		}
 		# 候选人失去资格或资金不足应取消轮值G2，不能把缺口变成主办者负债。
 		trigger_if = {
 			limit = { exists = var:uma_activity_g2_region NOT = { exists = var:uma_race_finances_settled } }
@@ -139,20 +144,11 @@
 		uma_snapshot_race_booking_effect = yes
 	}
 
-	on_complete = {
-		if = {
-			limit = {
-				this = scope:host
-				uma_breeders_association_active_trigger = yes
-				scope:activity = { exists = var:uma_race_finances_settled }
-			}
-			add_character_modifier = uma_association_race_sponsor
-			if = {
-				limit = { NOT = { exists = var:uma_association_races_hosted } }
-				set_variable = { name = uma_association_races_hosted value = 0 }
-			}
-			change_variable = { name = uma_association_races_hosted add = 1 }
-		}
+	on_invalidated = {
+		uma_record_race_default_effect = yes
+	}
+	on_host_death = {
+		uma_record_race_default_effect = yes
 	}
 
 	phases = {

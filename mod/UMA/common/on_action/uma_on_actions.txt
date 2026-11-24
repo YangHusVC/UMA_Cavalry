@@ -152,6 +152,20 @@ on_death = {
 		uma_tracen_patron_on_death
 		uma_association_president_on_death
 		uma_association_elder_on_death
+		uma_hall_of_fame_on_death
+	}
+}
+
+uma_hall_of_fame_on_death = {
+	effect = {
+		if = {
+			limit = {
+				title:d_uma_breeders_association = { var:uma_association_hall_of_fame ?= root }
+			}
+			save_scope_as = uma_retiring_hall_of_fame
+			title:d_uma_breeders_association = { uma_clear_hall_of_fame_effect = yes }
+			uma_fill_hall_of_fame_effect = yes
+		}
 	}
 }
 
@@ -525,11 +539,51 @@ uma_tracen_title_on_lost = {
 	}
 }
 
+on_game_start_after_lobby = {
+	on_actions = { uma_world_association_setup }
+}
+
+uma_world_association_setup = {
+	effect = { uma_ensure_association_situation_effect = yes }
+}
+
 yearly_global_pulse = {
 	on_actions = {
+		uma_world_association_setup
 		uma_special_race_yearly_pulse
 		uma_regional_g2_yearly_pulse
 		uma_association_yearly_pulse
+		uma_association_show_yearly_pulse
+	}
+}
+
+uma_association_show_yearly_pulse = {
+	effect = {
+		if = {
+			limit = { NOT = { uma_breeders_association_active_trigger = yes } }
+			# 无协会时仍有少量自费演出，为自然重建保留AI入口。
+			random = {
+				chance = 25
+				random_ruler = {
+					limit = {
+						is_ai = yes
+						uma_breeders_association_participant_trigger = yes
+						uma_show_host_available_trigger = yes
+					}
+					add_character_flag = { flag = uma_association_show_invited years = 1 }
+				}
+			}
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { holder = { is_ai = yes } } }
+			title:d_uma_breeders_association = {
+				random_in_list = {
+					variable = uma_association_elders
+					limit = { is_ai = yes uma_show_host_available_trigger = yes }
+					add_character_flag = { flag = uma_association_show_invited years = 1 }
+				}
+			}
+		}
 	}
 }
 
@@ -594,6 +648,7 @@ uma_association_yearly_pulse = {
 			title:d_uma_breeders_association = {
 				holder = { uma_settle_association_finances_effect = yes }
 			}
+			uma_fill_hall_of_fame_effect = yes
 		}
 		# 只在AI主席任内自动产生申请和额外赛邀约，每年各检查一次。
 		if = {

@@ -22,20 +22,39 @@
 	set_variable = { name = uma_wisdom value = $BASE$ }
 	set_variable = { name = uma_motivation value = uma_initial_motivation }
 	set_variable = { name = uma_heart value = 0 }
+	uma_register_association_participant_effect = yes
 }
 
 # UMA-089：付费创会。调用前必须在决议中重新校验全部门槛。
 uma_found_breeders_association_effect = {
+	uma_ensure_association_situation_effect = yes
 	add_gold = { value = uma_breeders_association_founding_cost multiply = -1 }
+	uma_form_association_effect = { PHASE = 2 TREASURY = uma_breeders_association_initial_treasury }
+	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_foundation }
+	add_prestige = 1000
+	add_piety = 500
+	trigger_event = uma.473
+}
 
+uma_form_association_effect = {
+	save_scope_as = uma_association_founder
+	if = {
+		limit = { NOT = { exists = global_var:uma_association_generation } }
+		set_global_variable = { name = uma_association_generation value = 0 }
+	}
+	change_global_variable = { name = uma_association_generation add = 1 }
 	title:d_uma_breeders_association = {
 		set_variable = {
 			name = uma_association_treasury
-			value = uma_breeders_association_initial_treasury
+			value = $TREASURY$
 		}
-		set_variable = { name = uma_association_phase value = 2 }
+		set_variable = { name = uma_association_phase value = $PHASE$ }
 		set_variable = { name = uma_association_elder_count value = 0 }
-		set_variable = { name = uma_association_founder_house value = root.house }
+		scope:uma_association_founder.house ?= { save_scope_as = uma_association_founder_house_scope }
+		if = {
+			limit = { exists = scope:uma_association_founder_house_scope }
+			set_variable = { name = uma_association_founder_house value = scope:uma_association_founder_house_scope }
+		}
 		# 三条政策互相独立：2=全额赛事补贴，1=不足额演出补贴，0=不分红。
 		set_variable = { name = uma_association_race_subsidy_policy value = 2 }
 		set_variable = { name = uma_association_show_subsidy_policy value = 1 }
@@ -50,7 +69,9 @@ uma_found_breeders_association_effect = {
 		set_variable = { name = uma_association_last_dividend value = 0 }
 		set_variable = { name = uma_association_year_race_subsidy value = 0 }
 		set_variable = { name = uma_association_last_race_subsidy value = 0 }
-		set_variable = { name = uma_association_last_closing_balance value = uma_breeders_association_initial_treasury }
+		set_variable = { name = uma_association_year_show_subsidy value = 0 }
+		set_variable = { name = uma_association_last_show_subsidy value = 0 }
+		set_variable = { name = uma_association_last_closing_balance value = $TREASURY$ }
 	}
 
 	# 从全世界现有成年参与者中随机选出至多七名首届元老；创会首届免加入费。
@@ -58,7 +79,7 @@ uma_found_breeders_association_effect = {
 		limit = {
 			is_adult = yes
 			is_imprisoned = no
-			NOT = { this = root }
+			NOT = { this = scope:uma_association_founder }
 			uma_breeders_association_participant_trigger = yes
 		}
 		add_to_list = uma_association_elder_candidates
@@ -98,16 +119,13 @@ uma_found_breeders_association_effect = {
 	}
 	title:d_uma_breeders_association = {
 		change_title_holder = {
-			holder = root
+			holder = scope:uma_association_founder
 			change = scope:uma_association_title_change
 			take_baronies = no
 		}
 	}
 	resolve_title_and_vassal_change = scope:uma_association_title_change
 
-	add_prestige = 1000
-	add_piety = 500
-	trigger_event = uma.473
 }
 
 # UMA-098/100：非创会首届元老缴纳会费后加入七席名单。
@@ -173,6 +191,14 @@ uma_collect_association_betting_levy_effect = {
 # 活动创建后保存已收费用与专场身份，等待期间改变政策也能按实付金额结算。
 uma_snapshot_race_booking_effect = {
 	if = {
+		limit = { uma_breeders_association_active_trigger = yes }
+		if = {
+			limit = { NOT = { exists = global_var:uma_association_generation } }
+			set_global_variable = { name = uma_association_generation value = 1 }
+		}
+		set_variable = { name = uma_race_association_generation value = global_var:uma_association_generation }
+	}
+	if = {
 		limit = { has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g1 } }
 		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g1 }
 		if = {
@@ -231,7 +257,7 @@ uma_prepare_race_grade_and_finances_effect = {
 			}
 		}
 		set_variable = { name = uma_last_race_grade value = 3 }
-		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g1 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_stage_cost_g1 }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 4 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_s }
@@ -244,7 +270,7 @@ uma_prepare_race_grade_and_finances_effect = {
 			}
 		}
 		set_variable = { name = uma_last_race_grade value = 2 }
-		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g2 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_stage_cost_g2 }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 3 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_a }
@@ -252,7 +278,7 @@ uma_prepare_race_grade_and_finances_effect = {
 	}
 	else = {
 		set_variable = { name = uma_last_race_grade value = 1 }
-		set_variable = { name = uma_last_race_base_cost value = uma_race_base_cost_g3 }
+		set_variable = { name = uma_last_race_base_cost value = uma_race_stage_cost_g3 }
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_grade value = 2 }
 			set_variable = { name = uma_race_target_score value = uma_race_target_b }
@@ -651,10 +677,16 @@ uma_settle_association_finances_effect = {
 		set_variable = { name = uma_association_last_expense value = var:uma_association_year_expense }
 		set_variable = { name = uma_association_last_dividend value = var:uma_association_dividend_pool }
 		set_variable = { name = uma_association_last_race_subsidy value = var:uma_association_year_race_subsidy }
+		set_variable = { name = uma_association_last_show_subsidy value = 0 }
+		if = {
+			limit = { exists = var:uma_association_year_show_subsidy }
+			set_variable = { name = uma_association_last_show_subsidy value = var:uma_association_year_show_subsidy }
+		}
 		set_variable = { name = uma_association_last_closing_balance value = var:uma_association_treasury }
 		set_variable = { name = uma_association_year_income value = 0 }
 		set_variable = { name = uma_association_year_expense value = 0 }
 		set_variable = { name = uma_association_year_race_subsidy value = 0 }
+		set_variable = { name = uma_association_year_show_subsidy value = 0 }
 		remove_variable = uma_association_dividend_pool
 		remove_variable = uma_association_dividend_each
 		remove_variable = uma_association_dividend_recipients
@@ -671,6 +703,31 @@ uma_settle_association_finances_effect = {
 			limit = { var:uma_association_dividend_policy_cooldown > 0 }
 			change_variable = { name = uma_association_dividend_policy_cooldown subtract = 1 }
 		}
+	}
+	# 催化可当场换阶段或解散，因此先关闭当年的账本。
+	if = {
+		limit = { title:d_uma_breeders_association = { var:uma_association_last_closing_balance < 0 } }
+		uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_debt }
+	}
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_last_dividend > 0
+				var:uma_association_dividend_policy = 2
+			}
+		}
+		uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_high_dividend }
+	}
+	else_if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = {
+				var:uma_association_last_dividend > 0
+				var:uma_association_dividend_policy = 1
+			}
+		}
+		uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_medium_dividend }
 	}
 }
 
@@ -695,6 +752,7 @@ uma_initialize_trainer_effect = {
 	if = {
 		limit = { NOT = { has_trait = uma_trainer } }
 		add_trait = uma_trainer
+		uma_register_association_participant_effect = yes
 		set_variable = { name = uma_teacher_route_points value = 0 }
 		set_variable = { name = uma_gold_trainer_route_points value = 0 }
 		set_variable = { name = uma_horse_lover_route_points value = 0 }

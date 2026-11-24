@@ -88,6 +88,115 @@ uma_cultural_promotion_wisdom_gain = 20
 uma_race_base_cost_g3 = 300
 uma_race_base_cost_g2 = 600
 uma_race_base_cost_g1 = 1200
+
+# 基准费用与主席选择的百分比独立。开赛时按当时阶段和实付金额补差。
+uma_association_activity_cost_factor = {
+	value = 1
+	if = {
+		limit = { uma_breeders_association_active_trigger = yes }
+		if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_phase = 1 } }
+			multiply = 0.9
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_phase = 3 } }
+			multiply = 0.7
+		}
+		else = { multiply = 0.8 }
+	}
+}
+
+uma_show_stage_cost = {
+	value = 200
+	multiply = uma_association_activity_cost_factor
+}
+
+uma_show_actual_subsidy = {
+	value = 0
+	if = {
+		limit = { uma_breeders_association_active_trigger = yes }
+		if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_show_subsidy_policy = 1 } }
+			add = uma_breeders_association_show_subsidy_partial_percent
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_show_subsidy_policy = 2 } }
+			add = uma_breeders_association_show_subsidy_full_percent
+		}
+		else_if = {
+			limit = { title:d_uma_breeders_association = { var:uma_association_show_subsidy_policy = 3 } }
+			add = uma_breeders_association_show_subsidy_extra_percent
+		}
+		divide = 100
+		multiply = uma_show_stage_cost
+		max = uma_race_available_treasury
+	}
+}
+
+uma_show_host_cost = {
+	value = uma_show_stage_cost
+	subtract = uma_show_actual_subsidy
+	min = 0
+}
+
+uma_show_unpaid_host_cost = {
+	value = uma_show_host_cost
+	subtract = scope:activity.var:uma_show_paid_cost
+	min = 0
+}
+
+uma_race_stage_cost_g3 = {
+	value = uma_race_base_cost_g3
+	multiply = uma_association_activity_cost_factor
+}
+
+uma_race_stage_cost_g2 = {
+	value = uma_race_base_cost_g2
+	multiply = uma_association_activity_cost_factor
+}
+
+uma_race_stage_cost_g1 = {
+	value = uma_race_base_cost_g1
+	multiply = uma_association_activity_cost_factor
+}
+
+uma_natural_chair_score = {
+	value = 0
+	if = { limit = { has_trait = uma_horse_girl } add = 20 }
+	if = { limit = { exists = var:uma_teacher_route_level } add = { value = var:uma_teacher_route_level multiply = 6 } }
+	if = { limit = { exists = var:uma_gold_trainer_route_level } add = { value = var:uma_gold_trainer_route_level multiply = 8 } }
+	if = { limit = { exists = var:uma_horse_lover_route_level } add = { value = var:uma_horse_lover_route_level multiply = 6 } }
+	if = { limit = { exists = var:uma_association_races_hosted } add = { value = var:uma_association_races_hosted multiply = 5 max = 60 } }
+	if = { limit = { exists = var:uma_association_contribution } add = { value = var:uma_association_contribution divide = 100 max = 100 } }
+	if = { limit = { is_landed = yes } add = { value = highest_held_title_tier multiply = 4 } }
+	add = prestige_level
+	add = piety_level
+	add = diplomacy
+	add = stewardship
+}
+
+uma_hall_of_fame_special_factor = {
+	value = 0
+	if = { limit = { exists = var:uma_race_factor_tenno_stars } min = var:uma_race_factor_tenno_stars }
+	if = { limit = { exists = var:uma_race_factor_qiji_stars } min = var:uma_race_factor_qiji_stars }
+	if = { limit = { exists = var:uma_race_factor_breeders_stars } min = var:uma_race_factor_breeders_stars }
+	if = { limit = { exists = var:uma_race_factor_constantinople_stars } min = var:uma_race_factor_constantinople_stars }
+	if = { limit = { exists = var:uma_race_factor_harun_stars } min = var:uma_race_factor_harun_stars }
+	if = { limit = { exists = var:uma_race_factor_kaiser_stars } min = var:uma_race_factor_kaiser_stars }
+	if = { limit = { exists = var:uma_race_factor_charlemagne_stars } min = var:uma_race_factor_charlemagne_stars }
+}
+
+uma_hall_of_fame_score = {
+	value = var:uma_career_g1_wins
+	multiply = 100000
+	add = { value = uma_hall_of_fame_special_factor multiply = 10000 }
+	if = { limit = { has_trait = uma_champion_horse_girl_5 } add = 5000 }
+	else_if = { limit = { has_trait = uma_champion_horse_girl_4 } add = 4000 }
+	else_if = { limit = { has_trait = uma_champion_horse_girl_3 } add = 3000 }
+	else_if = { limit = { has_trait = uma_champion_horse_girl_2 } add = 2000 }
+	else_if = { limit = { has_trait = uma_champion_horse_girl_1 } add = 1000 }
+	if = { limit = { exists = var:uma_career_best_g1_score } add = { value = var:uma_career_best_g1_score divide = 20 max = 999 } }
+}
 uma_race_target_b = 2400
 uma_race_target_a = 3000
 uma_race_target_s = 3600
@@ -194,9 +303,9 @@ uma_race_available_treasury = {
 }
 
 uma_race_host_cost_g3 = {
-	value = uma_race_base_cost_g3
+	value = uma_race_stage_cost_g3
 	subtract = {
-		value = uma_race_base_cost_g3
+		value = uma_race_stage_cost_g3
 		multiply = uma_race_subsidy_fraction
 		max = uma_race_available_treasury
 	}
@@ -210,9 +319,9 @@ uma_race_g3_unpaid_host_cost = {
 }
 
 uma_race_host_cost_g2 = {
-	value = uma_race_base_cost_g2
+	value = uma_race_stage_cost_g2
 	subtract = {
-		value = uma_race_base_cost_g2
+		value = uma_race_stage_cost_g2
 		multiply = uma_race_subsidy_fraction
 		max = uma_race_available_treasury
 	}
@@ -226,9 +335,9 @@ uma_race_g2_unpaid_host_cost = {
 }
 
 uma_race_host_cost_g1 = {
-	value = uma_race_base_cost_g1
+	value = uma_race_stage_cost_g1
 	subtract = {
-		value = uma_race_base_cost_g1
+		value = uma_race_stage_cost_g1
 		multiply = uma_race_subsidy_fraction
 		max = uma_race_available_treasury
 	}
