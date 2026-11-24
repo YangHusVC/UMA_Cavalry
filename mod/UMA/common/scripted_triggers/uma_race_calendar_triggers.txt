@@ -1,0 +1,83 @@
+﻿# UMA-092：以主办者首都为准，避免一个跨区王国同时命中多个普通赛区。
+uma_g2_region_1_trigger = {
+	capital_county = {
+		OR = {
+			target_is_de_jure_liege_or_above = title:e_spain
+			target_is_de_jure_liege_or_above = title:e_france
+			target_is_de_jure_liege_or_above = title:e_britannia
+			target_is_de_jure_liege_or_above = title:e_germany
+			target_is_de_jure_liege_or_above = title:e_hre
+			target_is_de_jure_liege_or_above = title:e_italy
+		}
+	}
+}
+
+uma_g2_region_2_trigger = {
+	capital_county = {
+		OR = {
+			target_is_de_jure_liege_or_above = title:e_byzantium
+			target_is_de_jure_liege_or_above = title:e_carpathia
+			target_is_de_jure_liege_or_above = title:e_west_slavia
+			target_is_de_jure_liege_or_above = title:e_russia
+		}
+	}
+}
+
+uma_g2_region_3_trigger = {
+	capital_county = {
+		OR = {
+			target_is_de_jure_liege_or_above = title:e_arabia
+			target_is_de_jure_liege_or_above = title:e_maghreb
+			target_is_de_jure_liege_or_above = title:e_persia
+			target_is_de_jure_liege_or_above = title:e_rajastan
+		}
+	}
+}
+
+uma_g2_region_4_trigger = {
+	capital_county = {
+		OR = {
+			target_is_de_jure_liege_or_above = title:e_japan
+			target_is_de_jure_liege_or_above = title:e_goryeo
+			target_is_de_jure_liege_or_above = title:h_china
+		}
+	}
+}
+
+uma_g2_region_5_trigger = {
+	capital_county = {
+		any_county_situation = { this = situation:the_great_steppe }
+	}
+}
+
+uma_g2_host_eligible_trigger = {
+	is_landed = yes
+	is_adult = yes
+	is_at_war = no
+	highest_held_title_tier = tier_kingdom
+}
+
+uma_g2_host_can_afford_trigger = {
+	gold >= uma_race_g2_expected_host_cost
+}
+
+uma_regional_g2_ready_trigger = {
+	uma_breeders_association_active_trigger = yes
+	has_character_flag = uma_regional_g2_accepted
+	exists = var:uma_pending_g2_region
+	uma_g2_host_eligible_trigger = yes
+	uma_g2_host_can_afford_trigger = yes
+}
+
+uma_fixed_g1_ready_trigger = {
+	uma_breeders_association_active_trigger = yes
+	has_character_flag = uma_special_race_scheduled
+	exists = var:uma_pending_special_race_id
+}
+
+uma_calendar_race_ready_trigger = {
+	OR = {
+		uma_fixed_g1_ready_trigger = yes
+		uma_regional_g2_ready_trigger = yes
+	}
+}

@@ -170,6 +170,42 @@ uma_collect_association_betting_levy_effect = {
 	}
 }
 
+# 活动创建后保存已收费用与专场身份，等待期间改变政策也能按实付金额结算。
+uma_snapshot_race_booking_effect = {
+	if = {
+		limit = { has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g1 } }
+		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g1 }
+		if = {
+			limit = { scope:host = { uma_fixed_g1_ready_trigger = yes } }
+			set_variable = { name = uma_activity_g1_id value = scope:host.var:uma_pending_special_race_id }
+			scope:host = {
+				remove_character_flag = uma_special_race_scheduled
+				remove_variable = uma_pending_special_race_id
+			}
+		}
+	}
+	else_if = {
+		limit = { has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g2 } }
+		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g2 }
+		if = {
+			limit = {
+				scope:host = {
+					has_character_flag = uma_regional_g2_accepted
+					exists = var:uma_pending_g2_region
+				}
+			}
+			set_variable = { name = uma_activity_g2_region value = scope:host.var:uma_pending_g2_region }
+			scope:host = {
+				remove_character_flag = uma_regional_g2_accepted
+				remove_variable = uma_pending_g2_region
+			}
+		}
+	}
+	else = {
+		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g3 }
+	}
+}
+
 # UMA-090/095：读取活动规划时选定的G3/G2/G1，按该赛事基础经费乘以当前政策比例。
 # 固定七项赛事只锁定G1，不再免费。若开赛前金库不足，协会支付剩余余额，缺口由主办者补足。
 uma_prepare_race_grade_and_finances_effect = {
@@ -214,11 +250,22 @@ uma_prepare_race_grade_and_finances_effect = {
 		}
 	}
 
-	# 固定G1专属因子继续由轮值ID决定；只删除免费特例，不删除七赛本身。
+	# 固定G1专属因子由活动创建时记录的轮值ID决定。
 	if = {
-		limit = { has_character_flag = uma_special_race_scheduled exists = var:uma_pending_special_race_id }
+		limit = { scope:activity = { exists = var:uma_activity_g1_id } }
 		scope:uma_racehorse = {
-			set_variable = { name = uma_race_special_id value = root.var:uma_pending_special_race_id }
+			set_variable = { name = uma_race_special_id value = scope:activity.var:uma_activity_g1_id }
+		}
+	}
+	else_if = {
+		# 活动创建回调加入前已开始筹备的旧存档。
+		limit = {
+			uma_fixed_g1_ready_trigger = yes
+			var:uma_last_race_grade = 3
+			NOT = { scope:activity = { exists = var:uma_race_paid_host_cost } }
+		}
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_special_id value = prev.var:uma_pending_special_race_id }
 		}
 		remove_character_flag = uma_special_race_scheduled
 		remove_variable = uma_pending_special_race_id
@@ -261,26 +308,31 @@ uma_prepare_race_grade_and_finances_effect = {
 		}
 	}
 
-	# 活动选项已经按政策承诺额预扣主办者自付额；这里补算金库临时不足造成的缺口或超额奖励。
-	set_variable = { name = uma_race_planned_host_cost value = var:uma_last_race_base_cost }
-	change_variable = { name = uma_race_planned_host_cost subtract = var:uma_race_promised_subsidy }
+	# 优先读取创建时的付款记录，旧存档回退到原估算方式。
 	if = {
-		limit = { var:uma_race_planned_host_cost < 0 }
-		set_variable = { name = uma_race_planned_host_cost value = 0 }
+		limit = { scope:activity = { exists = var:uma_race_paid_host_cost } }
+		set_variable = { name = uma_race_planned_host_cost value = scope:activity.var:uma_race_paid_host_cost }
+	}
+	else = {
+		set_variable = { name = uma_race_planned_host_cost value = var:uma_last_race_base_cost }
+		change_variable = { name = uma_race_planned_host_cost subtract = var:uma_race_promised_subsidy }
+		if = {
+			limit = { var:uma_race_planned_host_cost < 0 }
+			set_variable = { name = uma_race_planned_host_cost value = 0 }
+		}
 	}
 	set_variable = { name = uma_race_actual_host_net value = var:uma_last_race_base_cost }
 	change_variable = { name = uma_race_actual_host_net subtract = var:uma_last_race_subsidy }
 	set_variable = { name = uma_race_host_adjustment value = var:uma_race_actual_host_net }
 	change_variable = { name = uma_race_host_adjustment subtract = var:uma_race_planned_host_cost }
 	if = {
-		limit = { var:uma_race_host_adjustment > 0 }
+		limit = { NOT = { var:uma_race_host_adjustment = 0 } }
 		add_gold = { value = var:uma_race_host_adjustment multiply = -1 }
 	}
-	else_if = {
-		limit = { var:uma_race_host_adjustment < 0 }
-		set_variable = { name = uma_last_race_host_bonus value = var:uma_race_host_adjustment }
+	if = {
+		limit = { var:uma_race_actual_host_net < 0 }
+		set_variable = { name = uma_last_race_host_bonus value = var:uma_race_actual_host_net }
 		change_variable = { name = uma_last_race_host_bonus multiply = -1 }
-		add_gold = var:uma_last_race_host_bonus
 	}
 
 	set_variable = { name = uma_last_race_host_cost value = var:uma_race_actual_host_net }
@@ -301,6 +353,7 @@ uma_prepare_race_grade_and_finances_effect = {
 	remove_variable = uma_race_planned_host_cost
 	remove_variable = uma_race_actual_host_net
 	remove_variable = uma_race_host_adjustment
+	scope:activity = { set_variable = { name = uma_race_finances_settled value = 1 } }
 }
 
 # UMA-098：欠费训练员可随时补缴，会费完整进入协会金库并登记个人贡献。
@@ -1972,8 +2025,8 @@ uma_clear_race_entry_state_effect = {
 	remove_variable = uma_race_odds
 }
 
-# 固定G1赛历主办者若尚未进入训练员体系，则自动获得一名符合资格的G1规格赛马。
-uma_prepare_special_race_host_effect = {
+# 轮值主办者缺少在任赛马时，按本场等级安排一名成年参赛者。
+uma_prepare_calendar_race_host_effect = {
 	uma_initialize_trainer_effect = yes
 	if = {
 		limit = { NOT = { exists = court_position:uma_racehorse_court_position } }
@@ -1983,12 +2036,12 @@ uma_prepare_special_race_host_effect = {
 			save_scope_as = uma_calendar_racehorse
 		}
 		scope:uma_calendar_racehorse = {
-			uma_apply_recruit_tier_s_effect = yes
-			change_variable = { name = uma_speed add = uma_race_npc_bonus_s }
-			change_variable = { name = uma_stamina add = uma_race_npc_bonus_s }
-			change_variable = { name = uma_power add = uma_race_npc_bonus_s }
-			change_variable = { name = uma_guts add = uma_race_npc_bonus_s }
-			change_variable = { name = uma_wisdom add = uma_race_npc_bonus_s }
+		$RECRUIT$ = yes
+		change_variable = { name = uma_speed add = $BONUS$ }
+		change_variable = { name = uma_stamina add = $BONUS$ }
+		change_variable = { name = uma_power add = $BONUS$ }
+		change_variable = { name = uma_guts add = $BONUS$ }
+		change_variable = { name = uma_wisdom add = $BONUS$ }
 		}
 		court_position_grant_effect = {
 			POS = uma_racehorse
@@ -2001,8 +2054,37 @@ uma_prepare_special_race_host_effect = {
 uma_schedule_special_race_effect = {
 	set_variable = { name = uma_pending_special_race_id value = $ID$ }
 	add_character_flag = { flag = uma_special_race_scheduled years = 10 }
-	uma_prepare_special_race_host_effect = yes
 	trigger_event = { id = uma.360 }
+}
+
+# 每个窗口只抽取一名主办者。无人合格时仍推进赛历，下轮回到该赛区。
+uma_offer_next_regional_g2_effect = {
+	random_ruler = {
+		limit = {
+			uma_g2_host_eligible_trigger = yes
+			is_available = yes
+			uma_g2_host_can_afford_trigger = yes
+			NOR = {
+				has_character_flag = uma_special_race_scheduled
+				has_character_flag = uma_regional_g2_recent_selection
+			}
+			OR = {
+				AND = { global_var:uma_g2_next_region = 1 uma_g2_region_1_trigger = yes }
+				AND = { global_var:uma_g2_next_region = 2 uma_g2_region_2_trigger = yes }
+				AND = { global_var:uma_g2_next_region = 3 uma_g2_region_3_trigger = yes }
+				AND = { global_var:uma_g2_next_region = 4 uma_g2_region_4_trigger = yes }
+				AND = { global_var:uma_g2_next_region = 5 uma_g2_region_5_trigger = yes }
+			}
+		}
+		set_variable = { name = uma_pending_g2_region value = global_var:uma_g2_next_region months = 4 }
+		add_character_flag = { flag = uma_regional_g2_recent_selection years = 9 }
+		trigger_event = uma.361
+	}
+	if = {
+		limit = { global_var:uma_g2_next_region = 5 }
+		set_global_variable = { name = uma_g2_next_region value = 1 }
+	}
+	else = { change_global_variable = { name = uma_g2_next_region add = 1 } }
 }
 
 # UMA-083：每十年从保存的轮转位置向后扫描，跳过无主头衔，每期最多安排一项。

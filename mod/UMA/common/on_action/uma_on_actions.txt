@@ -524,6 +524,7 @@ uma_tracen_title_on_lost = {
 yearly_global_pulse = {
 	on_actions = {
 		uma_special_race_yearly_pulse
+		uma_regional_g2_yearly_pulse
 		uma_association_yearly_pulse
 	}
 }
@@ -615,6 +616,32 @@ uma_special_race_yearly_pulse = {
 			# 黑暗时代没有协会赛历；重建后从新十年周期和天皇赏位置重新开始。
 			remove_global_variable = uma_next_special_race_year
 			remove_global_variable = uma_special_race_rotation
+		}
+	}
+}
+
+# UMA-092：每隔两年开放一个赛区的筹备窗口，五个赛区构成十年周期。
+uma_regional_g2_yearly_pulse = {
+	effect = {
+		if = {
+			limit = { uma_breeders_association_active_trigger = yes }
+			if = {
+				limit = { NOT = { exists = global_var:uma_g2_next_offer_year } }
+				set_global_variable = { name = uma_g2_next_offer_year value = current_year }
+				set_global_variable = { name = uma_g2_next_region value = 1 }
+			}
+			if = {
+				limit = { current_year >= global_var:uma_g2_next_offer_year }
+				uma_offer_next_regional_g2_effect = yes
+				set_global_variable = {
+					name = uma_g2_next_offer_year
+					value = { value = current_year add = uma_regional_g2_interval_years }
+				}
+			}
+		}
+		else = {
+			remove_global_variable = uma_g2_next_offer_year
+			remove_global_variable = uma_g2_next_region
 		}
 	}
 }

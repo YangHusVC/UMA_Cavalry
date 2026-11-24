@@ -126,3 +126,7 @@ uma_association_elder_modifier = {
 	diplomacy = 1
 	monthly_prestige = 0.25
 }
+
+uma_association_race_sponsor = {
+	icon = prestige_positive
+}

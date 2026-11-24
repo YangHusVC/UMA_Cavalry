@@ -142,6 +142,55 @@ uma_breeders_association_show_subsidy_extra_percent = 125
 uma_breeders_association_dividend_high_percent = 20
 uma_breeders_association_dividend_medium_percent = 10
 
+uma_regional_g2_interval_years = 2
+uma_calendar_race_wait_months = {
+	value = 0
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			OR = {
+				uma_fixed_g1_ready_trigger = yes
+				AND = {
+					has_character_flag = uma_regional_g2_accepted
+					exists = var:uma_pending_g2_region
+				}
+			}
+		}
+		add = 12
+	}
+}
+
+# 这两个值用于轮值G2的邀约和开赛检查。金库不足时按余额计算。
+uma_race_g2_expected_host_cost = {
+	value = uma_race_base_cost_g2
+	if = {
+		limit = {
+			uma_breeders_association_active_trigger = yes
+			title:d_uma_breeders_association = { exists = var:uma_association_treasury }
+		}
+		subtract = {
+			value = uma_race_base_cost_g2
+			if = {
+				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 } }
+				multiply = uma_breeders_association_race_subsidy_partial_percent
+			}
+			else_if = {
+				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 2 } }
+				multiply = uma_breeders_association_race_subsidy_full_percent
+			}
+			else_if = {
+				limit = { title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 3 } }
+				multiply = uma_breeders_association_race_subsidy_extra_percent
+			}
+			else = { multiply = 0 }
+			divide = 100
+			max = title:d_uma_breeders_association.var:uma_association_treasury
+			min = 0
+		}
+	}
+	min = 0
+}
+
 # 活动选项向主办者收取“基础经费－政策承诺补贴”；协会实际支付在开赛时从独立金库扣除。
 uma_race_host_cost_g3 = {
 	value = uma_race_base_cost_g3
@@ -162,21 +211,13 @@ uma_race_host_cost_g3 = {
 }
 
 uma_race_host_cost_g2 = {
-	value = uma_race_base_cost_g2
-	if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy = 1 }
-		}
-		multiply = 0.5
-	}
-	else_if = {
-		limit = {
-			uma_breeders_association_active_trigger = yes
-			title:d_uma_breeders_association = { var:uma_association_race_subsidy_policy >= 2 }
-		}
-		multiply = 0
-	}
+	value = uma_race_g2_expected_host_cost
+}
+
+uma_race_g2_unpaid_host_cost = {
+	value = uma_race_g2_expected_host_cost
+	subtract = scope:activity.var:uma_race_paid_host_cost
+	min = 0
 }
 
 uma_race_host_cost_g1 = {

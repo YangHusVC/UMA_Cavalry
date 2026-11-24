@@ -1113,7 +1113,60 @@ uma.360 = {
 	}
 	theme = martial
 	left_portrait = root
+	immediate = {
+		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_s_effect BONUS = uma_race_npc_bonus_s }
+	}
 	option = { name = uma.360.a }
+}
+
+uma.361 = {
+	type = character_event
+	title = uma.361.title
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:uma_pending_g2_region = 1 } desc = uma.361.west }
+			triggered_desc = { trigger = { var:uma_pending_g2_region = 2 } desc = uma.361.east }
+			triggered_desc = { trigger = { var:uma_pending_g2_region = 3 } desc = uma.361.arabia }
+			triggered_desc = { trigger = { var:uma_pending_g2_region = 4 } desc = uma.361.east_asia }
+			desc = uma.361.steppe
+		}
+		desc = uma.361.desc
+	}
+	theme = martial
+	left_portrait = root
+	trigger = {
+		uma_breeders_association_active_trigger = yes
+		exists = var:uma_pending_g2_region
+	}
+	option = {
+		name = uma.361.accept
+		trigger = {
+			uma_breeders_association_active_trigger = yes
+			uma_g2_host_eligible_trigger = yes
+			is_available = yes
+			uma_g2_host_can_afford_trigger = yes
+			exists = var:uma_pending_g2_region
+			NOT = { uma_fixed_g1_ready_trigger = yes }
+		}
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0.5 uma_race_g2_expected_host_cost > 0 has_trait = greedy }
+			modifier = { factor = 1.5 has_trait = generous }
+			modifier = { factor = 1.25 has_trait = ambitious }
+		}
+		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_a_effect BONUS = uma_race_npc_bonus_a }
+		add_character_flag = { flag = uma_regional_g2_accepted months = 4 }
+	}
+	option = {
+		name = uma.361.decline
+		ai_chance = {
+			base = 0
+			modifier = { add = 25 uma_race_g2_expected_host_cost > 0 }
+			modifier = { add = 35 uma_race_g2_expected_host_cost >= 300 }
+			modifier = { add = 30 uma_race_g2_expected_host_cost >= 600 }
+		}
+		remove_variable = uma_pending_g2_region
+	}
 }
 
 uma.353 = {

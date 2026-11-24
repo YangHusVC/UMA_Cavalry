@@ -16,11 +16,12 @@ uma_ai_trainer_recruitment_enabled_trigger = {
 	}
 }
 
-# UMA-085：先统一已存在的马娘与训练员资格；赛事赞助人将在UMA-094定义正式身份时加入。
+# UMA-085：马娘、训练员和已办完协会赛事的赞助人均属于协会参与者。
 uma_breeders_association_participant_trigger = {
 	OR = {
 		has_trait = uma_horse_girl
 		has_trait = uma_trainer
+		has_character_modifier = uma_association_race_sponsor
 	}
 }
 
