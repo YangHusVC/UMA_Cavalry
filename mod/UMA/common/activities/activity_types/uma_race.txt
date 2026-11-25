@@ -47,12 +47,20 @@
 			scope:host = {
 				uma_g2_host_eligible_trigger = yes
 				gold >= uma_race_g2_unpaid_host_cost
+				trigger_if = {
+					limit = { scope:activity.var:uma_activity_g2_region <= 5 }
+					uma_g2_matches_region_trigger = { REGION = scope:activity.var:uma_activity_g2_region }
+				}
 			}
 		}
 		trigger_if = {
 			limit = { exists = var:uma_activity_g1_id NOT = { exists = var:uma_race_finances_settled } }
 			uma_breeders_association_active_trigger = yes
-			scope:host = { gold >= uma_race_g1_unpaid_host_cost }
+			scope:host = {
+				uma_calendar_host_basic_eligibility_trigger = yes
+				uma_fixed_g1_office_matches_trigger = { RACE_ID = scope:activity.var:uma_activity_g1_id }
+				gold >= uma_race_g1_unpaid_host_cost
+			}
 		}
 		trigger_if = {
 			limit = { exists = var:uma_activity_g3_approved NOT = { exists = var:uma_race_finances_settled } }
@@ -73,6 +81,7 @@
 
 	province_filter = capital
 	ai_province_filter = capital
+	ai_will_select_province = 100
 	max_province_icons = 1
 	allow_zero_guest_invites = yes
 	open_invite = yes
@@ -206,6 +215,9 @@
 	special_guests = {
 		uma_racehorse = {
 			is_required = yes
+			select_character = {
+				court_position:uma_racehorse_court_position ?= { save_scope_as = character }
+			}
 			can_pick = {
 				employer = scope:host
 				is_alive = yes

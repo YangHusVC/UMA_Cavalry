@@ -151,8 +151,21 @@ on_death = {
 		uma_tracen_student_on_death
 		uma_tracen_patron_on_death
 		uma_association_president_on_death
+		uma_calendar_host_on_death
 		uma_association_elder_on_death
 		uma_hall_of_fame_on_death
+	}
+}
+
+uma_calendar_host_on_death = {
+	effect = {
+		if = {
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				exists = var:uma_calendar_offer_serial
+			}
+			uma_expire_calendar_race_offer_effect = yes
+		}
 	}
 }
 
@@ -175,46 +188,7 @@ uma_association_president_on_death = {
 	effect = {
 		if = {
 			limit = { has_title = title:d_uma_breeders_association }
-			title:d_uma_breeders_association = {
-				if = {
-					limit = {
-						any_in_list = {
-							variable = uma_association_elders
-							is_alive = yes
-							is_adult = yes
-							is_imprisoned = no
-						}
-					}
-					random_in_list = {
-						variable = uma_association_elders
-						limit = {
-							is_alive = yes
-							is_adult = yes
-							is_imprisoned = no
-						}
-						weight = {
-							base = 10
-							modifier = {
-								add = 100
-								house ?= title:d_uma_breeders_association.var:uma_association_founder_house
-							}
-							modifier = { add = 40 var:uma_gold_trainer_route_level >= 5 }
-							modifier = { add = 30 var:uma_teacher_route_level >= 5 }
-							modifier = { add = 30 var:uma_horse_lover_route_level >= 5 }
-							modifier = { add = 20 has_trait = uma_horse_girl }
-							modifier = { add = 15 prestige_level >= high_prestige_level }
-							modifier = { add = 10 piety_level >= high_piety_level }
-							modifier = { add = 10 diplomacy >= 15 }
-							modifier = { add = 10 stewardship >= 15 }
-							modifier = {
-								exists = var:uma_association_races_hosted
-								add = { value = var:uma_association_races_hosted multiply = 5 max = 40 }
-							}
-						}
-						save_scope_as = uma_association_successor
-					}
-				}
-			}
+			title:d_uma_breeders_association = { uma_elect_association_successor_effect = yes }
 			if = {
 				limit = { NOT = { exists = scope:uma_association_successor } }
 				create_character = {
@@ -237,6 +211,12 @@ uma_association_president_on_death = {
 				}
 			}
 			resolve_title_and_vassal_change = scope:uma_association_succession_change
+			scope:uma_association_successor = {
+				if = {
+					limit = { is_ai = no exists = scope:uma_successor_votes }
+					trigger_event = uma.484
+				}
+			}
 		}
 	}
 }
@@ -574,7 +554,7 @@ uma_association_show_yearly_pulse = {
 						uma_breeders_association_participant_trigger = yes
 						uma_show_host_available_trigger = yes
 					}
-					add_character_flag = { flag = uma_association_show_invited years = 1 }
+					uma_invite_association_show_host_effect = yes
 				}
 			}
 		}
@@ -584,7 +564,7 @@ uma_association_show_yearly_pulse = {
 				random_in_list = {
 					variable = uma_association_elders
 					limit = { is_ai = yes uma_show_host_available_trigger = yes }
-					add_character_flag = { flag = uma_association_show_invited years = 1 }
+					uma_invite_association_show_host_effect = yes
 				}
 			}
 		}
@@ -650,7 +630,10 @@ uma_association_yearly_pulse = {
 		if = {
 			limit = { uma_breeders_association_active_trigger = yes }
 			title:d_uma_breeders_association = {
-				holder = { uma_settle_association_finances_effect = yes }
+				holder = {
+					uma_run_association_officer_ai_effect = yes
+					uma_settle_association_finances_effect = yes
+				}
 			}
 			uma_fill_hall_of_fame_effect = yes
 		}

@@ -5,3 +5,6 @@ catalyst_uma_association_high_dividend = {}
 catalyst_uma_association_medium_dividend = {}
 catalyst_uma_association_debt = {}
 catalyst_uma_association_default = {}
+catalyst_uma_association_corruption = {}
+catalyst_uma_chair_cooperation = {}
+catalyst_uma_chair_rivalry = {}

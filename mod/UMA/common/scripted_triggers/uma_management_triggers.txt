@@ -33,6 +33,62 @@ uma_breeders_association_active_trigger = {
 	}
 }
 
+uma_association_can_embezzle_trigger = {
+	uma_association_officer_trigger = yes
+	is_available_adult = yes
+	title:d_uma_breeders_association = {
+		var:uma_association_treasury >= uma_association_min_embezzlement_treasury
+		NOT = { exists = var:uma_embezzlement_cooldown }
+	}
+}
+
+uma_association_ai_embezzler_trigger = {
+	uma_association_can_embezzle_trigger = yes
+	OR = { has_trait = greedy has_trait = deceitful }
+	NOR = { has_trait = just has_trait = honest }
+}
+
+uma_association_can_set_direction_trigger = {
+	uma_breeders_association_active_trigger = yes
+	has_title = title:d_uma_breeders_association
+	is_available_adult = yes
+	title:d_uma_breeders_association = { NOT = { exists = var:uma_chair_direction_cooldown } }
+}
+
+uma_association_can_run_for_chair_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_incapable = no
+	is_imprisoned = no
+	has_character_flag = uma_association_elder
+}
+
+uma_tracen_cooperation_offer_valid_trigger = {
+	scope:actor = {
+		is_alive = yes
+		is_adult = yes
+		is_landed = yes
+		gold >= uma_tracen_cooperation_fee
+		NOT = { has_character_modifier = uma_tracen_cooperation_modifier }
+	}
+	scope:recipient = {
+		is_alive = yes
+		has_character_flag = uma_tracen_headmaster
+		has_government = uma_tracen_academy_government
+	}
+	scope:actor != scope:recipient
+	scope:actor.top_liege = scope:recipient.top_liege
+	global_var:uma_tracen_academy_title ?= {
+		holder = scope:recipient
+		NOT = { var:uma_tracen_main_patron = scope:actor }
+		NOT = { is_target_in_variable_list = { name = uma_tracen_cooperators target = scope:actor } }
+		OR = {
+			NOT = { has_variable_list = uma_tracen_cooperators }
+			variable_list_size = { name = uma_tracen_cooperators value < uma_tracen_cooperation_slot_limit }
+		}
+	}
+}
+
 # UMA-100：协会始终最多保留七个独立于主席的终身元老席位。
 uma_breeders_association_has_elder_vacancy_trigger = {
 	uma_breeders_association_active_trigger = yes

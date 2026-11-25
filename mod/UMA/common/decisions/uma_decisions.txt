@@ -269,7 +269,7 @@ uma_write_training_book_decision = {
 		}
 	}
 	effect = {
-		add_gold = { value = 100 multiply = -1 }
+		remove_short_term_gold = 100
 		add_character_flag = uma_authored_training_book
 		if = {
 			limit = {
@@ -402,7 +402,7 @@ uma_recruit_mounted_archer_runners_decision = {
 		}
 	}
 	effect = {
-		add_gold = { value = uma_special_archer_recruit_cost multiply = -1 }
+		remove_long_term_gold = uma_special_archer_recruit_cost
 		create_maa_regiment = {
 			type = uma_mounted_archer_runners
 			check_can_recruit = no
@@ -439,7 +439,7 @@ uma_recruit_paladin_runners_decision = {
 		}
 	}
 	effect = {
-		add_gold = { value = uma_special_paladin_recruit_cost multiply = -1 }
+		remove_long_term_gold = uma_special_paladin_recruit_cost
 		create_maa_regiment = {
 			type = uma_paladin_runners
 			check_can_recruit = no
@@ -476,7 +476,7 @@ uma_recruit_gunpowder_chariot_runners_decision = {
 		}
 	}
 	effect = {
-		add_gold = { value = uma_special_gunpowder_recruit_cost multiply = -1 }
+		remove_long_term_gold = uma_special_gunpowder_recruit_cost
 		create_maa_regiment = {
 			type = uma_gunpowder_chariot_runners
 			check_can_recruit = no
@@ -507,7 +507,7 @@ uma_empire_recruit_light_runners_decision = {
 		NOT = { has_character_flag = uma_empire_light_runner_recruit_cooldown }
 	}
 	effect = {
-		add_gold = { value = uma_empire_light_runner_recruit_cost multiply = -1 }
+		remove_long_term_gold = uma_empire_light_runner_recruit_cost
 		create_maa_regiment = {
 			type = uma_light_runners
 			check_can_recruit = no
@@ -549,7 +549,7 @@ uma_empire_recruit_heavy_runners_decision = {
 		}
 	}
 	effect = {
-		add_gold = { value = uma_empire_heavy_runner_recruit_cost multiply = -1 }
+		remove_long_term_gold = uma_empire_heavy_runner_recruit_cost
 		create_maa_regiment = {
 			type = uma_heavy_runners
 			check_can_recruit = no

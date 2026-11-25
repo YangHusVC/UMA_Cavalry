@@ -1,0 +1,151 @@
+﻿# UMA-094/096：同一角色同一时间只持有一份轮值邀请。编号用于拒绝过期窗口和延迟事件。
+uma_open_calendar_race_offer_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:uma_calendar_offer_serial } }
+		set_global_variable = { name = uma_calendar_offer_serial value = 0 }
+	}
+	change_global_variable = { name = uma_calendar_offer_serial add = 1 }
+	set_variable = { name = uma_calendar_offer_serial value = global_var:uma_calendar_offer_serial }
+	save_scope_value_as = { name = uma_calendar_offer_token value = var:uma_calendar_offer_serial }
+	title:d_uma_breeders_association = {
+		add_to_variable_list = { name = uma_calendar_offer_hosts target = prev }
+	}
+	trigger_event = { id = uma.365 months = 4 }
+	uma_present_calendar_race_offer_effect = yes
+}
+
+uma_present_calendar_race_offer_effect = {
+	save_scope_value_as = { name = uma_calendar_offer_token value = var:uma_calendar_offer_serial }
+	if = {
+		limit = { exists = var:uma_pending_special_race_id }
+		trigger_event = uma.360
+	}
+	else = { trigger_event = uma.361 }
+}
+
+uma_accept_calendar_race_offer_effect = {
+	set_variable = { name = uma_calendar_training_reserve value = uma_calendar_host_self_cost }
+	if = {
+		limit = { exists = var:uma_pending_special_race_id }
+		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_s_effect BONUS = uma_race_npc_bonus_s }
+		add_character_flag = uma_special_race_scheduled
+	}
+	else = {
+		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_a_effect BONUS = uma_race_npc_bonus_a }
+		add_character_flag = uma_regional_g2_accepted
+	}
+	remove_variable = uma_calendar_training_reserve
+	if = {
+		limit = { is_ai = yes }
+		trigger_event = { id = uma.366 days = 2 }
+		trigger_event = { id = uma.366 months = 1 }
+	}
+}
+
+uma_decline_calendar_race_offer_effect = {
+	add_character_flag = uma_calendar_offer_declined
+	save_scope_as = uma_declining_race_host
+	title:d_uma_breeders_association.holder ?= {
+		if = {
+			limit = { is_ai = no NOT = { this = scope:uma_declining_race_host } }
+			send_interface_toast = {
+				title = uma_calendar_host_declined_toast
+				left_icon = scope:uma_declining_race_host
+			}
+		}
+	}
+}
+
+uma_clear_calendar_race_offer_effect = {
+	if = {
+		limit = { exists = var:uma_calendar_offer_serial }
+		title:d_uma_breeders_association = {
+			remove_list_variable = { name = uma_calendar_offer_hosts target = prev }
+		}
+	}
+	remove_variable = uma_calendar_offer_serial
+	remove_variable = uma_pending_special_race_id
+	remove_variable = uma_pending_g2_region
+	remove_variable = uma_g2_standby_used
+	remove_variable = uma_calendar_offer_go_between
+	remove_character_flag = uma_special_race_scheduled
+	remove_character_flag = uma_regional_g2_accepted
+	remove_character_flag = uma_calendar_offer_declined
+}
+
+# 区域赛仅在筹备尚未提交时启用一次替补。其它晚期取消直接记失约。
+uma_expire_calendar_race_offer_effect = {
+	save_scope_value_as = { name = uma_before_standby_serial value = global_var:uma_calendar_offer_serial }
+	if = {
+		limit = { exists = var:uma_pending_g2_region var:uma_pending_g2_region <= 5 NOT = { exists = var:uma_g2_standby_used } }
+		uma_pick_regional_g2_host_effect = { REGION = var:uma_pending_g2_region STANDBY = yes }
+	}
+	uma_clear_calendar_race_offer_effect = yes
+	if = {
+		limit = { global_var:uma_calendar_offer_serial = scope:uma_before_standby_serial }
+		uma_record_association_host_default_effect = yes
+	}
+}
+
+uma_pick_regional_g2_host_effect = {
+	save_scope_value_as = { name = uma_offered_g2_region value = $REGION$ }
+	random_ruler = {
+		limit = {
+			uma_g2_host_open_for_offer_trigger = yes
+			NOT = { has_character_flag = uma_regional_g2_recent_selection }
+			uma_g2_matches_region_trigger = { REGION = scope:uma_offered_g2_region }
+		}
+		remove_variable = uma_pending_special_race_id
+		set_variable = { name = uma_pending_g2_region value = scope:uma_offered_g2_region }
+		add_character_flag = { flag = uma_regional_g2_recent_selection years = 9 }
+		if = {
+			limit = { always = $STANDBY$ }
+			set_variable = { name = uma_g2_standby_used value = 1 }
+		}
+		uma_open_calendar_race_offer_effect = yes
+	}
+}
+
+# 调用作用域为活动，用于完赛时给劝办者计入选举履历。
+uma_snapshot_calendar_intervention_effect = {
+	if = {
+		limit = { scope:host = { exists = var:uma_calendar_offer_go_between } }
+		set_variable = { name = uma_activity_race_broker value = scope:host.var:uma_calendar_offer_go_between }
+	}
+}
+
+# scope:actor 是会长或元老，scope:recipient 是当前拒绝邀请的主办者。
+uma_intervene_calendar_race_offer_effect = {
+	scope:recipient = {
+		set_variable = { name = uma_calendar_offer_go_between value = scope:actor }
+		remove_character_flag = uma_calendar_offer_declined
+		uma_present_calendar_race_offer_effect = yes
+	}
+	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_corruption }
+}
+
+uma_pay_calendar_host_bribe_effect = {
+	if = {
+		limit = {
+			scope:actor != scope:recipient
+			scope:actor = { uma_association_officer_trigger = yes gold >= scope:recipient.uma_calendar_host_bribe }
+			scope:recipient = { uma_calendar_host_can_be_bribed_trigger = yes }
+		}
+		scope:actor = {
+			pay_short_term_gold = { target = scope:recipient gold = scope:recipient.uma_calendar_host_bribe }
+		}
+		uma_intervene_calendar_race_offer_effect = yes
+	}
+}
+
+uma_pressure_calendar_host_effect = {
+	if = {
+		limit = {
+			scope:actor != scope:recipient
+			scope:actor = { uma_association_officer_trigger = yes has_usable_hook = scope:recipient }
+			scope:recipient = { uma_calendar_host_can_be_pressured_trigger = yes }
+		}
+		scope:actor = { use_hook = scope:recipient }
+		uma_intervene_calendar_race_offer_effect = yes
+	}
+}

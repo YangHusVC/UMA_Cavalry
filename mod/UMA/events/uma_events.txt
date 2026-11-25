@@ -11,7 +11,7 @@ uma.100 = {
 		name = uma.100.c
 		ai_chance = { base = 100 }
 		trigger = { gold >= uma_recruit_cost_c }
-		add_gold = { value = uma_recruit_cost_c multiply = -1 }
+		remove_short_term_gold = uma_recruit_cost_c
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
 		hidden_effect = {
 			create_character = {
@@ -28,7 +28,7 @@ uma.100 = {
 		name = uma.100.b
 		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_b }
-		add_gold = { value = uma_recruit_cost_b multiply = -1 }
+		remove_short_term_gold = uma_recruit_cost_b
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
 		hidden_effect = {
 			create_character = {
@@ -45,7 +45,7 @@ uma.100 = {
 		name = uma.100.a
 		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_a }
-		add_gold = { value = uma_recruit_cost_a multiply = -1 }
+		remove_short_term_gold = uma_recruit_cost_a
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
 		hidden_effect = {
 			create_character = {
@@ -62,7 +62,7 @@ uma.100 = {
 		name = uma.100.s
 		ai_chance = { base = 0 }
 		trigger = { gold >= uma_recruit_cost_s }
-		add_gold = { value = uma_recruit_cost_s multiply = -1 }
+		remove_short_term_gold = uma_recruit_cost_s
 		add_character_flag = { flag = uma_seek_horse_girl_cooldown years = 3 }
 		hidden_effect = {
 			random_list = {
@@ -445,12 +445,11 @@ uma.207 = {
 			scope:uma_breeding_second = { is_alive = yes is_adult = yes }
 		}
 		ai_chance = { base = 75 }
-		add_gold = scope:uma_market_requester.var:uma_cross_court_breeding_price
 		scope:uma_breeding_second = {
 			add_character_flag = { flag = uma_cross_court_breeding_cooldown years = uma_cross_court_breeding_cooldown_years }
 		}
 		scope:uma_market_requester = {
-			add_gold = { value = var:uma_cross_court_breeding_price multiply = -1 }
+			pay_short_term_gold = { target = root gold = var:uma_cross_court_breeding_price }
 			add_character_flag = { flag = uma_cross_court_breeding_cooldown years = uma_cross_court_breeding_cooldown_years }
 			trigger_event = { id = uma.205 }
 			remove_variable = uma_cross_court_breeding_price
@@ -815,7 +814,7 @@ uma.310 = {
 	option = {
 		name = uma.310.guidance
 		trigger = { gold >= 100 }
-		add_gold = { value = 100 multiply = -1 }
+		remove_short_term_gold = 100
 		scope:uma_early_heart_trainee = {
 			set_variable = { name = uma_heart value = 60 }
 			change_variable = { name = uma_motivation subtract = 10 }
@@ -1110,13 +1109,29 @@ uma.360 = {
 			triggered_desc = { trigger = { var:uma_pending_special_race_id = 6 } desc = uma.360.desc.kaiser }
 			triggered_desc = { trigger = { var:uma_pending_special_race_id = 7 } desc = uma.360.desc.charlemagne }
 		}
+		desc = uma.360.desc.terms
+		desc = uma_calendar_host_quote_desc
 	}
 	theme = martial
 	left_portrait = root
-	immediate = {
-		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_s_effect BONUS = uma_race_npc_bonus_s }
+	trigger = { uma_calendar_offer_event_current_trigger = yes }
+	option = {
+		name = uma.360.a
+		trigger = { uma_calendar_offer_can_accept_trigger = yes }
+		ai_chance = { base = 0 modifier = { add = uma_calendar_host_willingness } }
+		uma_accept_calendar_race_offer_effect = yes
 	}
-	option = { name = uma.360.a }
+	option = {
+		name = uma.361.decline
+		ai_chance = { base = 0 modifier = { add = uma_calendar_host_unwillingness } }
+		if = {
+			limit = {
+				uma_calendar_offer_event_current_trigger = yes
+				NOR = { has_character_flag = uma_special_race_scheduled has_character_flag = uma_calendar_offer_declined }
+			}
+			uma_decline_calendar_race_offer_effect = yes
+		}
+	}
 }
 
 uma.361 = {
@@ -1132,42 +1147,47 @@ uma.361 = {
 			desc = uma.361.steppe
 		}
 		desc = uma.361.desc
+		desc = uma_calendar_host_quote_desc
 	}
 	theme = martial
 	left_portrait = root
-	trigger = {
-		uma_breeders_association_active_trigger = yes
-		exists = var:uma_pending_g2_region
-	}
+	trigger = { uma_calendar_offer_event_current_trigger = yes }
 	option = {
 		name = uma.361.accept
-		trigger = {
-			uma_breeders_association_active_trigger = yes
-			uma_g2_host_eligible_trigger = yes
-			is_available = yes
-			uma_g2_host_can_afford_trigger = yes
-			exists = var:uma_pending_g2_region
-			NOT = { uma_fixed_g1_ready_trigger = yes }
-		}
-		ai_chance = {
-			base = 100
-			modifier = { factor = 0.5 uma_race_host_cost_g2 > 0 has_trait = greedy }
-			modifier = { factor = 1.5 has_trait = generous }
-			modifier = { factor = 1.25 has_trait = ambitious }
-		}
-		uma_prepare_calendar_race_host_effect = { RECRUIT = uma_apply_recruit_tier_a_effect BONUS = uma_race_npc_bonus_a }
-		add_character_flag = { flag = uma_regional_g2_accepted months = 4 }
+		trigger = { uma_calendar_offer_can_accept_trigger = yes }
+		ai_chance = { base = 0 modifier = { add = uma_calendar_host_willingness } }
+		uma_accept_calendar_race_offer_effect = yes
 	}
 	option = {
 		name = uma.361.decline
-		ai_chance = {
-			base = 0
-			modifier = { add = 25 uma_race_host_cost_g2 > 0 }
-			modifier = { add = 35 uma_race_host_cost_g2 >= 300 }
-			modifier = { add = 30 uma_race_host_cost_g2 >= 600 }
+		ai_chance = { base = 0 modifier = { add = uma_calendar_host_unwillingness } }
+		if = {
+			limit = {
+				uma_calendar_offer_event_current_trigger = yes
+				NOR = { has_character_flag = uma_regional_g2_accepted has_character_flag = uma_calendar_offer_declined }
+			}
+			uma_decline_calendar_race_offer_effect = yes
 		}
-		remove_variable = uma_pending_g2_region
 	}
+}
+
+uma.365 = {
+	type = character_event
+	hidden = yes
+	trigger = { uma_calendar_offer_event_current_trigger = yes }
+	immediate = { uma_expire_calendar_race_offer_effect = yes }
+}
+
+uma.366 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		is_available = yes
+		uma_calendar_offer_event_current_trigger = yes
+		uma_calendar_race_ready_trigger = yes
+	}
+	immediate = { ai_attempt_to_host_activity = activity_uma_race }
 }
 
 uma.362 = {
@@ -1187,6 +1207,10 @@ uma.362 = {
 			remove_character_flag = uma_g3_request_pending
 			add_character_flag = { flag = uma_g3_host_approved years = 1 }
 			if = { limit = { is_ai = no } trigger_event = uma.363 }
+			else_if = {
+				limit = { is_available = yes uma_g3_host_approved_trigger = yes }
+				ai_attempt_to_host_activity = activity_uma_race
+			}
 		}
 	}
 	option = {
@@ -2194,6 +2218,7 @@ uma.472 = {
 			desc = uma.472.phase.balance
 		}
 		triggered_desc = { trigger = { exists = scope:uma_hall_of_fame_holder } desc = uma.472.hall_of_fame }
+		triggered_desc = { trigger = { uma_breeders_association_active_trigger = yes } desc = uma.472.desc.governance }
 	}
 	theme = realm
 	left_portrait = root
@@ -2203,7 +2228,8 @@ uma.472 = {
 			uma_ensure_association_finance_variables_effect = yes
 			title:d_uma_breeders_association = {
 				holder = { save_scope_as = uma_association_president }
-			var:uma_association_hall_of_fame ?= { save_scope_as = uma_hall_of_fame_holder }
+				var:uma_association_hall_of_fame ?= { save_scope_as = uma_hall_of_fame_holder }
+				save_scope_as = uma_association_overview_title
 				if = {
 					limit = { exists = var:uma_association_treasury }
 					root = {
@@ -2247,6 +2273,11 @@ uma.472 = {
 			title:d_uma_breeders_association = { holder = root }
 		}
 		trigger_event = uma.474
+	}
+	option = {
+		name = uma.472.governance
+		trigger = { uma_association_officer_trigger = yes }
+		trigger_event = uma.483
 	}
 	option = {
 		name = uma.472.back
@@ -2533,4 +2564,65 @@ uma.478 = {
 	theme = stewardship
 	left_portrait = root
 	option = { name = uma.478.back trigger_event = uma.474 }
+}
+
+uma.483 = {
+	type = character_event
+	title = uma.483.title
+	desc = {
+		desc = uma.483.desc
+		triggered_desc = { trigger = { exists = scope:uma_officer_view_host } desc = uma.483.desc.host }
+		triggered_desc = { trigger = { exists = scope:uma_officer_chair_nominee } desc = uma.483.desc.nominee }
+	}
+	theme = stewardship
+	left_portrait = root
+	right_portrait = scope:uma_officer_view_host
+	trigger = { uma_association_officer_trigger = yes }
+	immediate = {
+		var:uma_chair_ballot ?= { save_scope_as = uma_officer_chair_nominee }
+		title:d_uma_breeders_association = {
+			ordered_in_list = {
+				variable = uma_calendar_offer_hosts
+				limit = { uma_calendar_intervention_target_trigger = yes }
+				order_by = var:uma_calendar_offer_serial
+				max = 1
+				save_scope_as = uma_officer_view_host
+			}
+		}
+	}
+	option = {
+		name = uma.483.outreach
+		trigger = { uma_association_can_set_direction_trigger = yes }
+		uma_apply_chair_direction_effect = { CATALYST = catalyst_uma_chair_cooperation }
+		trigger_event = uma.472
+	}
+	option = {
+		name = uma.483.rivalry
+		trigger = { uma_association_can_set_direction_trigger = yes }
+		uma_apply_chair_direction_effect = { CATALYST = catalyst_uma_chair_rivalry }
+		trigger_event = uma.472
+	}
+	option = {
+		name = uma.483.embezzle
+		trigger = { uma_association_can_embezzle_trigger = yes }
+		uma_embezzle_association_funds_effect = yes
+	}
+	option = {
+		name = uma.483.withdraw_endorsement
+		trigger = { exists = var:uma_chair_ballot }
+		remove_variable = uma_chair_ballot
+		remove_variable = uma_chair_ballot_generation
+		trigger_event = uma.472
+	}
+	option = { name = uma.483.back trigger_event = uma.472 }
+}
+
+uma.484 = {
+	type = character_event
+	title = uma.484.title
+	desc = uma.484.desc
+	theme = realm
+	left_portrait = root
+	option = { name = uma.470.association trigger_event = uma.472 }
+	option = { name = uma.484.close }
 }

@@ -175,6 +175,48 @@ uma_natural_chair_score = {
 	add = stewardship
 }
 
+uma_association_chair_profile = {
+	value = uma_natural_chair_score
+	if = {
+		limit = { house ?= title:d_uma_breeders_association.var:uma_association_founder_house }
+		add = 100
+	}
+	if = {
+		limit = { exists = var:uma_association_races_brokered }
+		add = { value = var:uma_association_races_brokered multiply = 12 max = 60 }
+	}
+	if = {
+		limit = { has_trait = uma_horse_girl }
+		if = { limit = { exists = var:uma_career_g1_wins } add = { value = var:uma_career_g1_wins multiply = 12 max = 60 } }
+		if = { limit = { exists = var:uma_speed } add = { value = var:uma_speed divide = 150 max = 10 } }
+		if = { limit = { exists = var:uma_stamina } add = { value = var:uma_stamina divide = 150 max = 10 } }
+		if = { limit = { exists = var:uma_power } add = { value = var:uma_power divide = 150 max = 10 } }
+		if = { limit = { exists = var:uma_guts } add = { value = var:uma_guts divide = 150 max = 10 } }
+		if = { limit = { exists = var:uma_wisdom } add = { value = var:uma_wisdom divide = 150 max = 10 } }
+	}
+}
+
+uma_association_chair_preference = {
+	value = uma_association_chair_profile
+	if = {
+		limit = { scope:uma_chair_elector = { opinion = { target = prev value >= 50 } } }
+		add = 30
+	}
+	if = {
+		limit = { scope:uma_chair_elector = { opinion = { target = prev value <= -35 } } }
+		subtract = 35
+	}
+	if = {
+		limit = { house ?= scope:uma_chair_elector.house }
+		add = 25
+	}
+}
+
+uma_association_chair_total_score = {
+	value = uma_association_chair_profile
+	add = { value = var:uma_chair_ballots_received multiply = 20 }
+}
+
 uma_hall_of_fame_special_factor = {
 	value = 0
 	if = { limit = { exists = var:uma_race_factor_tenno_stars } min = var:uma_race_factor_tenno_stars }
@@ -252,8 +294,81 @@ uma_breeders_association_show_subsidy_full_percent = 100
 uma_breeders_association_show_subsidy_extra_percent = 125
 uma_breeders_association_dividend_high_percent = 20
 uma_breeders_association_dividend_medium_percent = 10
+uma_association_min_embezzlement_treasury = 250
+uma_association_embezzlement_amount = {
+	value = title:d_uma_breeders_association.var:uma_association_treasury
+	multiply = 0.10
+	max = 300
+	round = yes
+}
+
+uma_association_embezzlement_detection = {
+	value = 35
+	subtract = intrigue
+	if = { limit = { has_trait = deceitful } subtract = 5 }
+	if = { limit = { has_trait = greedy } add = 10 }
+	if = { limit = { has_title = title:d_uma_breeders_association } add = 10 }
+	min = 10
+	max = 70
+}
 
 uma_regional_g2_interval_years = 2
+uma_calendar_host_self_cost = {
+	value = uma_race_host_cost_g2
+	if = {
+		limit = { exists = var:uma_pending_special_race_id }
+		value = uma_race_host_cost_g1
+	}
+}
+
+uma_calendar_race_base_budget = {
+	value = uma_race_stage_cost_g2
+	if = {
+		limit = { exists = var:uma_pending_special_race_id }
+		value = uma_race_stage_cost_g1
+	}
+}
+
+uma_calendar_host_yearly_income = {
+	value = monthly_character_income
+	multiply = 12
+	min = 1
+}
+
+uma_calendar_host_willingness = {
+	value = 100
+	if = {
+		limit = { uma_calendar_host_self_cost > 0 }
+		subtract = { value = uma_calendar_host_self_cost divide = uma_calendar_race_base_budget multiply = 40 }
+		subtract = { value = uma_calendar_host_self_cost divide = uma_calendar_host_yearly_income multiply = 20 max = 50 }
+		if = { limit = { has_trait = greedy } subtract = 20 }
+		if = { limit = { has_trait = generous } add = 15 }
+		if = { limit = { has_trait = brave } add = 10 }
+		if = { limit = { has_trait = craven } subtract = 10 }
+		if = { limit = { has_trait = ambitious } add = 10 }
+		if = { limit = { has_trait = honest } add = 8 }
+		if = { limit = { uma_breeders_association_participant_trigger = yes } add = 12 }
+		if = {
+			limit = { opinion = { target = title:d_uma_breeders_association.holder value >= 50 } }
+			add = 10
+		}
+	}
+	if = { limit = { exists = var:uma_calendar_offer_go_between } add = 55 }
+	min = 5
+	max = 100
+}
+
+uma_calendar_host_unwillingness = {
+	value = 100
+	subtract = uma_calendar_host_willingness
+}
+
+uma_calendar_host_bribe = {
+	value = uma_calendar_race_base_budget
+	multiply = 0.25
+	round = yes
+}
+
 uma_calendar_race_wait_months = {
 	value = 0
 	if = {
@@ -261,10 +376,7 @@ uma_calendar_race_wait_months = {
 			uma_breeders_association_active_trigger = yes
 			OR = {
 				uma_fixed_g1_ready_trigger = yes
-				AND = {
-					has_character_flag = uma_regional_g2_accepted
-					exists = var:uma_pending_g2_region
-				}
+				uma_regional_g2_ready_trigger = yes
 			}
 		}
 		add = 12

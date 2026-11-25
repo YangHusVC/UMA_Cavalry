@@ -13,7 +13,10 @@ uma_pool_tracen_headmaster_succession = {
 		# 创始育马家族只获得强优先权，不是绝对世袭权。
 		modifier = {
 			add = 10000
-			house ?= scope:base.primary_title.var:uma_tracen_founder_house
+			global_var:uma_tracen_academy_title ?= {
+				exists = var:uma_tracen_founder_house
+			}
+			house ?= global_var:uma_tracen_academy_title.var:uma_tracen_founder_house
 		}
 		modifier = {
 			add = 2000

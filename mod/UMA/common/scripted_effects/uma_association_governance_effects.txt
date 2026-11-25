@@ -1,0 +1,130 @@
+﻿# UMA-101：贪污与政策支出共用协会独立金库和年度账本；可见丑闻只在查实后公开。
+uma_embezzle_association_funds_effect = {
+	if = {
+		limit = { uma_association_can_embezzle_trigger = yes }
+		save_scope_value_as = { name = uma_embezzled_gold value = uma_association_embezzlement_amount }
+		add_gold = scope:uma_embezzled_gold
+		uma_ensure_association_finance_variables_effect = yes
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_embezzlement_cooldown value = 1 years = 5 }
+			change_variable = { name = uma_association_treasury subtract = scope:uma_embezzled_gold }
+			change_variable = { name = uma_association_year_expense add = scope:uma_embezzled_gold }
+			change_variable = { name = uma_association_year_embezzlement add = scope:uma_embezzled_gold }
+		}
+		random = {
+			chance = { value = uma_association_embezzlement_detection }
+			uma_expose_association_embezzlement_effect = yes
+		}
+		uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_corruption }
+	}
+}
+
+uma_expose_association_embezzlement_effect = {
+	add_character_modifier = { modifier = uma_association_embezzlement_scandal years = 5 }
+	add_prestige = -250
+	save_scope_as = uma_exposed_association_officer
+	title:d_uma_breeders_association.holder ?= {
+		if = {
+			limit = { is_ai = no this != scope:uma_exposed_association_officer }
+			send_interface_toast = {
+				title = uma_association_embezzlement_exposed_toast
+				left_icon = scope:uma_exposed_association_officer
+			}
+		}
+	}
+	if = {
+		limit = { is_ai = no }
+		send_interface_toast = {
+			title = uma_association_embezzlement_exposed_toast
+			left_icon = scope:uma_exposed_association_officer
+		}
+	}
+}
+
+uma_apply_chair_direction_effect = {
+	if = {
+		limit = { uma_association_can_set_direction_trigger = yes }
+		title:d_uma_breeders_association = {
+			set_variable = { name = uma_chair_direction_cooldown value = 1 years = 5 }
+		}
+		uma_association_catalyst_effect = { CATALYST = $CATALYST$ }
+	}
+}
+
+uma_run_association_officer_ai_effect = {
+	if = {
+		limit = { is_ai = yes uma_association_can_set_direction_trigger = yes }
+		if = {
+			limit = { OR = { has_trait = honest has_trait = generous has_trait = compassionate } }
+			uma_apply_chair_direction_effect = { CATALYST = catalyst_uma_chair_cooperation }
+		}
+		else_if = {
+			limit = { OR = { has_trait = greedy has_trait = deceitful has_trait = callous } }
+			uma_apply_chair_direction_effect = { CATALYST = catalyst_uma_chair_rivalry }
+		}
+	}
+	random = {
+		chance = 35
+		if = {
+			limit = { is_ai = yes uma_association_ai_embezzler_trigger = yes }
+			uma_embezzle_association_funds_effect = yes
+		}
+		else = {
+			title:d_uma_breeders_association = {
+				random_in_list = {
+					variable = uma_association_elders
+					limit = { is_ai = yes uma_association_ai_embezzler_trigger = yes }
+					uma_embezzle_association_funds_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 作用域为协会头衔。仅使用本届可参选元老的选票；玩家未表态时弃权。
+uma_elect_association_successor_effect = {
+	every_in_list = {
+		variable = uma_association_elders
+		limit = { uma_association_can_run_for_chair_trigger = yes }
+		add_to_list = uma_chair_candidates
+		set_variable = { name = uma_chair_ballots_received value = 0 }
+	}
+	every_in_list = {
+		list = uma_chair_candidates
+		save_scope_as = uma_chair_elector
+		if = {
+			limit = { is_ai = yes }
+			ordered_in_list = {
+				list = uma_chair_candidates
+				limit = { this != scope:uma_chair_elector }
+				order_by = uma_association_chair_preference
+				max = 1
+				change_variable = { name = uma_chair_ballots_received add = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				var:uma_chair_ballot_generation = global_var:uma_association_generation
+				var:uma_chair_ballot ?= {
+					uma_association_can_run_for_chair_trigger = yes
+					exists = var:uma_chair_ballots_received
+				}
+			}
+			var:uma_chair_ballot = { change_variable = { name = uma_chair_ballots_received add = 1 } }
+		}
+	}
+	ordered_in_list = {
+		list = uma_chair_candidates
+		order_by = uma_association_chair_total_score
+		max = 1
+		save_scope_as = uma_association_successor
+		save_scope_value_as = { name = uma_successor_profile value = uma_association_chair_profile }
+		save_scope_value_as = { name = uma_successor_votes value = var:uma_chair_ballots_received }
+	}
+	every_in_list = {
+		variable = uma_association_elders
+		remove_variable = uma_chair_ballots_received
+		remove_variable = uma_chair_ballot
+		remove_variable = uma_chair_ballot_generation
+	}
+}

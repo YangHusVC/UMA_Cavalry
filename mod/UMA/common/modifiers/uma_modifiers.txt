@@ -121,6 +121,11 @@ uma_association_president_modifier = {
 	monthly_prestige = 0.5
 }
 
+uma_association_embezzlement_scandal = {
+	icon = prestige_negative
+	general_opinion = -10
+}
+
 uma_association_elder_modifier = {
 	icon = prestige_positive
 	diplomacy = 1

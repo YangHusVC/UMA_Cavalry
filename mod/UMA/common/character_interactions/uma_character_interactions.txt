@@ -577,51 +577,28 @@ uma_request_tracen_cooperation_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = {
-			gold >= uma_tracen_cooperation_fee
-			NOT = { has_character_modifier = uma_tracen_cooperation_modifier }
-		}
-		global_var:uma_tracen_academy_title = {
-			NOT = {
-				is_target_in_variable_list = {
-					name = uma_tracen_cooperators
-					target = scope:actor
-				}
-			}
-			OR = {
-				NOT = { has_variable_list = uma_tracen_cooperators }
-				variable_list_size = {
-					name = uma_tracen_cooperators
-					value < uma_tracen_cooperation_slot_limit
-				}
-			}
-		}
+		uma_tracen_cooperation_offer_valid_trigger = yes
 	}
 
 	greeting = positive
 	notification_text = uma_request_tracen_cooperation_interaction_notification
 
 	on_accept = {
-		scope:actor = { save_scope_as = uma_tracen_new_cooperator }
-		global_var:uma_tracen_academy_title = {
-			add_to_variable_list = {
-				name = uma_tracen_cooperators
-				target = scope:uma_tracen_new_cooperator
+		if = {
+			limit = { uma_tracen_cooperation_offer_valid_trigger = yes }
+			global_var:uma_tracen_academy_title = {
+				add_to_variable_list = { name = uma_tracen_cooperators target = scope:actor }
+			}
+			scope:actor = {
+				pay_short_term_gold = { target = scope:recipient gold = uma_tracen_cooperation_fee }
+				add_character_modifier = {
+					modifier = uma_tracen_cooperation_modifier
+					years = uma_tracen_cooperation_years
+				}
+				set_variable = { name = uma_tracen_cooperation_title value = global_var:uma_tracen_academy_title }
+				trigger_event = { id = uma.410 years = uma_tracen_cooperation_years }
 			}
 		}
-		scope:actor = {
-			add_gold = { value = uma_tracen_cooperation_fee multiply = -1 }
-			add_character_modifier = {
-				modifier = uma_tracen_cooperation_modifier
-				years = uma_tracen_cooperation_years
-			}
-			set_variable = {
-				name = uma_tracen_cooperation_title
-				value = global_var:uma_tracen_academy_title
-			}
-			trigger_event = { id = uma.410 years = uma_tracen_cooperation_years }
-		}
-		scope:recipient = { add_gold = uma_tracen_cooperation_fee }
 	}
 
 	ai_accept = {
@@ -1051,7 +1028,7 @@ uma_invite_elder_to_host_show_interaction = {
 					uma_show_host_available_trigger = yes
 				}
 			}
-			scope:recipient = { add_character_flag = { flag = uma_association_show_invited years = 1 } }
+			scope:recipient = { uma_invite_association_show_host_effect = yes }
 		}
 	}
 	ai_accept = { base = 100 }
@@ -1089,6 +1066,63 @@ uma_designate_extra_g2_interaction = {
 				scope:recipient = { uma_extra_g2_target_trigger = yes }
 			}
 			scope:recipient = { uma_offer_extra_g2_effect = yes }
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+# UMA-096：礼金采取实付，牵制使用原版消耗。两者只能择其一劝办一次。
+uma_bribe_calendar_host_interaction = {
+	icon = icon_gold
+	category = interaction_category_friendly
+	desc = uma_bribe_calendar_host_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { is_ai = no uma_association_officer_trigger = yes }
+		scope:recipient = { exists = var:uma_calendar_offer_serial has_character_flag = uma_calendar_offer_declined }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = { uma_calendar_host_can_be_bribed_trigger = yes }
+		scope:actor = { gold >= scope:recipient.uma_calendar_host_bribe }
+	}
+	on_auto_accept = { uma_pay_calendar_host_bribe_effect = yes }
+	ai_will_do = { base = 0 }
+}
+
+uma_pressure_calendar_host_interaction = {
+	icon = secret
+	category = interaction_category_hostile
+	desc = uma_pressure_calendar_host_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { is_ai = no uma_association_officer_trigger = yes has_usable_hook = scope:recipient }
+		scope:recipient = { exists = var:uma_calendar_offer_serial has_character_flag = uma_calendar_offer_declined }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { has_usable_hook = scope:recipient }
+		scope:recipient = { uma_calendar_host_can_be_pressured_trigger = yes }
+	}
+	on_auto_accept = { uma_pressure_calendar_host_effect = yes }
+	ai_will_do = { base = 0 }
+}
+
+uma_endorse_association_chair_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	desc = uma_endorse_association_chair_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { is_ai = no has_character_flag = uma_association_elder }
+		scope:recipient = { has_character_flag = uma_association_elder this != scope:actor }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { uma_association_officer_trigger = yes uma_association_can_run_for_chair_trigger = yes }
+		scope:recipient = { uma_association_officer_trigger = yes uma_association_can_run_for_chair_trigger = yes }
+	}
+	on_auto_accept = {
+		scope:actor = {
+			set_variable = { name = uma_chair_ballot value = scope:recipient }
+			set_variable = { name = uma_chair_ballot_generation value = global_var:uma_association_generation }
 		}
 	}
 	ai_will_do = { base = 0 }

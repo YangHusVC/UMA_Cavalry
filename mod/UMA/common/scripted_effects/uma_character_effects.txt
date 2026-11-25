@@ -28,7 +28,7 @@
 # UMA-089：付费创会。调用前必须在决议中重新校验全部门槛。
 uma_found_breeders_association_effect = {
 	uma_ensure_association_situation_effect = yes
-	add_gold = { value = uma_breeders_association_founding_cost multiply = -1 }
+	remove_long_term_gold = uma_breeders_association_founding_cost
 	uma_form_association_effect = { PHASE = 2 TREASURY = uma_breeders_association_initial_treasury FILL_SEATS = no }
 	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_foundation }
 	add_prestige = 1000
@@ -133,7 +133,7 @@ uma_register_charter_elder_effect = {
 # UMA-098/100：非创会首届元老缴纳会费后加入七席名单。
 # 调用作用域必须是候选人；交互和AI补任均在执行前重新检查资格、资金和空缺。
 uma_join_breeders_association_elder_effect = {
-	add_gold = { value = uma_breeders_association_elder_fee multiply = -1 }
+	remove_long_term_gold = uma_breeders_association_elder_fee
 	add_character_flag = uma_association_elder
 	add_character_modifier = { modifier = uma_association_elder_modifier }
 	if = {
@@ -204,12 +204,13 @@ uma_snapshot_race_booking_effect = {
 		limit = { has_activity_option = { category = uma_race_grade_option option = uma_race_grade_g1 } }
 		set_variable = { name = uma_race_paid_host_cost value = scope:host.uma_race_host_cost_g1 }
 		if = {
-			limit = { scope:host = { uma_fixed_g1_ready_trigger = yes } }
-			set_variable = { name = uma_activity_g1_id value = scope:host.var:uma_pending_special_race_id }
-			scope:host = {
-				remove_character_flag = uma_special_race_scheduled
-				remove_variable = uma_pending_special_race_id
+			limit = {
+				uma_breeders_association_active_trigger = yes
+				scope:host = { has_character_flag = uma_special_race_scheduled exists = var:uma_pending_special_race_id }
 			}
+			set_variable = { name = uma_activity_g1_id value = scope:host.var:uma_pending_special_race_id }
+			uma_snapshot_calendar_intervention_effect = yes
+			scope:host = { uma_clear_calendar_race_offer_effect = yes }
 		}
 	}
 	else_if = {
@@ -224,10 +225,8 @@ uma_snapshot_race_booking_effect = {
 				}
 			}
 			set_variable = { name = uma_activity_g2_region value = scope:host.var:uma_pending_g2_region }
-			scope:host = {
-				remove_character_flag = uma_regional_g2_accepted
-				remove_variable = uma_pending_g2_region
-			}
+			uma_snapshot_calendar_intervention_effect = yes
+			scope:host = { uma_clear_calendar_race_offer_effect = yes }
 		}
 	}
 	else = {
@@ -304,8 +303,7 @@ uma_prepare_race_grade_and_finances_effect = {
 		scope:uma_racehorse = {
 			set_variable = { name = uma_race_special_id value = prev.var:uma_pending_special_race_id }
 		}
-		remove_character_flag = uma_special_race_scheduled
-		remove_variable = uma_pending_special_race_id
+		uma_clear_calendar_race_offer_effect = yes
 	}
 
 	if = {
@@ -342,7 +340,11 @@ uma_prepare_race_grade_and_finances_effect = {
 	set_variable = { name = uma_race_host_adjustment value = var:uma_race_actual_host_net }
 	change_variable = { name = uma_race_host_adjustment subtract = var:uma_race_planned_host_cost }
 	if = {
-		limit = { NOT = { var:uma_race_host_adjustment = 0 } }
+		limit = { var:uma_race_host_adjustment > 0 }
+		remove_short_term_gold = var:uma_race_host_adjustment
+	}
+	else_if = {
+		limit = { var:uma_race_host_adjustment < 0 }
 		add_gold = { value = var:uma_race_host_adjustment multiply = -1 }
 	}
 	if = {
@@ -373,7 +375,7 @@ uma_prepare_race_grade_and_finances_effect = {
 
 # UMA-098：欠费训练员可随时补缴，会费完整进入协会金库并登记个人贡献。
 uma_pay_breeders_association_trainer_dues_effect = {
-	add_gold = { value = uma_breeders_association_trainer_fee multiply = -1 }
+	remove_short_term_gold = uma_breeders_association_trainer_fee
 	remove_character_flag = uma_association_trainer_dues_unpaid
 	if = {
 		limit = { NOT = { exists = var:uma_association_contribution } }
@@ -449,6 +451,18 @@ uma_ensure_association_finance_variables_effect = {
 		if = {
 			limit = { NOT = { exists = var:uma_association_last_race_subsidy } }
 			set_variable = { name = uma_association_last_race_subsidy value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_year_embezzlement } }
+			set_variable = { name = uma_association_year_embezzlement value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_last_embezzlement } }
+			set_variable = { name = uma_association_last_embezzlement value = 0 }
+		}
+		if = {
+			limit = { NOT = { exists = var:uma_association_host_defaults } }
+			set_variable = { name = uma_association_host_defaults value = 0 }
 		}
 		if = {
 			limit = { NOT = { exists = var:uma_association_last_closing_balance } }
@@ -648,7 +662,7 @@ uma_settle_association_finances_effect = {
 		else = { set_variable = { name = uma_association_dividend_pool value = 0 } }
 		if = {
 			limit = { var:uma_association_dividend_pool > var:uma_association_treasury }
-			set_variable = { name = uma_association_dividend_pool value = var:uma_association_treasury }
+			set_variable = { name = uma_association_dividend_pool value = { value = var:uma_association_treasury min = 0 } }
 		}
 
 		set_variable = { name = uma_association_dividend_recipients value = var:uma_association_elder_count }
@@ -679,6 +693,7 @@ uma_settle_association_finances_effect = {
 		set_variable = { name = uma_association_last_expense value = var:uma_association_year_expense }
 		set_variable = { name = uma_association_last_dividend value = var:uma_association_dividend_pool }
 		set_variable = { name = uma_association_last_race_subsidy value = var:uma_association_year_race_subsidy }
+		set_variable = { name = uma_association_last_embezzlement value = var:uma_association_year_embezzlement }
 		set_variable = { name = uma_association_last_show_subsidy value = 0 }
 		if = {
 			limit = { exists = var:uma_association_year_show_subsidy }
@@ -689,6 +704,7 @@ uma_settle_association_finances_effect = {
 		set_variable = { name = uma_association_year_expense value = 0 }
 		set_variable = { name = uma_association_year_race_subsidy value = 0 }
 		set_variable = { name = uma_association_year_show_subsidy value = 0 }
+		set_variable = { name = uma_association_year_embezzlement value = 0 }
 		remove_variable = uma_association_dividend_pool
 		remove_variable = uma_association_dividend_each
 		remove_variable = uma_association_dividend_recipients
@@ -766,8 +782,16 @@ uma_initialize_trainer_effect = {
 		if = {
 			limit = { uma_breeders_association_active_trigger = yes }
 			if = {
-				limit = { gold >= uma_breeders_association_trainer_fee }
-				add_gold = { value = uma_breeders_association_trainer_fee multiply = -1 }
+				limit = {
+					gold >= {
+						value = uma_breeders_association_trainer_fee
+						if = {
+							limit = { exists = var:uma_calendar_training_reserve }
+							add = var:uma_calendar_training_reserve
+						}
+					}
+				}
+				remove_short_term_gold = uma_breeders_association_trainer_fee
 				if = {
 					limit = { NOT = { exists = var:uma_association_contribution } }
 					set_variable = { name = uma_association_contribution value = 0 }
@@ -2077,51 +2101,40 @@ uma_prepare_calendar_race_host_effect = {
 	uma_initialize_trainer_effect = yes
 	if = {
 		limit = { NOT = { exists = court_position:uma_racehorse_court_position } }
+		save_scope_as = uma_calendar_racehorse_employer
 		create_character = {
 			template = uma_recruit_template
-			employer = root
+			employer = scope:uma_calendar_racehorse_employer
 			save_scope_as = uma_calendar_racehorse
 		}
 		scope:uma_calendar_racehorse = {
-		$RECRUIT$ = yes
-		change_variable = { name = uma_speed add = $BONUS$ }
-		change_variable = { name = uma_stamina add = $BONUS$ }
-		change_variable = { name = uma_power add = $BONUS$ }
-		change_variable = { name = uma_guts add = $BONUS$ }
-		change_variable = { name = uma_wisdom add = $BONUS$ }
+			$RECRUIT$ = yes
+			change_variable = { name = uma_speed add = $BONUS$ }
+			change_variable = { name = uma_stamina add = $BONUS$ }
+			change_variable = { name = uma_power add = $BONUS$ }
+			change_variable = { name = uma_guts add = $BONUS$ }
+			change_variable = { name = uma_wisdom add = $BONUS$ }
 		}
 		court_position_grant_effect = {
 			POS = uma_racehorse
 			CANDIDATE = scope:uma_calendar_racehorse
-			EMPLOYER = root
+			EMPLOYER = scope:uma_calendar_racehorse_employer
 		}
 	}
 }
 
 uma_schedule_special_race_effect = {
-	set_variable = { name = uma_pending_special_race_id value = $ID$ }
-	add_character_flag = { flag = uma_special_race_scheduled years = 10 }
-	trigger_event = { id = uma.360 }
+	if = {
+		limit = { NOT = { uma_character_has_calendar_offer_trigger = yes } }
+		set_variable = { name = uma_pending_special_race_id value = $ID$ }
+		uma_open_calendar_race_offer_effect = yes
+	}
+	else = { uma_record_association_host_default_effect = yes }
 }
 
-# 每个窗口只抽取一名主办者。无人合格时仍推进赛历，下轮回到该赛区。
+# 无人合格时仍推进赛历，下轮回到该赛区。
 uma_offer_next_regional_g2_effect = {
-	random_ruler = {
-		limit = {
-			uma_g2_host_open_for_offer_trigger = yes
-			NOT = { has_character_flag = uma_regional_g2_recent_selection }
-			OR = {
-				AND = { global_var:uma_g2_next_region = 1 uma_g2_region_1_trigger = yes }
-				AND = { global_var:uma_g2_next_region = 2 uma_g2_region_2_trigger = yes }
-				AND = { global_var:uma_g2_next_region = 3 uma_g2_region_3_trigger = yes }
-				AND = { global_var:uma_g2_next_region = 4 uma_g2_region_4_trigger = yes }
-				AND = { global_var:uma_g2_next_region = 5 uma_g2_region_5_trigger = yes }
-			}
-		}
-		set_variable = { name = uma_pending_g2_region value = global_var:uma_g2_next_region months = 4 }
-		add_character_flag = { flag = uma_regional_g2_recent_selection years = 9 }
-		trigger_event = uma.361
-	}
+	uma_pick_regional_g2_host_effect = { REGION = global_var:uma_g2_next_region STANDBY = no }
 	if = {
 		limit = { global_var:uma_g2_next_region = 5 }
 		set_global_variable = { name = uma_g2_next_region value = 1 }
@@ -2133,8 +2146,9 @@ uma_offer_extra_g2_effect = {
 	title:d_uma_breeders_association = {
 		set_variable = { name = uma_extra_g2_cooldown value = 1 years = 10 }
 	}
-	set_variable = { name = uma_pending_g2_region value = 6 months = 4 }
-	trigger_event = uma.361
+	remove_variable = uma_pending_special_race_id
+	set_variable = { name = uma_pending_g2_region value = 6 }
+	uma_open_calendar_race_offer_effect = yes
 }
 
 uma_submit_g3_request_effect = {

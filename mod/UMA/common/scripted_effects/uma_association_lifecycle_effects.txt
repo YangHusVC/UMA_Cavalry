@@ -179,6 +179,8 @@ uma_dissolve_association_effect = {
 				variable = uma_association_elders
 				remove_character_flag = uma_association_elder
 				remove_character_modifier = uma_association_elder_modifier
+				remove_variable = uma_chair_ballot
+				remove_variable = uma_chair_ballot_generation
 			}
 			clear_variable_list = uma_association_elders
 			uma_clear_hall_of_fame_effect = yes
@@ -208,6 +210,11 @@ uma_dissolve_association_effect = {
 			remove_variable = uma_extra_g2_cooldown
 			remove_variable = uma_association_year_show_subsidy
 			remove_variable = uma_association_last_show_subsidy
+			remove_variable = uma_association_year_embezzlement
+			remove_variable = uma_association_last_embezzlement
+			remove_variable = uma_association_host_defaults
+			remove_variable = uma_embezzlement_cooldown
+			remove_variable = uma_chair_direction_cooldown
 		}
 		scope:uma_outgoing_chair = { destroy_title = scope:uma_dissolving_title }
 		remove_global_variable = uma_next_special_race_year
@@ -219,6 +226,8 @@ uma_dissolve_association_effect = {
 			limit = {
 				OR = {
 					has_character_flag = uma_special_race_scheduled
+					exists = var:uma_pending_special_race_id
+					exists = var:uma_calendar_offer_serial
 					has_character_flag = uma_regional_g2_recent_selection
 					exists = var:uma_pending_g2_region
 					has_character_flag = uma_g3_request_cooldown
@@ -227,11 +236,8 @@ uma_dissolve_association_effect = {
 					has_character_flag = uma_association_elder_application_cooldown
 				}
 			}
-			remove_character_flag = uma_special_race_scheduled
-			remove_variable = uma_pending_special_race_id
-			remove_character_flag = uma_regional_g2_accepted
+			uma_clear_calendar_race_offer_effect = yes
 			remove_character_flag = uma_regional_g2_recent_selection
-			remove_variable = uma_pending_g2_region
 			remove_character_flag = uma_g3_request_pending
 			remove_character_flag = uma_g3_request_cooldown
 			remove_character_flag = uma_g3_host_approved
@@ -239,6 +245,7 @@ uma_dissolve_association_effect = {
 			remove_character_flag = uma_association_show_invited
 			remove_character_flag = uma_association_elder_application_cooldown
 		}
+		title:d_uma_breeders_association = { clear_variable_list = uma_calendar_offer_hosts }
 		if = {
 			limit = { scope:uma_outgoing_chair = { is_ai = no } }
 			scope:uma_outgoing_chair = { trigger_event = uma.481 }
@@ -288,6 +295,19 @@ uma_record_completed_association_race_effect = {
 			set_variable = { name = uma_association_races_hosted value = 0 }
 		}
 		change_variable = { name = uma_association_races_hosted add = 1 }
+		if = {
+			limit = {
+				scope:activity.var:uma_race_association_generation = global_var:uma_association_generation
+				scope:activity.var:uma_activity_race_broker ?= { is_alive = yes }
+			}
+			scope:activity.var:uma_activity_race_broker = {
+				if = {
+					limit = { NOT = { exists = var:uma_association_races_brokered } }
+					set_variable = { name = uma_association_races_brokered value = 0 }
+				}
+				change_variable = { name = uma_association_races_brokered add = 1 }
+			}
+		}
 		uma_fill_hall_of_fame_effect = yes
 	}
 	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_race }
@@ -305,7 +325,26 @@ uma_record_race_default_effect = {
 			NOR = { exists = var:uma_race_default_reported exists = var:uma_race_completion_reported }
 		}
 		set_variable = { name = uma_race_default_reported value = 1 }
-		uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_default }
+		uma_record_association_host_default_effect = yes
+	}
+}
+
+uma_record_association_host_default_effect = {
+	title:d_uma_breeders_association = {
+		if = {
+			limit = { NOT = { exists = var:uma_association_host_defaults } }
+			set_variable = { name = uma_association_host_defaults value = 0 }
+		}
+		change_variable = { name = uma_association_host_defaults add = 1 }
+	}
+	uma_association_catalyst_effect = { CATALYST = catalyst_uma_association_default }
+}
+
+uma_invite_association_show_host_effect = {
+	add_character_flag = { flag = uma_association_show_invited years = 1 }
+	if = {
+		limit = { is_ai = yes }
+		ai_attempt_to_host_activity = activity_uma_association_show
 	}
 }
 
@@ -327,10 +366,22 @@ uma_settle_show_booking_effect = {
 		}
 	}
 	scope:host = {
-		add_gold = {
-			value = scope:activity.var:uma_show_paid_cost
-			add = scope:activity.var:uma_show_subsidy_paid
-			subtract = scope:activity.var:uma_show_final_cost
+		set_variable = {
+			name = uma_show_booking_adjustment
+			value = {
+				value = scope:activity.var:uma_show_paid_cost
+				add = scope:activity.var:uma_show_subsidy_paid
+				subtract = scope:activity.var:uma_show_final_cost
+			}
 		}
+		if = {
+			limit = { var:uma_show_booking_adjustment > 0 }
+			add_gold = var:uma_show_booking_adjustment
+		}
+		else_if = {
+			limit = { var:uma_show_booking_adjustment < 0 }
+			remove_short_term_gold = { value = var:uma_show_booking_adjustment multiply = -1 }
+		}
+		remove_variable = uma_show_booking_adjustment
 	}
 }

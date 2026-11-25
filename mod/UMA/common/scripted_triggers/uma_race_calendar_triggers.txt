@@ -50,10 +50,62 @@ uma_g2_region_5_trigger = {
 	}
 }
 
-uma_g2_host_eligible_trigger = {
+uma_g2_matches_region_trigger = {
+	OR = {
+		AND = { $REGION$ = 1 uma_g2_region_1_trigger = yes }
+		AND = { $REGION$ = 2 uma_g2_region_2_trigger = yes }
+		AND = { $REGION$ = 3 uma_g2_region_3_trigger = yes }
+		AND = { $REGION$ = 4 uma_g2_region_4_trigger = yes }
+		AND = { $REGION$ = 5 uma_g2_region_5_trigger = yes }
+	}
+}
+
+uma_fixed_g1_office_matches_trigger = {
+	trigger_if = {
+		limit = { $RACE_ID$ = 1 }
+		this = title:k_chrysanthemum_throne.holder
+	}
+	trigger_else_if = {
+		limit = { $RACE_ID$ = 2 }
+		this = title:h_china.holder
+	}
+	trigger_else_if = {
+		limit = { $RACE_ID$ = 3 }
+		this = situation:the_great_steppe.situation_top_herd
+	}
+	trigger_else_if = {
+		limit = { $RACE_ID$ = 4 }
+		trigger_if = { limit = { exists = title:h_roman_empire.holder } this = title:h_roman_empire.holder }
+		trigger_else = { this = title:e_byzantium.holder }
+	}
+	trigger_else_if = {
+		limit = { $RACE_ID$ = 5 }
+		this = title:d_sunni.holder
+	}
+	trigger_else_if = {
+		limit = { $RACE_ID$ = 6 }
+		trigger_if = { limit = { exists = title:h_carolingian.holder } this = title:h_carolingian.holder }
+		trigger_else = { this = title:e_hre.holder }
+	}
+	trigger_else = {
+		trigger_if = { limit = { exists = title:h_carolingian.holder } this = title:h_carolingian.holder }
+		trigger_else_if = { limit = { exists = title:e_france.holder } this = title:e_france.holder }
+		trigger_else = { this = title:k_france.holder }
+	}
+}
+
+uma_calendar_host_basic_eligibility_trigger = {
+	is_alive = yes
 	is_landed = yes
 	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
 	is_at_war = no
+	exists = capital_province
+}
+
+uma_g2_host_eligible_trigger = {
+	uma_calendar_host_basic_eligibility_trigger = yes
 	highest_held_title_tier = tier_kingdom
 }
 
@@ -61,12 +113,19 @@ uma_g2_host_can_afford_trigger = {
 	gold >= uma_race_host_cost_g2
 }
 
+uma_character_has_calendar_offer_trigger = {
+	OR = {
+		exists = var:uma_calendar_offer_serial
+		exists = var:uma_pending_g2_region
+		AND = { has_character_flag = uma_special_race_scheduled exists = var:uma_pending_special_race_id }
+	}
+}
+
 uma_g2_host_open_for_offer_trigger = {
 	uma_g2_host_eligible_trigger = yes
 	uma_g2_host_can_afford_trigger = yes
 	is_available = yes
-	NOT = { exists = var:uma_pending_g2_region }
-	NOT = { has_character_flag = uma_special_race_scheduled }
+	NOT = { uma_character_has_calendar_offer_trigger = yes }
 }
 
 uma_extra_g2_target_trigger = {
@@ -126,12 +185,82 @@ uma_regional_g2_ready_trigger = {
 	exists = var:uma_pending_g2_region
 	uma_g2_host_eligible_trigger = yes
 	uma_g2_host_can_afford_trigger = yes
+	trigger_if = {
+		limit = { var:uma_pending_g2_region <= 5 }
+		uma_g2_matches_region_trigger = { REGION = var:uma_pending_g2_region }
+	}
 }
 
 uma_fixed_g1_ready_trigger = {
 	uma_breeders_association_active_trigger = yes
 	has_character_flag = uma_special_race_scheduled
 	exists = var:uma_pending_special_race_id
+	uma_calendar_host_basic_eligibility_trigger = yes
+	uma_fixed_g1_office_matches_trigger = { RACE_ID = var:uma_pending_special_race_id }
+	gold >= uma_race_host_cost_g1
+}
+
+uma_calendar_offer_host_eligible_trigger = {
+	uma_breeders_association_active_trigger = yes
+	uma_calendar_host_basic_eligibility_trigger = yes
+	is_available = yes
+	trigger_if = {
+		limit = { exists = var:uma_pending_special_race_id }
+		uma_fixed_g1_office_matches_trigger = { RACE_ID = var:uma_pending_special_race_id }
+	}
+	trigger_else = {
+		exists = var:uma_pending_g2_region
+		highest_held_title_tier = tier_kingdom
+		trigger_if = {
+			limit = { var:uma_pending_g2_region <= 5 }
+			uma_g2_matches_region_trigger = { REGION = var:uma_pending_g2_region }
+		}
+	}
+}
+
+uma_calendar_offer_event_current_trigger = {
+	uma_breeders_association_active_trigger = yes
+	exists = scope:uma_calendar_offer_token
+	exists = var:uma_calendar_offer_serial
+	var:uma_calendar_offer_serial = scope:uma_calendar_offer_token
+}
+
+uma_calendar_offer_can_accept_trigger = {
+	uma_calendar_offer_event_current_trigger = yes
+	uma_calendar_offer_host_eligible_trigger = yes
+	NOR = {
+		has_character_flag = uma_calendar_offer_declined
+		has_character_flag = uma_special_race_scheduled
+		has_character_flag = uma_regional_g2_accepted
+	}
+	gold >= uma_calendar_host_self_cost
+}
+
+uma_association_officer_trigger = {
+	uma_breeders_association_active_trigger = yes
+	OR = {
+		has_title = title:d_uma_breeders_association
+		title:d_uma_breeders_association = {
+			is_target_in_variable_list = { name = uma_association_elders target = prev }
+		}
+	}
+}
+
+uma_calendar_intervention_target_trigger = {
+	exists = var:uma_calendar_offer_serial
+	has_character_flag = uma_calendar_offer_declined
+	NOT = { exists = var:uma_calendar_offer_go_between }
+	uma_calendar_offer_host_eligible_trigger = yes
+}
+
+uma_calendar_host_can_be_bribed_trigger = {
+	uma_calendar_intervention_target_trigger = yes
+	gold >= { value = uma_calendar_host_self_cost subtract = uma_calendar_host_bribe }
+}
+
+uma_calendar_host_can_be_pressured_trigger = {
+	uma_calendar_intervention_target_trigger = yes
+	gold >= uma_calendar_host_self_cost
 }
 
 uma_calendar_race_ready_trigger = {
