@@ -368,21 +368,7 @@ uma_found_tracen_academy_interaction = {
 		highest_held_title_tier >= tier_duchy
 		NOT = { exists = global_var:uma_tracen_academy_title }
 		any_sub_realm_barony = {
-			tier = tier_barony
-			is_capital_barony = no
-			is_leased_out = no
-			county = { holder = root }
-			title_province = {
-				has_holding = yes
-				NOT = { has_building_or_higher = uma_tracen_academy_01 }
-				holding_district = { has_free_building_slot = yes }
-				OR = {
-					has_holding_type = castle_holding
-					has_holding_type = city_holding
-					has_holding_type = church_holding
-					has_holding_type = temple_citadel_holding
-				}
-			}
+			uma_tracen_founding_land_trigger = { PATRON = root }
 		}
 	}
 
@@ -406,31 +392,14 @@ uma_found_tracen_academy_interaction = {
 
 	can_be_picked_title = {
 		scope:target = {
-			tier = tier_barony
-			is_capital_barony = no
-			is_leased_out = no
-			county = { holder = scope:actor }
-			title_province = {
-				has_holding = yes
-				NOT = { has_building_or_higher = uma_tracen_academy_01 }
-				holding_district = { has_free_building_slot = yes }
-				OR = {
-					has_holding_type = castle_holding
-					has_holding_type = city_holding
-					has_holding_type = church_holding
-					has_holding_type = temple_citadel_holding
-				}
-			}
+			uma_tracen_founding_land_trigger = { PATRON = scope:actor }
 		}
 	}
 
 	has_valid_target_showing_failures_only = {
 		exists = scope:target
 		scope:target = {
-			tier = tier_barony
-			is_capital_barony = no
-			is_leased_out = no
-			county = { holder = scope:actor }
+			uma_tracen_founding_land_trigger = { PATRON = scope:actor }
 		}
 	}
 
@@ -486,21 +455,12 @@ uma_found_tracen_academy_interaction = {
 		}
 		resolve_title_and_vassal_change = scope:uma_tracen_grant_change
 
-		scope:uma_tracen_founder = {
-			change_government = uma_tracen_academy_government
-			add_character_flag = uma_tracen_headmaster
-			add_realm_law_skip_effects = uma_tracen_headmaster_succession_law
-			vassal_contract_set_obligation_level = {
-				type = title_revocation_rights
-				level = 1
-			}
-		}
 		scope:uma_tracen_patron = {
 			add_character_modifier = { modifier = uma_tracen_main_patron_modifier }
 		}
 
 		scope:uma_tracen_title.title_province = {
-			holding_district = { add_building = uma_tracen_academy_01 }
+			add_special_district = uma_tracen_academy_district
 		}
 	}
 

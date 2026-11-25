@@ -16,6 +16,10 @@
 	required_county_holdings = { castle_holding city_holding church_holding }
 	vassal_contract_group = feudal_vassal
 	domicile_type = uma_breeder_estate
+	can_get_government = {
+		exists = global_var:uma_tracen_academy_title
+		has_title = global_var:uma_tracen_academy_title
+	}
 
 	ai = { use_legends = yes }
 

@@ -269,7 +269,10 @@ uma_fill_hall_of_fame_effect = {
 			limit = {
 				has_trait = uma_horse_girl
 				exists = var:uma_career_g1_wins
-				NOT = { this = scope:uma_retiring_hall_of_fame }
+				trigger_if = {
+					limit = { exists = scope:uma_retiring_hall_of_fame }
+					this != scope:uma_retiring_hall_of_fame
+				}
 			}
 			add_to_list = uma_hall_of_fame_candidates
 		}

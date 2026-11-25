@@ -154,6 +154,18 @@ on_death = {
 		uma_calendar_host_on_death
 		uma_association_elder_on_death
 		uma_hall_of_fame_on_death
+		uma_recurring_racehorse_on_death
+	}
+}
+
+uma_recurring_racehorse_on_death = {
+	effect = {
+		if = {
+			limit = { exists = var:uma_reserve_race_grade }
+			title:d_uma_breeders_association = {
+				remove_list_variable = { name = uma_recurring_racehorses target = root }
+			}
+		}
 	}
 }
 
@@ -393,7 +405,9 @@ uma_tracen_title_on_gain = {
 				exists = global_var:uma_tracen_academy_title
 				scope:title = global_var:uma_tracen_academy_title
 			}
-			scope:previous_holder ?= { remove_character_flag = uma_tracen_headmaster }
+			scope:previous_holder ?= {
+				if = { limit = { is_alive = yes } remove_character_flag = uma_tracen_headmaster }
+			}
 			scope:title = {
 				save_scope_as = uma_tracen_title
 			}
@@ -538,10 +552,12 @@ yearly_global_pulse = {
 		uma_regional_g2_yearly_pulse
 		uma_association_yearly_pulse
 		uma_association_show_yearly_pulse
+		uma_legacy_tracen_district_recovery
 	}
 }
 
 uma_association_show_yearly_pulse = {
+	trigger = { NOT = { exists = global_var:uma_ai_show_cooldown } }
 	effect = {
 		if = {
 			limit = { NOT = { uma_breeders_association_active_trigger = yes } }
@@ -554,6 +570,7 @@ uma_association_show_yearly_pulse = {
 						uma_breeders_association_participant_trigger = yes
 						uma_show_host_available_trigger = yes
 					}
+					set_global_variable = { name = uma_ai_show_cooldown value = 1 years = uma_ai_show_interval_years }
 					uma_invite_association_show_host_effect = yes
 				}
 			}
@@ -564,6 +581,7 @@ uma_association_show_yearly_pulse = {
 				random_in_list = {
 					variable = uma_association_elders
 					limit = { is_ai = yes uma_show_host_available_trigger = yes }
+					set_global_variable = { name = uma_ai_show_cooldown value = 1 years = uma_ai_show_interval_years }
 					uma_invite_association_show_host_effect = yes
 				}
 			}
@@ -637,28 +655,55 @@ uma_association_yearly_pulse = {
 			}
 			uma_fill_hall_of_fame_effect = yes
 		}
-		# 只在AI主席任内自动产生申请和额外赛邀约，每年各检查一次。
+		# 可选AI互动优先为固定赛历保留资金与活动时间。
 		if = {
 			limit = {
 				uma_breeders_association_active_trigger = yes
 				title:d_uma_breeders_association = { holder = { is_ai = yes } }
 			}
 			if = {
-				limit = { uma_extra_g2_slot_open_trigger = yes }
-				random_ruler = {
-					limit = { is_ai = yes uma_extra_g2_target_trigger = yes }
-					uma_offer_extra_g2_effect = yes
+				limit = {
+					uma_extra_g2_slot_open_trigger = yes
+					uma_race_available_treasury >= uma_ai_extra_g2_reserve_gold
+				}
+				random = {
+					chance = 20
+					random_ruler = {
+						limit = { is_ai = yes uma_extra_g2_target_trigger = yes }
+						uma_offer_extra_g2_effect = yes
+					}
 				}
 			}
-			random_ruler = {
-				limit = {
-					is_ai = yes
-					NOT = { has_title = title:d_uma_breeders_association }
-					has_trait = uma_trainer
-					exists = court_position:uma_racehorse_court_position
-					uma_g3_can_submit_trigger = yes
+			if = {
+				limit = { NOT = { exists = global_var:uma_ai_g3_request_cooldown } }
+				random_ruler = {
+					limit = {
+						is_ai = yes
+						NOT = { has_title = title:d_uma_breeders_association }
+						has_trait = uma_trainer
+						exists = court_position:uma_racehorse_court_position
+						uma_g3_can_submit_trigger = yes
+					}
+					set_global_variable = { name = uma_ai_g3_request_cooldown value = 1 years = uma_ai_g3_request_interval_years }
+					uma_submit_g3_request_effect = yes
 				}
-				uma_submit_g3_request_effect = yes
+			}
+		}
+	}
+}
+
+uma_legacy_tracen_district_recovery = {
+	effect = {
+		global_var:uma_tracen_academy_title ?= {
+			title_province = {
+				if = {
+					limit = {
+						has_holding = yes
+						has_special_district_slot = no
+						NOT = { has_building_or_higher = uma_tracen_academy_01 }
+					}
+					add_special_district = uma_tracen_academy_district
+				}
 			}
 		}
 	}

@@ -1,0 +1,9 @@
+﻿uma_tracen_academy_district = {
+	type = special
+	primary_building = uma_tracen_academy_01
+	can_be_replaced = no
+	color = { 0.43 0.30 0.62 }
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/bp2_university.dds"
+	}
+}

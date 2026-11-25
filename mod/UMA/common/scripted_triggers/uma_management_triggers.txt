@@ -89,6 +89,25 @@ uma_tracen_cooperation_offer_valid_trigger = {
 	}
 }
 
+# 1.21学园使用独立特殊区。预留给原版地标的特殊槽也不能覆盖。
+uma_tracen_founding_land_trigger = {
+	tier = tier_barony
+	is_capital_barony = no
+	is_leased_out = no
+	county = { holder = $PATRON$ }
+	title_province = {
+		has_holding = yes
+		has_special_district_slot = no
+		NOT = { has_building_or_higher = uma_tracen_academy_01 }
+		OR = {
+			has_holding_type = castle_holding
+			has_holding_type = city_holding
+			has_holding_type = church_holding
+			has_holding_type = temple_citadel_holding
+		}
+	}
+}
+
 # UMA-100：协会始终最多保留七个独立于主席的终身元老席位。
 uma_breeders_association_has_elder_vacancy_trigger = {
 	uma_breeders_association_active_trigger = yes

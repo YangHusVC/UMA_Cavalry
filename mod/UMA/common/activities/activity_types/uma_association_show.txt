@@ -19,6 +19,7 @@
 	province_filter = capital
 	ai_province_filter = capital
 	ai_will_select_province = 100
+	ai_check_interval = 1
 	max_province_icons = 1
 	allow_zero_guest_invites = yes
 	open_invite = yes

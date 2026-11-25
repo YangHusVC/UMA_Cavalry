@@ -313,6 +313,12 @@ uma_association_embezzlement_detection = {
 }
 
 uma_regional_g2_interval_years = 2
+uma_ai_show_interval_years = 5
+uma_ai_g3_request_interval_years = 3
+uma_ai_extra_g2_reserve_gold = {
+	value = uma_race_stage_cost_g1
+	add = uma_race_stage_cost_g2
+}
 uma_calendar_host_self_cost = {
 	value = uma_race_host_cost_g2
 	if = {

@@ -1318,6 +1318,13 @@ uma.351 = {
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
+	trigger = {
+		scope:activity ?= {
+			exists = var:uma_race_finances_settled
+			NOT = { exists = var:uma_race_entry_count }
+		}
+		scope:uma_racehorse ?= { is_alive = yes }
+	}
 	immediate = {
 		# 参赛阵容在中盘结算时锁定：主办者的赛马，以及每名到场训练员的当前赛马。
 		scope:uma_racehorse = { set_variable = { name = uma_race_trainer value = root } }
@@ -1328,12 +1335,14 @@ uma.351 = {
 			every_attending_character = {
 				limit = {
 					this != root
+					scope:activity.var:uma_race_entry_count < uma_race_field_size
 					has_trait = uma_trainer
 					exists = court_position:uma_racehorse_court_position
 					court_position:uma_racehorse_court_position = {
 						is_alive = yes
 						is_adult = yes
 						has_trait = uma_horse_girl
+						NOT = { has_character_flag = uma_race_entry_reserved }
 					}
 				}
 				save_temporary_scope_as = uma_attending_trainer
@@ -1345,7 +1354,34 @@ uma.351 = {
 					}
 				}
 			}
-			# 真实来宾优先；不足十二席时生成与赛事等级匹配的训练员—马娘组合。
+			# 真实来宾优先；再从同等级的往届补位组合中找空闲参赛者。
+			title:d_uma_breeders_association = {
+				every_in_list = {
+					variable = uma_recurring_racehorses
+					limit = {
+						scope:activity.var:uma_race_entry_count < uma_race_field_size
+						is_alive = yes
+						is_adult = yes
+						has_trait = uma_horse_girl
+						is_imprisoned = no
+						this != scope:uma_racehorse
+						var:uma_reserve_race_grade = scope:uma_racehorse.var:uma_race_grade
+						var:uma_reserve_race_trainer ?= { is_alive = yes is_ai = yes is_imprisoned = no }
+						NOR = {
+							has_character_flag = uma_race_entry_reserved
+							has_court_position = uma_racehorse_court_position
+							has_court_position = uma_teacher_court_position
+							has_court_position = uma_breeding_mare_court_position
+						}
+					}
+					set_variable = { name = uma_race_trainer value = var:uma_reserve_race_trainer }
+					scope:activity = {
+						add_to_variable_list = { name = uma_race_entries target = prev }
+						change_variable = { name = uma_race_entry_count add = 1 }
+					}
+				}
+			}
+			# 剩余空席仍按本届等级生成训练员—马娘组合。
 			while = {
 				limit = { var:uma_race_entry_count < uma_race_field_size }
 				create_character = {
@@ -1368,6 +1404,11 @@ uma.351 = {
 					set_variable = { name = uma_race_grade value = scope:uma_racehorse.var:uma_race_grade }
 					uma_prepare_generated_racehorse_effect = yes
 					set_variable = { name = uma_race_trainer value = scope:uma_generated_race_trainer }
+					set_variable = { name = uma_reserve_race_grade value = var:uma_race_grade }
+					set_variable = { name = uma_reserve_race_trainer value = scope:uma_generated_race_trainer }
+					title:d_uma_breeders_association = {
+						add_to_variable_list = { name = uma_recurring_racehorses target = scope:uma_generated_racehorse }
+					}
 				}
 				add_to_variable_list = { name = uma_race_entries target = scope:uma_generated_racehorse }
 				change_variable = { name = uma_race_entry_count add = 1 }
@@ -1376,6 +1417,7 @@ uma.351 = {
 			# 所有参赛马娘使用同一赛事等级、距离和阶段模型；AI跑法暂按等概率选择。
 			every_in_list = {
 				variable = uma_race_entries
+				add_character_flag = { flag = uma_race_entry_reserved days = 45 }
 				if = {
 					limit = { this != scope:uma_racehorse }
 					set_variable = { name = uma_race_grade value = scope:uma_racehorse.var:uma_race_grade }
@@ -1451,6 +1493,7 @@ uma.355 = {
 			ordered_in_list = {
 				variable = uma_race_entries
 				order_by = var:uma_race_score
+				max = uma_race_field_size
 				root = { change_variable = { name = uma_race_odds_counter add = 1 } }
 				if = {
 					limit = { root.var:uma_race_odds_counter = 1 }
@@ -1618,6 +1661,12 @@ uma.352 = {
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
+	trigger = {
+		scope:activity ?= {
+			exists = var:uma_race_entry_count
+			NOT = { exists = var:uma_race_completion_reported }
+		}
+	}
 	immediate = {
 		set_variable = { name = uma_race_place_counter value = 0 }
 		scope:activity = {
@@ -1629,6 +1678,7 @@ uma.352 = {
 			ordered_in_list = {
 				variable = uma_race_entries
 				order_by = var:uma_race_score
+				max = uma_race_field_size
 				root = { change_variable = { name = uma_race_place_counter add = 1 } }
 				set_variable = { name = uma_race_rank value = root.var:uma_race_place_counter }
 				if = { limit = { root.var:uma_race_place_counter = 1 } save_scope_as = uma_race_winner save_scope_as = uma_race_first }

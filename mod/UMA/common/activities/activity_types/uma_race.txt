@@ -1,12 +1,12 @@
 ﻿activity_uma_race = {
 	is_shown = {
+		has_trait = uma_trainer
+		exists = court_position:uma_racehorse_court_position
 		OR = {
 			is_ai = no
 			uma_calendar_race_ready_trigger = yes
 			uma_g3_host_approved_trigger = yes
 		}
-		has_trait = uma_trainer
-		exists = court_position:uma_racehorse_court_position
 	}
 
 	can_start_showing_failures_only = {
@@ -82,6 +82,7 @@
 	province_filter = capital
 	ai_province_filter = capital
 	ai_will_select_province = 100
+	ai_check_interval = 1
 	max_province_icons = 1
 	allow_zero_guest_invites = yes
 	open_invite = yes
@@ -119,6 +120,7 @@
 						AND = {
 							NOT = { uma_breeders_association_active_trigger = yes }
 							highest_held_title_tier >= tier_kingdom
+							trigger_if = { limit = { is_ai = yes } gold >= uma_race_host_cost_g2 }
 						}
 					}
 				}
@@ -133,6 +135,7 @@
 						AND = {
 							NOT = { uma_breeders_association_active_trigger = yes }
 							highest_held_title_tier >= tier_empire
+							trigger_if = { limit = { is_ai = yes } gold >= uma_race_host_cost_g1 }
 						}
 					}
 				}
@@ -151,12 +154,15 @@
 
 	on_start = {
 		uma_snapshot_race_booking_effect = yes
+		uma_hold_ai_racehorse_in_court_effect = yes
 	}
 
 	on_invalidated = {
+		uma_release_ai_racehorse_marriage_hold_effect = yes
 		uma_record_race_default_effect = yes
 	}
 	on_host_death = {
+		uma_release_ai_racehorse_marriage_hold_effect = yes
 		uma_record_race_default_effect = yes
 	}
 
@@ -183,8 +189,13 @@
 			on_end = {
 				if = {
 					limit = { this = scope:host }
-					scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
-					scope:host = { trigger_event = uma.352 }
+					scope:activity = { uma_release_ai_racehorse_marriage_hold_effect = yes }
+					if = {
+						limit = { scope:activity = { exists = var:uma_race_entry_count } }
+						scope:activity.special_guest:uma_racehorse = { save_scope_as = uma_racehorse }
+						trigger_event = uma.352
+					}
+					else = { scope:activity = { uma_record_race_default_effect = yes } }
 				}
 			}
 		}
@@ -201,8 +212,17 @@
 		default = reduce_stress_intent
 	}
 	can_be_activity_guest = {
-		has_trait = uma_trainer
-		exists = court_position:uma_racehorse_court_position
+		OR = {
+			AND = {
+				has_trait = uma_trainer
+				exists = court_position:uma_racehorse_court_position
+			}
+			# AI也会用普通宾客筛选来寻找必需席位，因此当前赛马必须能入场。
+			AND = {
+				exists = scope:host.court_position:uma_racehorse_court_position
+				this = scope:host.court_position:uma_racehorse_court_position
+			}
+		}
 	}
 	guest_join_chance = {
 		base = 75
