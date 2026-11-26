@@ -29,9 +29,11 @@
 	}
 
 	on_end = {
-		if = {
-			limit = { exists = var:uma_trainee }
-			var:uma_trainee = { remove_character_flag = uma_visible_trainee_story_member }
+		story_owner ?= {
+			if = {
+				limit = { is_alive = yes var:uma_designated_trainee ?= prev.var:uma_trainee }
+				remove_variable = uma_designated_trainee
+			}
 		}
 	}
 
@@ -43,14 +45,23 @@
 		first_valid = {
 			triggered_effect = {
 				trigger = {
-					OR = {
-						NOT = { exists = var:uma_trainee }
-						story_owner = { is_ai = yes }
-						var:uma_trainee = {
-							OR = {
-								is_alive = no
-								NOT = { has_court_position = uma_trainee_court_position }
-							}
+					story_owner ?= {
+						uma_personal_training_available_trigger = yes
+						NOT = { exists = var:uma_designated_trainee }
+						prev.var:uma_trainee ?= {
+							uma_eligible_trainee_trigger = yes
+							employer ?= prev
+						}
+					}
+				}
+				effect = { story_owner = { set_variable = { name = uma_designated_trainee value = prev.var:uma_trainee } } }
+			}
+			triggered_effect = {
+				trigger = {
+					NOT = {
+						story_owner ?= {
+							uma_has_designated_trainee_trigger = yes
+							var:uma_designated_trainee ?= prev.var:uma_trainee
 						}
 					}
 				}
@@ -62,7 +73,7 @@
 	effect_group = {
 		months = 12
 		trigger = {
-			story_owner = { is_ai = no }
+			story_owner ?= { uma_has_designated_trainee_trigger = yes var:uma_designated_trainee ?= prev.var:uma_trainee }
 			exists = var:uma_trainee
 			exists = var:uma_story_motivation
 			exists = var:uma_story_heart
@@ -72,7 +83,6 @@
 				is_alive = yes
 				age >= 6
 				age < 16
-				has_court_position = uma_trainee_court_position
 			}
 		}
 		first_valid = {

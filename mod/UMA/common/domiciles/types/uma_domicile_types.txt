@@ -1,6 +1,6 @@
 ﻿uma_breeder_estate = {
 	allowed_for_character = {
-		has_government = uma_tracen_academy_government
+		government_has_flag = uma_government_is_tracen_academy
 	}
 
 	rename_window = primary_title

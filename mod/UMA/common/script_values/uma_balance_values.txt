@@ -22,12 +22,16 @@ uma_cross_court_breeding_double_winner_multiplier = 1.5
 uma_cross_court_breeding_cooldown_years = 3
 
 # UMA-060：特雷森合作席位。费用、期限和基础容量均留待最终数值平衡。
+uma_tracen_founding_cost = 1500
+uma_tracen_estate_second_stage_cost = 1000
+uma_tracen_estate_third_stage_cost = 2000
 uma_tracen_cooperation_fee = 500
 uma_tracen_cooperation_years = 5
 uma_tracen_cooperation_slot_limit = 2
 
 # UMA-060：担当进修第一版。委派期间不解除担当职位，避免中断玩家的可见故事循环。
 uma_tracen_study_years = 1
+uma_tracen_study_cleanup_months = 13
 uma_tracen_study_birthday_growth = 10
 uma_tracen_study_completion_growth = 15
 uma_tracen_study_motivation_gain = 10
@@ -246,9 +250,11 @@ uma_race_hp_sprint = 600
 uma_race_hp_mile = 800
 uma_race_hp_medium = 1050
 uma_race_hp_long = 1400
+uma_race_gold_trainer_points_per_level = 25
 
 # 每场大赛固定十二席；真实到场者优先，不足部分按赛事等级生成训练员—马娘组合。
 uma_race_field_size = 12
+uma_named_g1_guest_chance = 15
 uma_race_npc_bonus_b = 220
 uma_race_npc_bonus_a = 280
 uma_race_npc_bonus_s = 340

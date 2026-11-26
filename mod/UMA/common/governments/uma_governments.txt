@@ -17,8 +17,7 @@
 	vassal_contract_group = feudal_vassal
 	domicile_type = uma_breeder_estate
 	can_get_government = {
-		exists = global_var:uma_tracen_academy_title
-		has_title = global_var:uma_tracen_academy_title
+		global_var:uma_tracen_academy_title ?= { is_landless_type_title = no holder = root }
 	}
 
 	ai = { use_legends = yes }
@@ -36,6 +35,40 @@
 	}
 
 	possible_grant_vassal_governments = { feudal_government clan_government tribal_government republic_government theocracy_government }
+	color = hsv{ 0.91 0.55 0.92 }
+	realm_mask_offset = { 0.0 0.02 }
+	realm_mask_scale = { 0.96 0.96 }
+}
+
+uma_tracen_estate_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		landless_playable = yes
+		sticky_government = yes
+		can_have_vassal_suzerain = yes
+		disable_regnal_numbers = yes
+	}
+
+	domicile_type = uma_breeder_estate
+	can_get_government = {
+		OR = {
+			has_character_flag = uma_founding_tracen_estate
+			global_var:uma_tracen_academy_title ?= { is_landless_type_title = yes holder = root }
+		}
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.25
+		monthly_lifestyle_xp_gain_mult = 0.05
+	}
+
+	flags = {
+		uma_government_is_tracen_academy
+		cannot_be_vassal_or_liege
+		government_uses_domicile_but_not_adventurer
+	}
+
 	color = hsv{ 0.91 0.55 0.92 }
 	realm_mask_offset = { 0.0 0.02 }
 	realm_mask_scale = { 0.96 0.96 }

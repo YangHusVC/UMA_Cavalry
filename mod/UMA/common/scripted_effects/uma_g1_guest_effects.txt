@@ -1,0 +1,63 @@
+﻿# 供史实角色定义调用。RACE_ID 沿用七场固定 G1 的赛历编号，TRAINER 是该角色的训练员。
+uma_register_named_g1_guest_effect = {
+	if = {
+		limit = {
+			$RACE_ID$ >= 1
+			$RACE_ID$ <= 7
+			is_alive = yes
+			has_trait = uma_horse_girl
+			NOT = { has_character_flag = uma_named_g1_guest_appeared }
+			$TRAINER$ ?= { is_alive = yes has_trait = uma_trainer }
+		}
+		set_variable = { name = uma_named_g1_guest_race_id value = $RACE_ID$ }
+		set_variable = { name = uma_named_g1_guest_trainer value = $TRAINER$ }
+		save_temporary_scope_as = uma_named_g1_guest
+		title:d_uma_breeders_association = {
+			if = {
+				limit = { NOT = { is_target_in_variable_list = { name = uma_named_g1_guests target = scope:uma_named_g1_guest } } }
+				add_to_variable_list = { name = uma_named_g1_guests target = scope:uma_named_g1_guest }
+			}
+		}
+	}
+}
+
+# 真人训练员席位安排完毕后才从本场的独立彩蛋池抽签。
+uma_select_named_g1_guest_effect = {
+	if = {
+		limit = {
+			var:uma_race_entry_count < uma_race_field_size
+			exists = var:uma_activity_g1_id
+			title:d_uma_breeders_association = { has_variable_list = uma_named_g1_guests }
+		}
+		random = {
+			chance = uma_named_g1_guest_chance
+			title:d_uma_breeders_association = {
+				random_in_list = {
+					variable = uma_named_g1_guests
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_ai = yes
+						is_landed = no
+						is_imprisoned = no
+						is_travelling = no
+						has_trait = uma_horse_girl
+						var:uma_named_g1_guest_race_id = scope:activity.var:uma_activity_g1_id
+						var:uma_named_g1_guest_trainer ?= { is_alive = yes is_ai = yes is_imprisoned = no has_trait = uma_trainer }
+						NOR = {
+							has_character_flag = uma_named_g1_guest_appeared
+							has_character_flag = uma_race_entry_reserved
+							has_court_position = uma_racehorse_court_position
+						}
+					}
+					set_variable = { name = uma_race_trainer value = var:uma_named_g1_guest_trainer }
+					add_character_flag = uma_named_g1_guest_appeared
+					scope:activity = {
+						add_to_variable_list = { name = uma_race_entries target = prev }
+						change_variable = { name = uma_race_entry_count add = 1 }
+					}
+				}
+			}
+		}
+	}
+}

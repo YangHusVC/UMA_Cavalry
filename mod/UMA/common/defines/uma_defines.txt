@@ -22,5 +22,6 @@
 		"ecclesiastical_government"
 		"merchant_government"
 		"uma_tracen_academy_government"
+		"uma_tracen_estate_government"
 	}
 }

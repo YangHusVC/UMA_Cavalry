@@ -3,7 +3,7 @@
 		is_ai = no
 		has_trait = uma_trainer
 		OR = {
-			exists = court_position:uma_trainee_court_position
+			uma_has_designated_trainee_trigger = yes
 			exists = court_position:uma_teacher_court_position
 			exists = court_position:uma_breeding_mare_court_position
 		}
@@ -14,7 +14,7 @@
 		is_available = yes
 		gold >= uma_date_activity_cost
 		OR = {
-			exists = court_position:uma_trainee_court_position
+			uma_has_designated_trainee_trigger = yes
 			exists = court_position:uma_teacher_court_position
 			exists = court_position:uma_breeding_mare_court_position
 		}
@@ -30,7 +30,7 @@
 			is_alive = yes
 			employer = scope:host
 			OR = {
-				has_court_position = uma_trainee_court_position
+				uma_is_designated_trainee_trigger = { TRAINER = scope:host }
 				has_court_position = uma_teacher_court_position
 				has_court_position = uma_breeding_mare_court_position
 			}
@@ -86,7 +86,7 @@
 	can_be_activity_guest = {
 		employer = scope:host
 		OR = {
-			has_court_position = uma_trainee_court_position
+			uma_is_designated_trainee_trigger = { TRAINER = scope:host }
 			has_court_position = uma_teacher_court_position
 			has_court_position = uma_breeding_mare_court_position
 		}
@@ -100,7 +100,7 @@
 				employer = scope:host
 				is_alive = yes
 				OR = {
-					has_court_position = uma_trainee_court_position
+					uma_is_designated_trainee_trigger = { TRAINER = scope:host }
 					has_court_position = uma_teacher_court_position
 					has_court_position = uma_breeding_mare_court_position
 				}

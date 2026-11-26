@@ -869,7 +869,7 @@ uma_clamp_training_state_effect = {
 		}
 		add_character_flag = uma_heart_maxed_before_adult
 		if = {
-			limit = { exists = employer employer = { is_ai = no } }
+		limit = { employer ?= { is_ai = no var:uma_designated_trainee ?= prev } }
 			save_scope_as = uma_early_heart_trainee
 			employer = { trigger_event = { id = uma.310 } }
 		}
@@ -1211,6 +1211,7 @@ uma_add_horse_lover_route_experience_effect = {
 }
 
 uma_graduate_trainee_effect = {
+	save_scope_as = uma_story_trainee
 	set_variable = { name = uma_graduation_total value = var:uma_speed }
 	change_variable = { name = uma_graduation_total add = var:uma_stamina }
 	change_variable = { name = uma_graduation_total add = var:uma_power }
@@ -1219,7 +1220,7 @@ uma_graduate_trainee_effect = {
 
 	if = {
 		limit = { var:uma_graduation_total >= uma_graduation_excellent_total }
-		scope:liege = {
+	scope:uma_graduating_trainer = {
 			uma_add_teacher_route_experience_effect = {
 				POINTS = 30
 			}
@@ -1227,78 +1228,75 @@ uma_graduate_trainee_effect = {
 	}
 	else_if = {
 		limit = { var:uma_graduation_total >= uma_graduation_good_total }
-		scope:liege = {
+	scope:uma_graduating_trainer = {
 			uma_add_teacher_route_experience_effect = {
 				POINTS = 20
 			}
 		}
 	}
 	else = {
-		scope:liege = {
+	scope:uma_graduating_trainer = {
 			uma_add_teacher_route_experience_effect = {
 				POINTS = 10
 			}
 		}
+	}
+	scope:uma_graduating_trainer = {
+		uma_clear_designated_trainee_effect = yes
+		trigger_event = uma.309
 	}
 }
 
 uma_sync_trainee_story_effect = {
 	if = {
 		limit = {
-			exists = employer
-			employer = { any_owned_story = { type = uma_trainee_story_cycle } }
+			employer ?= { var:uma_designated_trainee ?= prev }
 		}
+		save_temporary_scope_as = uma_updated_trainee
 		employer = {
 			every_owned_story = {
 				limit = {
 						story_type = uma_trainee_story_cycle
-					var:uma_trainee = root
+					var:uma_trainee ?= scope:uma_updated_trainee
 				}
-				set_variable = { name = uma_story_motivation value = root.var:uma_motivation }
-				set_variable = { name = uma_story_heart value = root.var:uma_heart }
+				set_variable = { name = uma_story_motivation value = scope:uma_updated_trainee.var:uma_motivation }
+				set_variable = { name = uma_story_heart value = scope:uma_updated_trainee.var:uma_heart }
 			}
 		}
 	}
 }
 
-uma_start_trainee_story_effect = {
+uma_designate_trainee_effect = {
 	if = {
-		limit = { scope:liege = { is_ai = no } }
-		scope:liege = {
-			every_owned_story = {
-					limit = { story_type = uma_trainee_story_cycle }
-				end_story = yes
+		limit = {
+			uma_personal_training_available_trigger = yes
+			scope:recipient ?= {
+				uma_eligible_trainee_trigger = yes
+				employer ?= prev
 			}
-			create_story = {
-				type = uma_trainee_story_cycle
-				save_scope_as = uma_trainee_story
-			}
+		}
+		uma_clear_designated_trainee_effect = yes
+		set_variable = { name = uma_designated_trainee value = scope:recipient }
+		create_story = {
+			type = uma_trainee_story_cycle
+			save_scope_as = uma_trainee_story
 		}
 		scope:uma_trainee_story = {
-			set_variable = { name = uma_trainee value = root }
-			set_variable = { name = uma_story_motivation value = root.var:uma_motivation }
-			set_variable = { name = uma_story_heart value = root.var:uma_heart }
+			set_variable = { name = uma_trainee value = scope:recipient }
+			set_variable = { name = uma_story_motivation value = scope:recipient.var:uma_motivation }
+			set_variable = { name = uma_story_heart value = scope:recipient.var:uma_heart }
 		}
-		add_character_flag = uma_visible_trainee_story_member
-		save_scope_as = uma_story_trainee
-		scope:liege = { trigger_event = { id = uma.307 } }
+		scope:recipient = { save_scope_as = uma_story_trainee }
+		trigger_event = uma.307
 	}
 }
 
-uma_end_trainee_story_effect = {
-	if = {
-		limit = { exists = scope:liege }
-		scope:liege = {
-			every_owned_story = {
-				limit = {
-						story_type = uma_trainee_story_cycle
-					var:uma_trainee = root
-				}
-				end_story = yes
-			}
-		}
+uma_clear_designated_trainee_effect = {
+	remove_variable = uma_designated_trainee
+	every_owned_story = {
+		limit = { story_type = uma_trainee_story_cycle }
+		end_story = yes
 	}
-	remove_character_flag = uma_visible_trainee_story_member
 }
 
 uma_teacher_yearly_training_effect = {
@@ -1544,15 +1542,6 @@ uma_advance_champion_horse_girl_trait_effect = {
 	else_if = { limit = { has_trait = uma_champion_horse_girl_2 } remove_trait = uma_champion_horse_girl_2 add_trait = uma_champion_horse_girl_3 }
 	else_if = { limit = { has_trait = uma_champion_horse_girl_1 } remove_trait = uma_champion_horse_girl_1 add_trait = uma_champion_horse_girl_2 }
 	else = { add_trait = uma_champion_horse_girl_1 }
-}
-
-uma_advance_champion_trainer_trait_effect = {
-	if = { limit = { has_trait = uma_champion_trainer_5 } }
-	else_if = { limit = { has_trait = uma_champion_trainer_4 } remove_trait = uma_champion_trainer_4 add_trait = uma_champion_trainer_5 }
-	else_if = { limit = { has_trait = uma_champion_trainer_3 } remove_trait = uma_champion_trainer_3 add_trait = uma_champion_trainer_4 }
-	else_if = { limit = { has_trait = uma_champion_trainer_2 } remove_trait = uma_champion_trainer_2 add_trait = uma_champion_trainer_3 }
-	else_if = { limit = { has_trait = uma_champion_trainer_1 } remove_trait = uma_champion_trainer_1 add_trait = uma_champion_trainer_2 }
-	else = { add_trait = uma_champion_trainer_1 }
 }
 
 uma_generate_ability_factor_effect = {
@@ -1994,6 +1983,18 @@ uma_initialize_race_phases_effect = {
 	# 中盘：耐力维持速度，智慧控制位置，节奏技能在这里发挥作用。
 	set_variable = { name = uma_race_middle_score value = var:uma_stamina }
 	change_variable = { name = uma_race_middle_score add = { value = var:uma_wisdom multiply = 0.5 } }
+	if = {
+		limit = {
+			var:uma_race_trainer ?= { is_alive = yes exists = var:uma_gold_trainer_route_level }
+		}
+		change_variable = {
+			name = uma_race_middle_score
+			add = {
+				value = var:uma_race_trainer.var:uma_gold_trainer_route_level
+				multiply = uma_race_gold_trainer_points_per_level
+			}
+		}
+	}
 	if = {
 		limit = { has_trait = uma_race_skill_pace }
 		change_variable = { name = uma_race_middle_score add = 150 }

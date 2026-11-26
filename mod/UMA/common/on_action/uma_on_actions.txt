@@ -116,6 +116,17 @@ uma_on_birthday = {
 					uma_teacher_yearly_training_effect = yes
 				}
 			}
+			if = {
+				limit = {
+					age = 16
+					employer ?= {
+						uma_personal_training_available_trigger = yes
+						var:uma_designated_trainee ?= prev
+					}
+				}
+				employer = { save_scope_as = uma_graduating_trainer }
+				uma_graduate_trainee_effect = yes
+			}
 			uma_lifespan_birthday_effect = yes
 		}
 		else_if = {
@@ -155,6 +166,18 @@ on_death = {
 		uma_association_elder_on_death
 		uma_hall_of_fame_on_death
 		uma_recurring_racehorse_on_death
+		uma_named_g1_guest_on_death
+	}
+}
+
+uma_named_g1_guest_on_death = {
+	effect = {
+		if = {
+			limit = { exists = var:uma_named_g1_guest_race_id }
+			title:d_uma_breeders_association = {
+				remove_list_variable = { name = uma_named_g1_guests target = root }
+			}
+		}
 	}
 }
 
@@ -295,6 +318,10 @@ uma_tracen_cooperator_on_death = {
 uma_tracen_student_on_death = {
 	effect = {
 		if = {
+			limit = { exists = var:uma_tracen_study_sponsor }
+			uma_release_tracen_study_place_effect = yes
+		}
+		else_if = {
 			limit = { has_character_modifier = uma_tracen_student_modifier }
 			save_scope_as = uma_tracen_dead_student
 			employer ?= {
@@ -310,6 +337,15 @@ uma_tracen_student_on_death = {
 	}
 }
 
+uma_tracen_student_arrived = {
+	trigger = { exists = var:uma_tracen_study_sponsor }
+	effect = { uma_start_tracen_course_effect = yes }
+}
+
+uma_tracen_student_returned = {
+	effect = { set_location_to_default = yes }
+}
+
 # 主资助者死亡不会摧毁学园；由当前学园长的直属领主接任资助关系。
 # 若学园长独立，则学园长本人暂代主资助者，避免变量永久指向死者。
 uma_tracen_patron_on_death = {
@@ -318,6 +354,7 @@ uma_tracen_patron_on_death = {
 			limit = {
 				exists = global_var:uma_tracen_academy_title
 				global_var:uma_tracen_academy_title = {
+				is_landless_type_title = no
 					var:uma_tracen_main_patron ?= root
 					exists = holder
 				}
@@ -347,7 +384,7 @@ uma_tracen_patron_on_death = {
 }
 
 # UMA-059/061：人物池已负责自动选出或生成新学园长。
-# 这里只维护男爵领机构的政体、标记、撤销保护和主资助关系，不再手工改授头衔。
+# 维护学园长标记、旧版男爵领保护与新版庄园契约。
 on_title_gain = {
 	on_actions = { uma_tracen_title_on_gain }
 }
@@ -412,7 +449,20 @@ uma_tracen_title_on_gain = {
 				save_scope_as = uma_tracen_title
 			}
 
-			change_government = uma_tracen_academy_government
+			if = {
+				limit = { scope:title = { is_landless_type_title = yes } }
+				if = {
+					limit = { NOT = { has_government = uma_tracen_estate_government } }
+					change_government = uma_tracen_estate_government
+				}
+				scope:title = { uma_refresh_tracen_protector_effect = yes }
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_government = uma_tracen_academy_government } }
+					change_government = uma_tracen_academy_government
+				}
+			}
 			add_character_flag = uma_tracen_headmaster
 			if = {
 				limit = { NOT = { has_realm_law = uma_tracen_headmaster_succession_law } }
@@ -430,7 +480,7 @@ uma_tracen_title_on_gain = {
 			}
 			# 学园男爵领使用不可撤销保护，模拟骑士团驻地的稳定性。
 			if = {
-				limit = { exists = liege }
+				limit = { scope:title = { is_landless_type_title = no } exists = liege }
 				vassal_contract_set_obligation_level = {
 					type = title_revocation_rights
 					level = 1
@@ -440,6 +490,7 @@ uma_tracen_title_on_gain = {
 			# 资助人缺失、死亡或学园转入新领地时，改由现任直属领主承接。
 			if = {
 				limit = {
+					scope:title = { is_landless_type_title = no }
 					OR = {
 						scope:uma_tracen_title = { NOT = { exists = var:uma_tracen_main_patron } }
 						scope:uma_tracen_title.var:uma_tracen_main_patron ?= {
@@ -470,7 +521,7 @@ uma_tracen_title_on_gain = {
 			}
 
 			if = {
-				limit = { is_ai = no }
+				limit = { is_ai = no scope:uma_tracen_title = { exists = var:uma_tracen_main_patron } }
 				scope:uma_tracen_title = {
 					var:uma_tracen_founder_house = { save_scope_as = uma_tracen_founder_house }
 					var:uma_tracen_main_patron = { save_scope_as = uma_tracen_patron }
@@ -478,6 +529,12 @@ uma_tracen_title_on_gain = {
 				save_scope_as = uma_tracen_headmaster
 				trigger_event = { id = uma.430 }
 			}
+		}
+		if = {
+			limit = {
+				global_var:uma_tracen_academy_title.var:uma_tracen_campus.county ?= { this = scope:title }
+			}
+			global_var:uma_tracen_academy_title = { uma_refresh_tracen_protector_effect = yes }
 		}
 		# UMA-070：选举产生的新持有者继续采用游牧制，头衔名称和马娘推举制也不可自然脱落。
 		if = {
@@ -695,14 +752,20 @@ uma_association_yearly_pulse = {
 uma_legacy_tracen_district_recovery = {
 	effect = {
 		global_var:uma_tracen_academy_title ?= {
-			title_province = {
-				if = {
-					limit = {
-						has_holding = yes
-						has_special_district_slot = no
-						NOT = { has_building_or_higher = uma_tracen_academy_01 }
+			if = {
+				limit = { is_landless_type_title = yes }
+				uma_refresh_tracen_protector_effect = yes
+			}
+			else = {
+				title_province = {
+					if = {
+						limit = {
+							has_holding = yes
+							has_special_district_slot = no
+							NOT = { has_building_or_higher = uma_tracen_academy_01 }
+						}
+						add_special_district = uma_tracen_academy_district
 					}
-					add_special_district = uma_tracen_academy_district
 				}
 			}
 		}

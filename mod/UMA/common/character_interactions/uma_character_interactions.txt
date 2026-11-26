@@ -243,6 +243,28 @@ uma_cross_court_breeding_interaction = {
 	}
 }
 
+uma_designate_trainee_interaction = {
+	icon = designate_favorite
+	category = interaction_category_friendly
+	interface_priority = 135
+	desc = uma_designate_trainee_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			uma_personal_training_available_trigger = yes
+			NOT = { var:uma_designated_trainee ?= scope:recipient }
+		}
+		scope:recipient = {
+			uma_eligible_trainee_trigger = yes
+			employer ?= scope:actor
+		}
+	}
+
+	on_auto_accept = { scope:actor = { uma_designate_trainee_effect = yes } }
+	ai_will_do = { base = 0 }
+}
+
 uma_train_trainee_interaction = {
 	icon = designate_favorite
 	category = interaction_category_friendly
@@ -252,7 +274,7 @@ uma_train_trainee_interaction = {
 
 	is_shown = {
 		scope:actor = { is_ai = no has_trait = uma_trainer }
-		scope:recipient = { has_court_position = uma_trainee_court_position }
+		scope:recipient = { uma_is_designated_trainee_trigger = { TRAINER = scope:actor } }
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = {
@@ -277,7 +299,7 @@ uma_outing_trainee_interaction = {
 
 	is_shown = {
 		scope:actor = { is_ai = no has_trait = uma_trainer }
-		scope:recipient = { has_court_position = uma_trainee_court_position }
+		scope:recipient = { uma_is_designated_trainee_trigger = { TRAINER = scope:actor } }
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = { is_alive = yes NOT = { has_character_flag = uma_personal_training_cooldown } }
@@ -312,7 +334,7 @@ uma_rest_trainee_interaction = {
 
 	is_shown = {
 		scope:actor = { is_ai = no has_trait = uma_trainer }
-		scope:recipient = { has_court_position = uma_trainee_court_position }
+		scope:recipient = { uma_is_designated_trainee_trigger = { TRAINER = scope:actor } }
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = { is_alive = yes NOT = { has_character_flag = uma_personal_training_cooldown } }
@@ -348,13 +370,12 @@ uma_view_training_status_interaction = {
 	}
 }
 
-# UMA-059—UMA-061：玩家选择创始育马者，并从自己直辖伯爵领下选择一座非首府男爵领。
-# 特雷森只占用该男爵领；伯爵领换主时学园作为机构男爵继续存在。
+# UMA-059—UMA-061：指定创始育马者和校址。保护权随驻地伯爵领，庄园随学园头衔。
 uma_found_tracen_academy_interaction = {
 	icon = designate_favorite
 	category = interaction_category_friendly
 	interface_priority = 140
-	desc = uma_found_tracen_academy_interaction_desc
+	desc = uma_found_tracen_estate_interaction_desc
 	common_interaction = yes
 	auto_accept = yes
 
@@ -419,50 +440,9 @@ uma_found_tracen_academy_interaction = {
 		}
 	}
 
-	cost = { gold = 1500 }
+	cost = { gold = uma_tracen_founding_cost }
 
-	on_auto_accept = {
-		scope:actor = { save_scope_as = uma_tracen_patron }
-		scope:recipient = { save_scope_as = uma_tracen_founder }
-		scope:target = { save_scope_as = uma_tracen_title }
-
-		set_global_variable = {
-			name = uma_tracen_academy_title
-			value = scope:uma_tracen_title
-		}
-		scope:uma_tracen_title = {
-			set_variable = {
-				name = uma_tracen_founder_house
-				value = scope:uma_tracen_founder.house
-			}
-			set_variable = {
-				name = uma_tracen_main_patron
-				value = scope:uma_tracen_patron
-			}
-		}
-
-		create_title_and_vassal_change = {
-			type = granted
-			save_scope_as = uma_tracen_grant_change
-			add_claim_on_loss = no
-		}
-		scope:uma_tracen_title = {
-			change_title_holder = {
-				holder = scope:uma_tracen_founder
-				change = scope:uma_tracen_grant_change
-				take_baronies = yes
-			}
-		}
-		resolve_title_and_vassal_change = scope:uma_tracen_grant_change
-
-		scope:uma_tracen_patron = {
-			add_character_modifier = { modifier = uma_tracen_main_patron_modifier }
-		}
-
-		scope:uma_tracen_title.title_province = {
-			add_special_district = uma_tracen_academy_district
-		}
-	}
+	on_auto_accept = { uma_found_tracen_estate_effect = yes }
 
 	ai_will_do = { base = 0 }
 }
@@ -486,7 +466,7 @@ uma_view_tracen_overview_interaction = {
 	is_valid_showing_failures_only = {
 		scope:recipient = {
 			is_alive = yes
-			has_government = uma_tracen_academy_government
+			government_has_flag = uma_government_is_tracen_academy
 		}
 		global_var:uma_tracen_academy_title = {
 			exists = var:uma_tracen_founder_house
@@ -501,9 +481,37 @@ uma_view_tracen_overview_interaction = {
 			var:uma_tracen_founder_house = { save_scope_as = uma_tracen_founder_house }
 			var:uma_tracen_main_patron = { save_scope_as = uma_tracen_patron }
 		}
-		scope:actor = { trigger_event = { id = uma.400 } }
+		if = {
+			limit = { scope:uma_tracen_title = { is_landless_type_title = yes } }
+			scope:uma_tracen_title.var:uma_tracen_campus.title_province = { save_scope_as = uma_tracen_campus }
+			scope:actor = { trigger_event = { id = uma.431 } }
+		}
+		else = { scope:actor = { trigger_event = { id = uma.400 } } }
 	}
 
+	ai_will_do = { base = 0 }
+}
+
+# 由保护人出资，学园长用原生庄园工期升级主楼。
+uma_fund_tracen_estate_interaction = {
+	icon = icon_scheme_learn_language
+	category = interaction_category_friendly
+	interface_priority = 107
+	desc = uma_fund_tracen_estate_interaction_desc
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		global_var:uma_tracen_academy_title ?= {
+			is_landless_type_title = yes
+			holder = scope:recipient
+			var:uma_tracen_main_patron ?= scope:actor
+		}
+	}
+
+	is_valid_showing_failures_only = { uma_tracen_estate_funding_valid_trigger = yes }
+	on_auto_accept = { uma_fund_tracen_estate_expansion_effect = yes }
 	ai_will_do = { base = 0 }
 }
 
@@ -526,12 +534,12 @@ uma_request_tracen_cooperation_interaction = {
 		scope:recipient = {
 			is_alive = yes
 			has_character_flag = uma_tracen_headmaster
-			has_government = uma_tracen_academy_government
+			government_has_flag = uma_government_is_tracen_academy
 		}
 		scope:actor != scope:recipient
-		scope:actor.top_liege = scope:recipient.top_liege
 		global_var:uma_tracen_academy_title = {
 			holder = scope:recipient
+			var:uma_tracen_main_patron ?= { top_liege = scope:actor.top_liege }
 			NOT = { var:uma_tracen_main_patron = scope:actor }
 		}
 	}
@@ -572,7 +580,7 @@ uma_request_tracen_cooperation_interaction = {
 	ai_will_do = { base = 0 }
 }
 
-# UMA-060：主资助者或有效合作方把自己当前的担当委派到特雷森进修一年。
+# UMA-060：主资助者或有效合作方把当前担当送到特雷森，抵达后开始一年课程。
 # 担当职位和玩家故事循环均保留；学园收益在原有静默生日成长上叠加。
 uma_send_trainee_to_tracen_interaction = {
 	icon = icon_scheme_learn_language
@@ -588,12 +596,12 @@ uma_send_trainee_to_tracen_interaction = {
 			is_alive = yes
 			is_landed = yes
 			has_trait = uma_trainer
-			exists = court_position:uma_trainee_court_position
+			uma_has_designated_trainee_trigger = yes
 		}
 		scope:recipient = {
 			is_alive = yes
 			has_character_flag = uma_tracen_headmaster
-			has_government = uma_tracen_academy_government
+			government_has_flag = uma_government_is_tracen_academy
 		}
 		global_var:uma_tracen_academy_title = {
 			holder = scope:recipient
@@ -611,40 +619,20 @@ uma_send_trainee_to_tracen_interaction = {
 		scope:actor = {
 			NOT = { has_character_flag = uma_tracen_study_cooldown }
 			NOT = { exists = var:uma_tracen_current_student }
-			court_position:uma_trainee_court_position = {
+			var:uma_designated_trainee = {
 				is_alive = yes
 				has_trait = uma_horse_girl
 				age >= 6
 				age < 16
+				is_travelling = no
+				is_imprisoned = no
+				NOT = { exists = var:uma_tracen_study_sponsor }
 				NOT = { has_character_modifier = uma_tracen_student_modifier }
 			}
 		}
 	}
 
-	on_auto_accept = {
-		scope:recipient = { save_scope_as = uma_tracen_study_headmaster }
-		scope:actor = {
-			court_position:uma_trainee_court_position = { save_scope_as = uma_tracen_student }
-			set_variable = {
-				name = uma_tracen_current_student
-				value = scope:uma_tracen_student
-			}
-			add_character_flag = {
-				flag = uma_tracen_study_cooldown
-				years = uma_tracen_study_years
-			}
-		}
-		scope:uma_tracen_student = {
-			add_character_modifier = {
-				modifier = uma_tracen_student_modifier
-				years = uma_tracen_study_years
-			}
-		}
-		scope:actor = {
-			trigger_event = { id = uma.420 }
-			trigger_event = { id = uma.421 years = uma_tracen_study_years }
-		}
-	}
+	on_auto_accept = { uma_dispatch_tracen_student_effect = yes }
 
 	ai_will_do = { base = 0 }
 }

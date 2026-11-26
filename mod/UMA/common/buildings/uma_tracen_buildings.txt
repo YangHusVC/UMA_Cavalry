@@ -25,7 +25,7 @@ uma_tracen_academy_02 = {
 	construction_time = @uma_tracen_build_time
 	type_icon = "special_buildings/university.dds"
 	can_construct_potential = {
-		scope:holder = { has_government = uma_tracen_academy_government }
+		uma_tracen_campus_upgrade_trigger = yes
 	}
 	cost = { gold = 1500 }
 	character_modifier = {
@@ -48,7 +48,7 @@ uma_tracen_academy_03 = {
 	construction_time = @uma_tracen_build_time
 	type_icon = "special_buildings/university.dds"
 	can_construct_potential = {
-		scope:holder = { has_government = uma_tracen_academy_government }
+		uma_tracen_campus_upgrade_trigger = yes
 	}
 	cost = { gold = 2500 }
 	character_modifier = {

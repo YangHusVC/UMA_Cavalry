@@ -1,0 +1,14 @@
+﻿uma_tracen_protection = {
+	is_tributary = yes
+	is_beneficiary_relationship = yes
+	suzerain_line_type = line_suzerain
+	tributary_line_type = line_tributary
+	tributary_heir_succession = yes
+	suzerain_heir_succession = yes
+	tributary_can_break_free = { always = no }
+	is_valid_tributary_contract = {
+		is_landless_ruler = yes
+		has_government = uma_tracen_estate_government
+		scope:suzerain = { is_landed = yes }
+	}
+}

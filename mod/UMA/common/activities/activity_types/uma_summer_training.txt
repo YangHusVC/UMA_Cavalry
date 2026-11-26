@@ -2,14 +2,14 @@
 	is_shown = {
 		is_ai = no
 		has_trait = uma_trainer
-		exists = court_position:uma_trainee_court_position
+		uma_has_designated_trainee_trigger = yes
 	}
 
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_uma_summer_training }
 		is_available = yes
 		gold >= uma_summer_training_cost
-		exists = court_position:uma_trainee_court_position
+		uma_has_designated_trainee_trigger = yes
 	}
 
 	is_valid = {
@@ -17,7 +17,13 @@
 			is_alive = yes
 			is_imprisoned = no
 			is_incapable = no
-			exists = court_position:uma_trainee_court_position
+			uma_has_designated_trainee_trigger = yes
+		}
+		trigger_if = {
+			limit = { exists = scope:activity.special_guest:uma_summer_trainee }
+			scope:activity.special_guest:uma_summer_trainee = {
+				uma_is_designated_trainee_trigger = { TRAINER = scope:host }
+			}
 		}
 	}
 
@@ -76,7 +82,7 @@
 		default = reduce_stress_intent
 	}
 	can_be_activity_guest = {
-		has_court_position = uma_trainee_court_position
+		uma_is_designated_trainee_trigger = { TRAINER = scope:host }
 		employer = scope:host
 	}
 	guest_join_chance = { base = 100 }
@@ -85,7 +91,7 @@
 		uma_summer_trainee = {
 			is_required = yes
 			can_pick = {
-				has_court_position = uma_trainee_court_position
+				uma_is_designated_trainee_trigger = { TRAINER = scope:host }
 				employer = scope:host
 				is_alive = yes
 			}

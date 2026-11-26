@@ -1,0 +1,191 @@
+﻿# 首任学园长、校址和保护人由建校交互选定。校址是地图领地，学园头衔持有庄园。
+uma_found_tracen_estate_effect = {
+	scope:recipient = { add_character_flag = uma_founding_tracen_estate }
+	create_domicile_title = {
+		name = uma_tracen_academy_government_realm
+		holder = scope:recipient
+		government = uma_tracen_estate_government
+		tier = county
+		save_scope_as = uma_new_tracen_title
+		suppress_law_messages = yes
+	}
+	if = {
+		limit = { exists = scope:uma_new_tracen_title }
+		set_global_variable = { name = uma_tracen_academy_title value = scope:uma_new_tracen_title }
+		scope:uma_new_tracen_title = {
+			set_definitive_form = yes
+			set_can_be_named_after_dynasty = no
+			set_variable = { name = uma_tracen_campus value = scope:target }
+			set_variable = { name = uma_tracen_founder_house value = scope:recipient.house }
+			uma_refresh_tracen_protector_effect = yes
+		}
+		scope:recipient = {
+			add_character_flag = uma_tracen_headmaster
+			domicile ?= { move_domicile = scope:target.title_province }
+		}
+		scope:target.title_province = { add_special_district = uma_tracen_academy_district }
+	}
+	else = { scope:actor = { add_gold = uma_tracen_founding_cost } }
+	scope:recipient = { remove_character_flag = uma_founding_tracen_estate }
+}
+
+# 在学园或驻地伯爵领换主时同步保护契约和保护人收益。年度脉冲修复旧存档的脱节数据。
+uma_refresh_tracen_protector_effect = {
+	if = {
+		limit = {
+			is_landless_type_title = yes
+			holder ?= { is_alive = yes }
+			var:uma_tracen_campus.county.holder ?= { is_alive = yes }
+		}
+		var:uma_tracen_campus.county.holder = { save_temporary_scope_as = uma_new_tracen_protector }
+		if = {
+			limit = { NOT = { var:uma_tracen_main_patron ?= scope:uma_new_tracen_protector } }
+			var:uma_tracen_main_patron ?= {
+				if = { limit = { is_alive = yes } remove_character_modifier = uma_tracen_main_patron_modifier }
+			}
+			set_variable = { name = uma_tracen_main_patron value = scope:uma_new_tracen_protector }
+		}
+		scope:uma_new_tracen_protector = {
+			if = {
+				limit = { NOT = { has_character_modifier = uma_tracen_main_patron_modifier } }
+				add_character_modifier = uma_tracen_main_patron_modifier
+			}
+		}
+		holder = {
+			if = {
+				limit = { NOT = { suzerain ?= scope:uma_new_tracen_protector } }
+				start_tributary = {
+					contract_group = uma_tracen_protection
+					suzerain = scope:uma_new_tracen_protector
+				}
+			}
+		}
+	}
+}
+
+uma_fund_tracen_estate_expansion_effect = {
+	if = {
+		limit = { uma_tracen_estate_funding_valid_trigger = yes }
+		scope:recipient.domicile = {
+			if = {
+				limit = { has_domicile_building = uma_breeder_estate_main_01 }
+				uma_construct_funded_tracen_building_effect = {
+					BUILDING = uma_breeder_estate_main_02
+					COST = uma_tracen_estate_second_stage_cost
+				}
+			}
+			else = {
+				uma_construct_funded_tracen_building_effect = {
+					BUILDING = uma_breeder_estate_main_03
+					COST = uma_tracen_estate_third_stage_cost
+				}
+			}
+		}
+	}
+}
+
+uma_construct_funded_tracen_building_effect = {
+	construct_domicile_building = $BUILDING$
+	if = {
+		limit = { has_domicile_construction = $BUILDING$ }
+		scope:actor = { remove_long_term_gold = $COST$ }
+	}
+}
+
+uma_dispatch_tracen_student_effect = {
+	global_var:uma_tracen_academy_title = {
+		if = {
+			limit = { is_landless_type_title = yes }
+			var:uma_tracen_campus.title_province = { save_scope_as = uma_tracen_study_destination }
+		}
+		else = { title_province = { save_scope_as = uma_tracen_study_destination } }
+	}
+	if = {
+		limit = { exists = scope:uma_tracen_study_destination }
+		scope:actor = {
+			var:uma_designated_trainee = { save_scope_as = uma_tracen_student }
+			set_variable = { name = uma_tracen_current_student value = scope:uma_tracen_student }
+		}
+		scope:uma_tracen_student = {
+			set_variable = { name = uma_tracen_study_sponsor value = scope:actor }
+			set_variable = { name = uma_tracen_study_site value = scope:uma_tracen_study_destination }
+			if = {
+				limit = { location ?= scope:uma_tracen_study_destination }
+				uma_start_tracen_course_effect = yes
+			}
+			else = {
+				start_travel_plan = {
+					destination = scope:uma_tracen_study_destination
+					players_use_planner = no
+					return_trip = no
+					on_arrival_destinations = last
+					on_arrival_on_action = uma_tracen_student_arrived
+				}
+				trigger_event = { id = uma.422 months = 6 }
+			}
+		}
+	}
+}
+
+# 学员保持所属宫廷与担当关系，课程从抵达校址开始。
+uma_start_tracen_course_effect = {
+	save_scope_as = uma_tracen_student
+	if = {
+		limit = {
+			location ?= var:uma_tracen_study_site
+			is_imprisoned = no
+			var:uma_tracen_study_sponsor ?= {
+				is_alive = yes
+				var:uma_designated_trainee ?= scope:uma_tracen_student
+				var:uma_tracen_current_student ?= scope:uma_tracen_student
+			}
+			global_var:uma_tracen_academy_title.holder ?= { is_alive = yes }
+		}
+		global_var:uma_tracen_academy_title.holder = { save_scope_as = uma_tracen_study_headmaster }
+		add_character_modifier = { modifier = uma_tracen_student_modifier years = uma_tracen_study_years }
+		trigger_event = { id = uma.424 days = 1 }
+		var:uma_tracen_study_sponsor = {
+			add_character_flag = { flag = uma_tracen_study_cooldown years = uma_tracen_study_years }
+			trigger_event = { id = uma.420 }
+			trigger_event = { id = uma.421 years = uma_tracen_study_years }
+		}
+		trigger_event = { id = uma.423 months = uma_tracen_study_cleanup_months }
+	}
+	else = { uma_release_tracen_study_place_effect = yes }
+}
+
+uma_release_tracen_study_place_effect = {
+	save_temporary_scope_as = uma_departing_tracen_student
+	var:uma_tracen_study_sponsor ?= {
+		if = {
+			limit = { is_alive = yes var:uma_tracen_current_student ?= scope:uma_departing_tracen_student }
+			remove_variable = uma_tracen_current_student
+		}
+	}
+	remove_variable = uma_tracen_study_sponsor
+	remove_variable = uma_tracen_study_site
+}
+
+uma_return_tracen_student_home_effect = {
+	uma_release_tracen_study_place_effect = yes
+	if = {
+		limit = {
+			is_imprisoned = no
+			is_landed = no
+			is_travelling = no
+			exists = employer.capital_province
+			NOT = { location ?= employer.capital_province }
+		}
+		start_travel_plan = {
+			destination = employer.capital_province
+			players_use_planner = no
+			return_trip = no
+			on_arrival_destinations = last
+			on_arrival_on_action = uma_tracen_student_returned
+		}
+	}
+	else_if = {
+		limit = { is_imprisoned = no is_travelling = no }
+		set_location_to_default = yes
+	}
+}

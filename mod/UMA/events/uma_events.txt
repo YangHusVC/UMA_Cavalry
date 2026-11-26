@@ -829,9 +829,9 @@ uma.320 = {
 	title = uma.320.title
 	desc = uma.320.desc
 	theme = education
-	trigger = { exists = court_position:uma_trainee_court_position }
+	trigger = { scope:activity.special_guest:uma_summer_trainee ?= { uma_is_designated_trainee_trigger = { TRAINER = root } } }
 	immediate = {
-		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+		scope:activity.special_guest:uma_summer_trainee = { save_scope_as = uma_summer_trainee }
 	}
 	left_portrait = { character = scope:uma_summer_trainee animation = personality_bold }
 
@@ -862,9 +862,9 @@ uma.321 = {
 	title = uma.321.title
 	desc = uma.321.desc
 	theme = education
-	trigger = { exists = court_position:uma_trainee_court_position }
+	trigger = { scope:activity.special_guest:uma_summer_trainee ?= { uma_is_designated_trainee_trigger = { TRAINER = root } } }
 	immediate = {
-		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+		scope:activity.special_guest:uma_summer_trainee = { save_scope_as = uma_summer_trainee }
 	}
 	left_portrait = { character = scope:uma_summer_trainee animation = personality_rational }
 
@@ -913,9 +913,9 @@ uma.322 = {
 	title = uma.322.title
 	desc = uma.322.desc
 	theme = education
-	trigger = { exists = court_position:uma_trainee_court_position }
+	trigger = { scope:activity.special_guest:uma_summer_trainee ?= { uma_is_designated_trainee_trigger = { TRAINER = root } } }
 	immediate = {
-		court_position:uma_trainee_court_position = { save_scope_as = uma_summer_trainee }
+		scope:activity.special_guest:uma_summer_trainee = { save_scope_as = uma_summer_trainee }
 	}
 	left_portrait = { character = scope:uma_summer_trainee animation = personality_honorable }
 
@@ -1354,7 +1354,8 @@ uma.351 = {
 					}
 				}
 			}
-			# 真实来宾优先；再从同等级的往届补位组合中找空闲参赛者。
+			uma_select_named_g1_guest_effect = yes
+			# 真实来宾优先，余下席位可复用同等级的往届补位组合。
 			title:d_uma_breeders_association = {
 				every_in_list = {
 					variable = uma_recurring_racehorses
@@ -1728,7 +1729,6 @@ uma.352 = {
 					var:uma_race_trainer ?= {
 						add_gold = 150
 						add_prestige = 200
-						uma_advance_champion_trainer_trait_effect = yes
 						uma_add_gold_trainer_route_experience_effect = { POINTS = 15 }
 					}
 				}
@@ -1896,10 +1896,7 @@ uma.421 = {
 	}
 	immediate = {
 		var:uma_tracen_current_student = { save_scope_as = uma_tracen_student }
-	}
-	left_portrait = { character = scope:uma_tracen_student animation = happiness }
-	option = {
-		name = uma.421.a
+		remove_variable = uma_tracen_current_student
 		scope:uma_tracen_student = {
 			change_variable = { name = uma_speed add = uma_tracen_study_completion_growth }
 			change_variable = { name = uma_stamina add = uma_tracen_study_completion_growth }
@@ -1909,11 +1906,57 @@ uma.421 = {
 			change_variable = { name = uma_motivation add = uma_tracen_study_motivation_gain }
 			uma_clamp_training_state_effect = yes
 			remove_character_modifier = uma_tracen_student_modifier
+			if = {
+				limit = { exists = var:uma_tracen_study_sponsor }
+				uma_return_tracen_student_home_effect = yes
+			}
 		}
 		uma_add_teacher_route_experience_effect = {
 			POINTS = uma_tracen_study_teacher_route_xp
 		}
-		remove_variable = uma_tracen_current_student
+	}
+	left_portrait = { character = scope:uma_tracen_student animation = happiness }
+	option = { name = uma.421.a }
+}
+
+# 不依赖只对有地角色触发的原版旅程取消钩子。
+uma.422 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		exists = var:uma_tracen_study_sponsor
+		NOT = { has_character_modifier = uma_tracen_student_modifier }
+	}
+	immediate = {
+		uma_release_tracen_study_place_effect = yes
+		current_travel_plan ?= {
+			if = {
+				limit = { can_cancel = yes }
+				cancel_travel_plan = yes
+			}
+		}
+	}
+}
+
+# 主办训练员去世或结业事件失效时，学员仍可返回自己的宫廷。
+uma.423 = {
+	type = character_event
+	hidden = yes
+	trigger = { exists = var:uma_tracen_study_sponsor }
+	immediate = { uma_return_tracen_student_home_effect = yes }
+}
+
+# 原版旅程结束后才固定驻地，避免回家结算覆盖抵达回调中的地点。
+uma.424 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		has_character_modifier = uma_tracen_student_modifier
+		exists = var:uma_tracen_study_site
+		is_imprisoned = no
+	}
+	immediate = {
+		set_location = { location = var:uma_tracen_study_site stick_to_location = yes }
 	}
 }
 
@@ -1921,10 +1964,52 @@ uma.421 = {
 uma.430 = {
 	type = character_event
 	title = uma.430.title
-	desc = uma.430.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_title ?= { is_landless_type_title = yes } }
+				desc = uma.430.desc.estate
+			}
+			desc = uma.430.desc
+		}
+	}
 	theme = realm
 	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
 	option = { name = uma.430.a }
+}
+
+# UMA-061：保护人与合作伙伴可直接查看校址和庄园当前主楼。
+uma.431 = {
+	type = character_event
+	title = uma.400.title
+	desc = {
+		desc = uma.431.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+				desc = uma.431.estate.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_estate_main_02 } }
+				desc = uma.431.estate.2
+			}
+			desc = uma.431.estate.1
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_title = { variable_list_size = { name = uma_tracen_cooperators value >= 2 } } }
+				desc = uma.431.seats.full
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_title = { variable_list_size = { name = uma_tracen_cooperators value = 1 } } }
+				desc = uma.431.seats.one
+			}
+			desc = uma.431.seats.empty
+		}
+	}
+	theme = realm
+	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
+	option = { name = uma.400.a }
 }
 
 # UMA-058：活动开场由举办者选择宣传重心；它会改变最终的传播概率。

@@ -74,18 +74,78 @@ uma_tracen_cooperation_offer_valid_trigger = {
 	scope:recipient = {
 		is_alive = yes
 		has_character_flag = uma_tracen_headmaster
-		has_government = uma_tracen_academy_government
+		government_has_flag = uma_government_is_tracen_academy
 	}
 	scope:actor != scope:recipient
-	scope:actor.top_liege = scope:recipient.top_liege
 	global_var:uma_tracen_academy_title ?= {
 		holder = scope:recipient
+		var:uma_tracen_main_patron ?= { top_liege = scope:actor.top_liege }
 		NOT = { var:uma_tracen_main_patron = scope:actor }
 		NOT = { is_target_in_variable_list = { name = uma_tracen_cooperators target = scope:actor } }
 		OR = {
 			NOT = { has_variable_list = uma_tracen_cooperators }
 			variable_list_size = { name = uma_tracen_cooperators value < uma_tracen_cooperation_slot_limit }
 		}
+	}
+}
+
+uma_tracen_estate_funding_valid_trigger = {
+	global_var:uma_tracen_academy_title ?= {
+		is_landless_type_title = yes
+		holder = scope:recipient
+		var:uma_tracen_main_patron ?= scope:actor
+	}
+	scope:actor = { is_available = yes is_at_war = no }
+	scope:recipient.domicile ?= {
+		is_domicile_type = uma_breeder_estate
+		has_ongoing_domicile_construction = no
+		OR = {
+			AND = {
+				has_domicile_building = uma_breeder_estate_main_01
+				scope:actor.gold >= uma_tracen_estate_second_stage_cost
+			}
+			AND = {
+				has_domicile_building = uma_breeder_estate_main_02
+				scope:actor.gold >= uma_tracen_estate_third_stage_cost
+			}
+		}
+	}
+}
+
+uma_tracen_campus_upgrade_trigger = {
+	OR = {
+		scope:holder ?= { has_government = uma_tracen_academy_government }
+		global_var:uma_tracen_academy_title.var:uma_tracen_campus.title_province ?= { this = root }
+	}
+}
+
+uma_personal_training_available_trigger = {
+	is_alive = yes
+	is_ai = no
+	is_landed = yes
+	has_trait = uma_trainer
+	NOT = { exists = court_position:uma_teacher_court_position }
+}
+
+uma_eligible_trainee_trigger = {
+	is_alive = yes
+	has_trait = uma_horse_girl
+	age >= 6
+	age < 16
+}
+
+uma_has_designated_trainee_trigger = {
+	uma_personal_training_available_trigger = yes
+	var:uma_designated_trainee ?= {
+		uma_eligible_trainee_trigger = yes
+		employer ?= prev
+	}
+}
+
+uma_is_designated_trainee_trigger = {
+	$TRAINER$ ?= {
+		var:uma_designated_trainee ?= prev
+		uma_has_designated_trainee_trigger = yes
 	}
 }
 
