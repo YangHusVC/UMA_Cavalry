@@ -1,0 +1,142 @@
+﻿uma_initialize_date_weather_effect = {
+	# Weather: 0 clear, 1 showers, 2 overcast, 3 heavy rain, 4 wind, 5 snow showers, 6 heavy snow.
+	if = {
+		limit = {
+			var:uma_standard_date_venue ?= {
+				OR = { terrain = desert terrain = desert_mountains terrain = oasis }
+			}
+		}
+		random_list = {
+			55 = { set_variable = { name = uma_standard_date_weather value = 0 } }
+			30 = { set_variable = { name = uma_standard_date_weather value = 2 } }
+			15 = { set_variable = { name = uma_standard_date_weather value = 4 } }
+		}
+	}
+	else_if = {
+		limit = { var:uma_standard_date_venue ?= { terrain = mountains } }
+		random_list = {
+			20 = { set_variable = { name = uma_standard_date_weather value = 0 } }
+			35 = { set_variable = { name = uma_standard_date_weather value = 1 } }
+			12 = { set_variable = { name = uma_standard_date_weather value = 2 } }
+			8 = { set_variable = { name = uma_standard_date_weather value = 3 } }
+			25 = { set_variable = { name = uma_standard_date_weather value = 4 } }
+		}
+	}
+	else = {
+		random_list = {
+			46 = { set_variable = { name = uma_standard_date_weather value = 0 } }
+			23 = { set_variable = { name = uma_standard_date_weather value = 1 } }
+			18 = { set_variable = { name = uma_standard_date_weather value = 2 } }
+			7 = { set_variable = { name = uma_standard_date_weather value = 3 } }
+			6 = { set_variable = { name = uma_standard_date_weather value = 4 } }
+		}
+	}
+	if = {
+		limit = {
+			var:uma_standard_date_venue ?= {
+				OR = {
+					has_province_modifier = winter_mild_modifier
+					has_province_modifier = winter_normal_modifier
+					has_province_modifier = winter_harsh_modifier
+					AND = { terrain = mountains OR = { current_month <= 2 current_month = 12 } }
+				}
+			}
+		}
+		if = {
+			limit = { var:uma_standard_date_weather = 1 }
+			set_variable = { name = uma_standard_date_weather value = 5 }
+		}
+		else_if = {
+			limit = { var:uma_standard_date_weather = 3 }
+			set_variable = { name = uma_standard_date_weather value = 6 }
+		}
+	}
+	if = {
+		limit = {
+			OR = { var:uma_standard_date_weather = 1 var:uma_standard_date_weather = 5 }
+		}
+		random_list = {
+			1 = { uma_set_date_precipitation_window_effect = { FROM = 60 UNTIL = 180 } }
+			1 = { uma_set_date_precipitation_window_effect = { FROM = 180 UNTIL = 360 } }
+			1 = { uma_set_date_precipitation_window_effect = { FROM = 390 UNTIL = 570 } }
+		}
+	}
+	else_if = {
+		limit = { uma_standard_date_severe_weather_trigger = yes }
+		uma_set_date_precipitation_window_effect = { FROM = 0 UNTIL = 900 }
+	}
+}
+
+uma_set_date_precipitation_window_effect = {
+	set_variable = { name = uma_standard_date_precipitation_start value = $FROM$ }
+	set_variable = { name = uma_standard_date_precipitation_end value = $UNTIL$ }
+}
+
+uma_initialize_date_local_schedule_effect = {
+	set_variable = { name = uma_standard_date_rite_start value = 90 }
+	if = {
+		limit = { var:uma_standard_date_venue ?= { religion = religion:islam_religion } }
+		set_variable = { name = uma_standard_date_rite_start value = 300 }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { uma_date_east_asian_venue_trigger = yes current_month = 8 current_day >= 12 current_day <= 16 }
+				AND = { uma_date_east_asian_venue_trigger = no current_month = 5 current_day <= 3 }
+				AND = { current_month = 9 current_day >= 20 current_day <= 23 }
+			}
+		}
+		add_character_flag = uma_date_festival_day
+		add_character_flag = uma_date_market_day
+	}
+	else = {
+		random = {
+			chance = 70
+			add_character_flag = uma_date_market_day
+		}
+	}
+	random = { chance = 55 add_character_flag = uma_date_rite_day }
+
+	var:uma_standard_date_venue.county.holder ?= {
+		save_scope_as = uma_date_local_ruler
+		scope:uma_standard_date_host = {
+			set_variable = { name = uma_date_npc_lord value = scope:uma_date_local_ruler }
+		}
+		primary_spouse ?= {
+			save_scope_as = uma_date_local_spouse
+			scope:uma_standard_date_host = { set_variable = { name = uma_date_npc_spouse value = scope:uma_date_local_spouse } }
+		}
+		cp:councillor_court_chaplain ?= {
+			save_scope_as = uma_date_local_chaplain
+			scope:uma_standard_date_host = { set_variable = { name = uma_date_npc_chaplain value = scope:uma_date_local_chaplain } }
+		}
+		cp:councillor_steward ?= {
+			save_scope_as = uma_date_local_officer
+			scope:uma_standard_date_host = { set_variable = { name = uma_date_npc_officer value = scope:uma_date_local_officer } }
+		}
+		random_courtier = {
+			limit = {
+				has_trait = uma_horse_girl
+				this != scope:uma_standard_date_host.var:uma_standard_date_companion
+				uma_date_local_person_trigger = { HOST = scope:uma_standard_date_host }
+			}
+			save_scope_as = uma_date_local_mare
+			scope:uma_standard_date_host = { set_variable = { name = uma_date_npc_mare value = scope:uma_date_local_mare } }
+		}
+	}
+}
+
+uma_fish_on_standard_date_effect = {
+	remove_character_flag = uma_date_caught_fish
+	remove_character_flag = uma_date_fish_companion
+	if = {
+		limit = { var:uma_standard_date_weather = 2 }
+		random = { chance = 75 add_character_flag = uma_date_caught_fish }
+		random = { chance = 70 add_character_flag = uma_date_fish_companion }
+	}
+	else = {
+		random = { chance = 45 add_character_flag = uma_date_caught_fish }
+		random = { chance = 50 add_character_flag = uma_date_fish_companion }
+	}
+	uma_play_standard_date_scene_effect = { MINUTES = 35 ENERGY = -3 MOOD = 5 SCENE = 27 }
+}

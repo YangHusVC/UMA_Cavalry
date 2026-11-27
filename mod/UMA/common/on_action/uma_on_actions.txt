@@ -115,6 +115,11 @@ uma_on_birthday = {
 					}
 					uma_teacher_yearly_training_effect = yes
 				}
+				uma_ai_training_birthday_effect = yes
+			}
+			if = {
+				limit = { age = 16 }
+				uma_handle_heart_crisis_at_adulthood_effect = yes
 			}
 			if = {
 				limit = {

@@ -44,7 +44,7 @@
 		trigger_event = { id = uma.100 }
 	}
 
-	# UMA-048：每十年只评估一次，AI采用权重为1；一旦成为训练员便不再重复使用。
+	# UMA-048：每十年才评估一次，一旦成为训练员便不再重复招募。
 	ai_potential = {
 		is_ai = yes
 		is_landed = yes
@@ -57,6 +57,10 @@
 	}
 	ai_will_do = {
 		base = 1
+		modifier = {
+			factor = uma_ai_trainer_recruitment_weight
+			always = yes
+		}
 		modifier = {
 			factor = 0
 			gold < 180
@@ -227,19 +231,8 @@ uma_read_training_manual_decision = {
 	}
 
 	is_shown = { is_ai = no has_trait = uma_trainer }
-	is_valid_showing_failures_only = {
-		is_available = yes
-		NOT = { has_character_flag = uma_training_manual_cooldown }
-		OR = {
-			var:uma_teacher_route_level > 0
-			var:uma_gold_trainer_route_level > 0
-			var:uma_horse_lover_route_level > 0
-		}
-	}
-	effect = {
-		add_character_flag = { flag = uma_training_manual_cooldown years = 1 }
-		trigger_event = uma.340
-	}
+	is_valid_showing_failures_only = { always = yes }
+	effect = { trigger_event = uma.343 }
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }

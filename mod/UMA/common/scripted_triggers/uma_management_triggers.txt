@@ -69,7 +69,7 @@ uma_tracen_cooperation_offer_valid_trigger = {
 		is_adult = yes
 		is_landed = yes
 		gold >= uma_tracen_cooperation_fee
-		NOT = { has_character_modifier = uma_tracen_cooperation_modifier }
+		NOT = { exists = var:uma_tracen_cooperation_title }
 	}
 	scope:recipient = {
 		is_alive = yes
@@ -132,6 +132,23 @@ uma_eligible_trainee_trigger = {
 	has_trait = uma_horse_girl
 	age >= 6
 	age < 16
+}
+
+uma_youth_heart_crisis_unresolved_trigger = {
+	scope:uma_early_heart_trainee ?= {
+		is_alive = yes
+		is_adult = no
+		employer ?= root
+		has_character_flag = uma_heart_maxed_before_adult
+		NOT = { has_character_flag = uma_heart_crisis_resolved }
+	}
+}
+
+uma_ai_training_court_trigger = {
+	is_ai = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	has_trait = uma_trainer
 }
 
 uma_has_designated_trainee_trigger = {

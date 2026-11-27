@@ -17,5 +17,7 @@
 
 ## 当前实现
 
-第一批垂直切片已经开始实现，具体状态与暂定数值见 `docs/implementation/implementation-status.md`。
+首版接手从 [交接文档](docs/implementation/handoff.md) 开始，包含简体中文、图片和 DNA 分工，以及新档测试顺序。日常进度见 [本地进度网页](docs/progress-dashboard.html)。
+
+Windows 上可从仓库根目录运行 `tools/setup-windows.ps1`，让启动器通过目录联接加载 `mod/UMA/`。启用 UMA 后用 CK3 1.21.0.3 开新档。
 

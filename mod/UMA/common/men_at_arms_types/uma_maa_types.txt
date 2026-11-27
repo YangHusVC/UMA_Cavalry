@@ -2,7 +2,7 @@
 @provisions_cost_cavalry_expensive = 21
 
 uma_light_runners = {
-	type = light_cavalry
+	type = uma_light_cavalry
 
 	# 略弱于 1.20 原版轻骑兵（22/15/30/30），把后期强度留给军事顾问。
 	damage = 20
@@ -22,6 +22,7 @@ uma_light_runners = {
 	counters = {
 		archers = 1
 		gunpowder = 1
+		uma_gunpowder = 1
 	}
 
 	can_recruit = {
@@ -52,7 +53,7 @@ uma_light_runners = {
 }
 
 uma_heavy_runners = {
-	type = heavy_cavalry
+	type = uma_heavy_cavalry
 
 	# 略弱于 1.20 原版披甲骑兵（100/35/20/0），同样预留顾问成长空间。
 	damage = 92
@@ -72,6 +73,7 @@ uma_heavy_runners = {
 	counters = {
 		archers = 1
 		gunpowder = 1
+		uma_gunpowder = 1
 	}
 
 	can_recruit = {
@@ -109,7 +111,7 @@ uma_heavy_runners = {
 # UMA-031：文化特殊兵种只能经 UMA-030 决议招募。
 # 弓骑兵归轻装顾问体系；当前顾问收益尚未接入，不使用 archer_cavalry 大类修正冒充。
 uma_mounted_archer_runners = {
-	type = archer_cavalry
+	type = uma_archer_cavalry
 	special_recruit_only = yes
 
 	damage = 40
@@ -147,9 +149,9 @@ uma_mounted_archer_runners = {
 	illustration = { reference = horse_archers }
 }
 
-# 圣铠跑者归重装顾问体系，以重骑兵标签保留原版克制关系。
+# 圣铠是特殊重装跑者，与基础重装共用类型和顾问。
 uma_paladin_runners = {
-	type = heavy_cavalry
+	type = uma_heavy_cavalry
 	special_recruit_only = yes
 
 	damage = 118
@@ -169,6 +171,7 @@ uma_paladin_runners = {
 	counters = {
 		archers = 1
 		gunpowder = 1
+		uma_gunpowder = 1
 	}
 
 	winter_bonus = {
@@ -188,9 +191,9 @@ uma_paladin_runners = {
 	illustration = { reference = heavy_cavalry_asia }
 }
 
-# 火铳战车跑者是独立火药体系；顾问归属尚未确认，不提前并入轻装或重装顾问。
+# 火铳战车使用独立的马娘火药类型，获得会战阶段和学园收益。
 uma_gunpowder_chariot_runners = {
-	type = gunpowder
+	type = uma_gunpowder
 	special_recruit_only = yes
 
 	damage = 60
@@ -209,6 +212,7 @@ uma_gunpowder_chariot_runners = {
 	counters = {
 		heavy_infantry = 1
 		heavy_cavalry = 0.5
+		uma_heavy_cavalry = 0.5
 	}
 
 	buy_cost = { gold = handgunner_recruitment_cost }

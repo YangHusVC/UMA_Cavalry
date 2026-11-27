@@ -1,0 +1,55 @@
+﻿uma_date_has_familiarity_trigger = {
+	exists = var:uma_standard_date_companion
+	is_target_in_variable_list = {
+		name = uma_date_$LEVEL$_companions
+		target = var:uma_standard_date_companion
+	}
+}
+
+uma_date_relationship_mutually_eligible_trigger = {
+	is_adult = yes
+	uma_date_adult_companion_trigger = yes
+	uma_date_partner_companion_trigger = no
+	can_set_relation_lover_trigger = { CHARACTER = var:uma_standard_date_companion }
+	is_attracted_to_gender_of = var:uma_standard_date_companion
+	var:uma_standard_date_companion ?= { is_attracted_to_gender_of = prev }
+}
+
+uma_date_can_discuss_relationship_trigger = {
+	OR = { var:uma_standard_date_place = 1 var:uma_standard_date_place = 9 }
+	var:uma_standard_date_elapsed <= 705
+	NOT = { has_character_flag = uma_standard_date_seen_66 }
+	uma_date_has_familiarity_trigger = { LEVEL = close }
+	uma_date_relationship_mutually_eligible_trigger = yes
+}
+
+uma_date_soulmate_eligible_trigger = {
+	var:uma_standard_date_companion ?= {
+		OR = { has_relation_lover = prev is_spouse_of = prev }
+	}
+	can_set_relation_soulmate_trigger = { CHARACTER = var:uma_standard_date_companion }
+}
+
+uma_date_can_discuss_soulmate_trigger = {
+	OR = { var:uma_standard_date_place = 1 var:uma_standard_date_place = 9 }
+	var:uma_standard_date_elapsed >= 120
+	# Finish before farewell so both possible answers have a screen.
+	var:uma_standard_date_elapsed <= 695
+	NOT = { has_character_flag = uma_standard_date_seen_69 }
+	uma_date_has_familiarity_trigger = { LEVEL = close }
+	uma_date_soulmate_eligible_trigger = yes
+}
+
+uma_date_soulmate_can_settle_trigger = {
+	has_character_flag = uma_date_soulmate_agreed
+	var:uma_standard_date_result >= 3
+	uma_date_soulmate_eligible_trigger = yes
+}
+
+uma_date_parted_companion_visible_trigger = {
+	var:uma_date_departure_plan = $PLAN$
+	var:uma_standard_date_place = $PLACE$
+	var:uma_standard_date_elapsed >= { value = var:uma_date_farewell_elapsed add = 20 }
+	var:uma_standard_date_elapsed < $UNTIL$
+	uma_standard_date_companion_available_trigger = yes
+}

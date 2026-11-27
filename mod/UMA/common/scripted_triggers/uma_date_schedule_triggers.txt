@@ -1,0 +1,210 @@
+﻿uma_date_east_asian_venue_trigger = {
+	var:uma_standard_date_venue.culture ?= {
+		OR = {
+			has_cultural_pillar = heritage_chinese
+			has_cultural_pillar = heritage_japonic
+			has_cultural_pillar = heritage_korean
+		}
+	}
+}
+
+uma_date_islamic_style_trigger = {
+	var:uma_standard_date_venue ?= {
+		OR = {
+			religion = religion:islam_religion
+			culture ?= {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+				}
+			}
+		}
+	}
+}
+
+uma_standard_date_severe_weather_trigger = {
+	OR = { var:uma_standard_date_weather = 3 var:uma_standard_date_weather = 6 }
+}
+
+uma_standard_date_precipitation_trigger = {
+	exists = var:uma_standard_date_precipitation_start
+	var:uma_standard_date_elapsed >= var:uma_standard_date_precipitation_start
+	var:uma_standard_date_elapsed < var:uma_standard_date_precipitation_end
+}
+
+uma_date_movement_exposed_trigger = {
+	NOT = { has_character_flag = uma_date_has_umbrella }
+	exists = var:uma_standard_date_precipitation_start
+	var:uma_standard_date_elapsed < var:uma_standard_date_precipitation_end
+	var:uma_standard_date_precipitation_start < { value = var:uma_standard_date_elapsed add = $MINUTES$ }
+}
+
+uma_date_local_person_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	is_incapable = no
+	is_travelling = no
+	is_in_army = no
+	this != $HOST$
+	location.county ?= $HOST$.var:uma_standard_date_venue.county
+}
+
+uma_date_scheduled_character_trigger = {
+	exists = var:uma_standard_date_companion
+	var:uma_date_npc_$ROLE$ ?= {
+		NOT = { this ?= prev.var:uma_standard_date_companion }
+		uma_date_local_person_trigger = { HOST = prev }
+	}
+}
+
+uma_date_lord_here_trigger = {
+	uma_date_scheduled_character_trigger = { ROLE = lord }
+	OR = {
+		AND = {
+			var:uma_standard_date_place = 1
+			OR = { var:uma_standard_date_elapsed < 300 uma_standard_date_precipitation_trigger = yes }
+			var:uma_standard_date_elapsed < 540
+		}
+		AND = {
+			var:uma_standard_date_place = 3
+			var:uma_standard_date_elapsed >= 300
+			var:uma_standard_date_elapsed < 630
+			uma_standard_date_precipitation_trigger = no
+		}
+	}
+}
+
+uma_date_spouse_here_trigger = {
+	uma_date_scheduled_character_trigger = { ROLE = spouse }
+	OR = {
+		AND = {
+			var:uma_standard_date_place = 3
+			var:uma_standard_date_elapsed >= 60
+			var:uma_standard_date_elapsed < 240
+			uma_standard_date_precipitation_trigger = no
+		}
+		AND = {
+			var:uma_standard_date_place = 4
+			var:uma_standard_date_elapsed >= 240
+			uma_date_market_open_trigger = yes
+		}
+	}
+}
+
+uma_date_chaplain_here_trigger = {
+	var:uma_standard_date_place = 7
+	var:uma_standard_date_elapsed < 480
+	uma_date_scheduled_character_trigger = { ROLE = chaplain }
+}
+
+uma_date_officer_here_trigger = {
+	uma_date_scheduled_character_trigger = { ROLE = officer }
+	OR = {
+		AND = {
+			var:uma_standard_date_place = 3
+			var:uma_standard_date_elapsed < 180
+			uma_standard_date_precipitation_trigger = no
+		}
+		AND = {
+			var:uma_standard_date_place = 1
+			var:uma_standard_date_elapsed < 480
+			OR = { var:uma_standard_date_elapsed >= 180 uma_standard_date_precipitation_trigger = yes }
+		}
+	}
+}
+
+uma_date_mare_here_trigger = {
+	uma_date_scheduled_character_trigger = { ROLE = mare }
+	var:uma_standard_date_elapsed >= 180
+	var:uma_standard_date_elapsed < 540
+	OR = {
+		AND = { var:uma_standard_date_place = 3 uma_standard_date_precipitation_trigger = no }
+		AND = { var:uma_standard_date_place = 1 uma_standard_date_precipitation_trigger = yes }
+	}
+}
+
+uma_date_market_open_trigger = {
+	has_character_flag = uma_date_market_day
+	var:uma_standard_date_elapsed >= 60
+	var:uma_standard_date_elapsed < 510
+	uma_standard_date_severe_weather_trigger = no
+}
+
+uma_date_night_market_open_trigger = {
+	has_character_flag = uma_date_market_day
+	var:uma_standard_date_elapsed >= 600
+	var:uma_standard_date_elapsed < 870
+	uma_standard_date_precipitation_trigger = no
+}
+
+uma_date_market_can_enter_trigger = {
+	OR = { uma_date_market_open_trigger = yes uma_date_night_market_open_trigger = yes }
+}
+
+uma_date_dessert_stall_open_trigger = {
+	OR = {
+		AND = { var:uma_standard_date_elapsed >= 90 var:uma_standard_date_elapsed < 180 uma_standard_date_precipitation_trigger = no }
+		AND = { var:uma_standard_date_elapsed >= 300 var:uma_standard_date_elapsed < 480 uma_standard_date_severe_weather_trigger = no }
+	}
+}
+
+uma_date_festival_open_trigger = {
+	has_character_flag = uma_date_festival_day
+	var:uma_standard_date_elapsed >= 120
+	var:uma_standard_date_elapsed < 600
+	uma_standard_date_precipitation_trigger = no
+}
+
+uma_date_rite_in_progress_trigger = {
+	has_character_flag = uma_date_rite_day
+	uma_date_chaplain_here_trigger = yes
+	var:uma_standard_date_elapsed >= var:uma_standard_date_rite_start
+	var:uma_standard_date_elapsed < { value = var:uma_standard_date_rite_start add = 45 }
+}
+
+uma_date_university_available_trigger = {
+	var:uma_standard_date_venue.county ?= {
+		any_county_province = { has_building_with_flag = special_university }
+	}
+}
+
+uma_date_cathedral_available_trigger = {
+	var:uma_standard_date_venue.county ?= {
+		any_county_province = {
+			OR = {
+				has_building_or_higher = holy_site_cathedral_01
+				has_building_or_higher = holy_site_cologne_cathedral_01
+				has_building_or_higher = holy_site_canterbury_cathedral_01
+				has_building_or_higher = notre_dame_01
+				has_building_or_higher = hagia_sophia_01
+			}
+		}
+	}
+}
+
+uma_date_landmark_available_trigger = {
+	OR = {
+		uma_date_university_available_trigger = yes
+		uma_date_cathedral_available_trigger = yes
+		uma_date_has_landmark_trigger = { BUILDING = the_colosseum_01 }
+		uma_date_has_landmark_trigger = { BUILDING = holy_site_great_mosque_of_mecca_01 }
+		uma_date_has_landmark_trigger = { BUILDING = holy_site_prophetic_mosque_01 }
+	}
+}
+
+uma_date_has_landmark_trigger = {
+	var:uma_standard_date_venue.county ?= {
+		any_county_province = { has_building_or_higher = $BUILDING$ }
+	}
+}
+
+uma_date_rite_crowd_trigger = {
+	has_character_flag = uma_standard_date_inside
+	uma_date_rite_in_progress_trigger = yes
+	var:uma_standard_date_elapsed <= 700
+	var:uma_standard_date_elapsed >= { value = var:uma_standard_date_rite_start add = 25 }
+	NOR = {
+		has_character_flag = uma_standard_date_seen_70
+		has_character_flag = uma_standard_date_seen_71
+	}
+}

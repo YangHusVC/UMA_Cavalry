@@ -71,9 +71,7 @@
 			}
 		}
 		scope:activity.special_guest:uma_racehorse = {
-			is_alive = yes
-			is_adult = yes
-			has_trait = uma_horse_girl
+		uma_racehorse_eligible_trigger = yes
 			has_court_position = uma_racehorse_court_position
 			employer = scope:host
 		}
@@ -240,9 +238,7 @@
 			}
 			can_pick = {
 				employer = scope:host
-				is_alive = yes
-				is_adult = yes
-				has_trait = uma_horse_girl
+				uma_racehorse_eligible_trigger = yes
 				has_court_position = uma_racehorse_court_position
 			}
 			ai_will_do = { value = 100 }

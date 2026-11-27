@@ -1,0 +1,436 @@
+﻿uma_initialize_date_mode_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:uma_date_mode } }
+		if = {
+			limit = { uma_uses_quick_date_mode_trigger = yes }
+			set_global_variable = { name = uma_date_mode value = 2 }
+		}
+		else = { set_global_variable = { name = uma_date_mode value = 1 } }
+	}
+}
+
+uma_start_standard_date_effect = {
+	uma_clear_standard_date_effect = yes
+	set_variable = { name = uma_standard_date_activity value = scope:activity }
+	set_variable = { name = uma_standard_date_companion value = scope:activity.special_guest:uma_date_target }
+	save_scope_as = uma_standard_date_host
+	set_variable = { name = uma_standard_date_elapsed value = 0 }
+	set_variable = { name = uma_standard_date_energy value = 100 }
+	set_variable = { name = uma_standard_date_mood value = 10 }
+	set_variable = { name = uma_date_composure value = 100 }
+	set_variable = { name = uma_standard_date_scene value = 0 }
+	set_variable = { name = uma_standard_date_variant value = 0 }
+	if = {
+		limit = { exists = scope:activity.activity_location }
+		set_variable = { name = uma_standard_date_venue value = scope:activity.activity_location }
+	}
+	set_variable = { name = uma_standard_date_place value = 3 }
+	if = {
+		limit = { scope:activity.activity_location.county.holder ?= this }
+		set_variable = { name = uma_standard_date_place value = 1 }
+		add_character_flag = uma_date_castle_access
+	}
+	else_if = {
+		limit = {
+			government_has_flag = government_is_landless_adventurer
+			domicile.domicile_location ?= scope:activity.activity_location
+		}
+		set_variable = { name = uma_standard_date_place value = 10 }
+	}
+	uma_initialize_date_weather_effect = yes
+	uma_initialize_date_local_schedule_effect = yes
+	var:uma_standard_date_companion = {
+		if = {
+			limit = { is_adult = yes }
+			save_temporary_opinion_value_as = {
+				name = uma_standard_date_initial_opinion
+				target = scope:uma_standard_date_host
+			}
+			scope:uma_standard_date_host = {
+				# Nine bands at -100, -75, -50, -25, 0, 25, 50, 75 and 100.
+				set_variable = {
+					name = uma_standard_date_mood
+					value = { value = scope:uma_standard_date_initial_opinion add = 100 divide = 25 floor = yes multiply = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_relation_lover = scope:uma_standard_date_host
+						has_relation_soulmate = scope:uma_standard_date_host
+					}
+				}
+				scope:uma_standard_date_host = { change_variable = { name = uma_standard_date_mood add = 10 } }
+			}
+		}
+		else = {
+			scope:uma_standard_date_host = {
+				if = {
+					limit = { var:uma_standard_date_companion = { var:uma_heart >= 75 } }
+					change_variable = { name = uma_standard_date_mood add = 30 }
+				}
+				else_if = {
+					limit = { var:uma_standard_date_companion = { var:uma_heart >= 50 } }
+					change_variable = { name = uma_standard_date_mood add = 20 }
+				}
+				else_if = {
+					limit = { var:uma_standard_date_companion = { var:uma_heart >= 25 } }
+					change_variable = { name = uma_standard_date_mood add = 10 }
+				}
+			}
+		}
+	}
+	uma_open_standard_date_effect = yes
+}
+
+# Every new screen invalidates previous copies of that activity's event.
+uma_open_standard_date_effect = {
+	# Bring unfinished prototype outings up to the current schedule once.
+	if = {
+		limit = { NOT = { exists = var:uma_standard_date_rite_start } }
+		if = {
+			limit = { var:uma_standard_date_weather = 1 }
+			uma_set_date_precipitation_window_effect = { FROM = 180 UNTIL = 360 }
+		}
+		save_scope_as = uma_standard_date_host
+		uma_initialize_date_local_schedule_effect = yes
+	}
+	if = {
+		limit = { NOT = { exists = var:uma_standard_date_scene } }
+		set_variable = { name = uma_standard_date_scene value = 0 }
+	}
+	if = {
+		limit = { NOT = { exists = var:uma_date_composure } }
+		set_variable = { name = uma_date_composure value = 100 }
+	}
+	if = {
+		limit = { exists = var:uma_standard_date_revision }
+		change_variable = { name = uma_standard_date_revision add = 1 }
+	}
+	else = { set_variable = { name = uma_standard_date_revision value = 1 } }
+	save_scope_value_as = { name = uma_standard_date_event_revision value = var:uma_standard_date_revision }
+	if = {
+		limit = { NOT = { exists = var:uma_standard_date_result } }
+		if = {
+			limit = { uma_standard_date_companion_available_trigger = no }
+			invalidate_activity = scope:activity
+		}
+		else_if = {
+			limit = { OR = { var:uma_standard_date_elapsed >= 720 var:uma_standard_date_energy <= 0 } }
+			uma_lock_standard_date_result_effect = yes
+			trigger_event = uma.512
+		}
+		else_if = {
+			limit = { exists = var:uma_date_road_destination }
+			trigger_event = uma.515
+		}
+		else_if = {
+			limit = { exists = var:uma_date_facility }
+			trigger_event = uma.516
+		}
+		else = { trigger_event = uma.510 }
+	}
+	else_if = {
+		limit = { has_character_flag = uma_date_final_summary }
+		uma_open_deferred_date_gift_effect = yes
+		trigger_event = uma.514
+	}
+	else_if = {
+		limit = { has_character_flag = uma_standard_date_solo var:uma_standard_date_elapsed < 900 }
+		trigger_event = uma.513
+	}
+	else_if = {
+		limit = { has_character_flag = uma_standard_date_solo }
+		uma_open_deferred_date_gift_effect = yes
+		trigger_event = uma.514
+	}
+	else = { trigger_event = uma.512 }
+}
+
+uma_spend_standard_date_time_effect = {
+	remove_variable = uma_date_road_note
+	change_variable = { name = uma_standard_date_elapsed add = $MINUTES$ }
+	change_variable = { name = uma_standard_date_energy add = $ENERGY$ }
+	clamp_variable = { name = uma_standard_date_energy min = 0 max = 100 }
+}
+
+uma_change_date_composure_effect = {
+	change_variable = { name = uma_date_composure add = $DELTA$ }
+	clamp_variable = { name = uma_date_composure min = 0 max = 100 }
+}
+
+# Activities that have already happened can still pass time, but only the first attempt raises mood.
+uma_play_standard_date_scene_effect = {
+	uma_spend_standard_date_time_effect = { MINUTES = $MINUTES$ ENERGY = $ENERGY$ }
+	set_variable = { name = uma_standard_date_scene value = $SCENE$ }
+	if = {
+		limit = { has_character_flag = uma_standard_date_seen_$SCENE$ }
+		set_variable = { name = uma_standard_date_variant value = 0 }
+	}
+	else = {
+		add_character_flag = uma_standard_date_seen_$SCENE$
+		change_variable = { name = uma_standard_date_mood add = $MOOD$ }
+		random_list = {
+			55 = { set_variable = { name = uma_standard_date_variant value = 1 } }
+			45 = { set_variable = { name = uma_standard_date_variant value = 2 } }
+		}
+		if = {
+			limit = { var:uma_standard_date_scene = 2 }
+			random = {
+				chance = 25
+				set_variable = { name = uma_standard_date_variant value = 3 }
+				change_variable = { name = uma_standard_date_mood subtract = 7 }
+			}
+			if = {
+				limit = { var:uma_standard_date_variant = 2 }
+				add_character_flag = uma_standard_date_birds_flew
+			}
+		}
+	}
+	clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+	uma_open_standard_date_effect = yes
+}
+
+uma_walk_standard_date_effect = {
+	if = {
+		limit = { uma_date_movement_exposed_trigger = { MINUTES = $MINUTES$ } }
+		change_variable = { name = uma_standard_date_mood subtract = 4 }
+		clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+	}
+	uma_spend_standard_date_time_effect = { MINUTES = $MINUTES$ ENERGY = $ENERGY$ }
+	set_variable = { name = uma_standard_date_place value = $PLACE$ }
+	set_variable = { name = uma_standard_date_scene value = 0 }
+	uma_open_standard_date_effect = yes
+}
+
+uma_lock_standard_date_result_effect = {
+	uma_decline_date_view_request_effect = yes
+	set_variable = { name = uma_date_farewell_elapsed value = var:uma_standard_date_elapsed }
+	uma_plan_date_companion_departure_effect = yes
+	set_variable = { name = uma_standard_date_result value = 1 }
+	if = {
+		limit = { var:uma_standard_date_energy > 0 }
+		if = {
+			limit = { var:uma_standard_date_mood >= 55 }
+			set_variable = { name = uma_standard_date_result value = 4 }
+		}
+		else_if = {
+			limit = { var:uma_standard_date_mood >= 37 }
+			set_variable = { name = uma_standard_date_result value = 3 }
+		}
+		else_if = {
+			limit = { var:uma_standard_date_mood >= 20 }
+			set_variable = { name = uma_standard_date_result value = 2 }
+		}
+	}
+	set_variable = { name = uma_standard_date_scene value = 0 }
+}
+
+uma_settle_standard_date_effect = {
+	var:uma_standard_date_companion ?= {
+		if = {
+			limit = {
+				prev = { exists = var:uma_standard_date_result }
+				uma_standard_date_target_trigger = { TRAINER = prev }
+			}
+			if = {
+				limit = { is_adult = yes prev.var:uma_standard_date_result >= 2 }
+				save_scope_as = uma_standard_date_guest
+				add_opinion = { modifier = uma_shared_date_opinion target = prev }
+				prev = { add_opinion = { modifier = uma_shared_date_opinion target = scope:uma_standard_date_guest } }
+			}
+			else_if = {
+				limit = { is_adult = no }
+				if = {
+					limit = { NOT = { exists = var:uma_motivation } }
+					set_variable = { name = uma_motivation value = uma_initial_motivation }
+				}
+				if = {
+					limit = { NOT = { exists = var:uma_heart } }
+					set_variable = { name = uma_heart value = 0 }
+				}
+				change_variable = { name = uma_motivation add = { value = prev.var:uma_standard_date_result multiply = 5 } }
+				change_variable = { name = uma_heart add = prev.var:uma_standard_date_result }
+				uma_clamp_training_state_effect = yes
+			}
+			if = {
+				limit = { prev = { has_character_flag = uma_date_view_request_declined } }
+				if = {
+					limit = { is_adult = yes }
+					add_opinion = { modifier = uma_missed_date_request_opinion target = prev }
+				}
+				else = {
+					change_variable = { name = uma_heart subtract = 2 }
+					uma_clamp_training_state_effect = yes
+				}
+			}
+			if = {
+				limit = { is_adult = yes prev = { exists = var:uma_date_gift_reaction var:uma_date_gift_reaction = 2 } }
+				add_opinion = { modifier = uma_date_gift_appreciated_opinion target = prev }
+			}
+			else_if = {
+				limit = { is_adult = no prev = { has_character_flag = uma_date_gift_opened_afterward var:uma_date_gift_reaction = 2 } }
+				change_variable = { name = uma_heart add = 1 }
+				uma_clamp_training_state_effect = yes
+			}
+			prev = {
+				uma_progress_adult_date_familiarity_effect = yes
+				uma_apply_agreed_date_relationship_effect = yes
+				if = {
+					limit = { var:uma_standard_date_result >= 2 }
+					uma_add_horse_lover_route_experience_effect = { POINTS = 5 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = var:uma_standard_date_energy var:uma_standard_date_energy <= 0 }
+		add_character_modifier = { modifier = uma_date_fatigue_modifier days = 5 }
+	}
+	uma_clear_standard_date_effect = yes
+	scope:activity = { skip_activity_phase = yes }
+}
+
+uma_cleanup_native_standard_date_effect = {
+	if = {
+		limit = { var:uma_standard_date_activity ?= scope:activity }
+		uma_clear_standard_date_effect = yes
+	}
+}
+
+uma_clear_standard_date_effect = {
+	remove_variable = uma_standard_date_activity
+	remove_variable = uma_standard_date_companion
+	remove_variable = uma_standard_date_elapsed
+	remove_variable = uma_standard_date_energy
+	remove_variable = uma_standard_date_mood
+	remove_variable = uma_standard_date_place
+	remove_variable = uma_standard_date_venue
+	remove_variable = uma_standard_date_weather
+	remove_variable = uma_standard_date_scene
+	remove_variable = uma_standard_date_variant
+	remove_variable = uma_standard_date_result
+	remove_variable = uma_date_npc_lord
+	remove_variable = uma_date_npc_spouse
+	remove_variable = uma_date_npc_chaplain
+	remove_variable = uma_date_npc_officer
+	remove_variable = uma_date_npc_mare
+	remove_variable = uma_standard_date_rite_start
+	remove_variable = uma_standard_date_precipitation_start
+	remove_variable = uma_standard_date_precipitation_end
+	remove_variable = uma_date_road_destination
+	remove_variable = uma_date_road_remaining
+	remove_variable = uma_date_road_note
+	remove_variable = uma_date_alley_encounter
+	remove_variable = uma_date_alley_reaction
+	remove_variable = uma_date_view_request
+	remove_character_flag = uma_date_road_got_wet
+	remove_character_flag = uma_date_road_talked
+	remove_character_flag = uma_date_road_raced
+	remove_character_flag = uma_date_alley_won_dice
+	remove_character_flag = uma_date_alley_stood_firm
+	remove_character_flag = uma_date_view_visited
+	remove_character_flag = uma_date_view_request_declined
+	remove_character_flag = uma_date_festival_day
+	remove_character_flag = uma_date_market_day
+	remove_character_flag = uma_date_rite_day
+	remove_character_flag = uma_date_has_umbrella
+	remove_character_flag = uma_date_caught_fish
+	remove_character_flag = uma_date_castle_access
+	remove_variable = uma_date_castle_room
+	remove_character_flag = uma_standard_date_seen_9
+	remove_character_flag = uma_standard_date_seen_10
+	remove_character_flag = uma_standard_date_seen_11
+	remove_character_flag = uma_standard_date_seen_12
+	remove_character_flag = uma_standard_date_seen_13
+	remove_character_flag = uma_standard_date_seen_14
+	remove_character_flag = uma_standard_date_seen_15
+	remove_character_flag = uma_standard_date_seen_16
+	remove_character_flag = uma_standard_date_seen_17
+	remove_character_flag = uma_standard_date_seen_18
+	remove_character_flag = uma_standard_date_seen_19
+	remove_character_flag = uma_standard_date_seen_20
+	remove_character_flag = uma_standard_date_seen_21
+	remove_character_flag = uma_standard_date_seen_22
+	remove_character_flag = uma_standard_date_seen_23
+	remove_character_flag = uma_standard_date_seen_24
+	remove_character_flag = uma_standard_date_seen_26
+	remove_character_flag = uma_standard_date_seen_27
+	remove_character_flag = uma_standard_date_seen_28
+	remove_character_flag = uma_standard_date_seen_29
+	remove_character_flag = uma_standard_date_seen_30
+	remove_character_flag = uma_standard_date_seen_31
+	remove_character_flag = uma_standard_date_seen_32
+	remove_character_flag = uma_standard_date_seen_33
+	remove_character_flag = uma_standard_date_seen_34
+	remove_character_flag = uma_standard_date_seen_35
+	remove_character_flag = uma_standard_date_seen_36
+	remove_character_flag = uma_standard_date_seen_37
+	remove_character_flag = uma_standard_date_seen_38
+	remove_character_flag = uma_standard_date_seen_39
+	remove_character_flag = uma_standard_date_seen_40
+	remove_character_flag = uma_standard_date_seen_41
+	remove_character_flag = uma_standard_date_seen_42
+	remove_character_flag = uma_standard_date_seen_43
+	remove_variable = uma_date_facility
+	remove_variable = uma_date_shop_stock
+	remove_variable = uma_date_market_stock
+	remove_variable = uma_date_pending_gift
+	remove_variable = uma_date_purchase_kind
+	remove_variable = uma_date_gift_reaction
+	remove_variable = uma_date_composure
+	remove_variable = uma_date_farewell_elapsed
+	remove_variable = uma_date_departure_plan
+	remove_character_flag = uma_date_relationship_agreed
+	remove_character_flag = uma_date_soulmate_agreed
+	remove_character_flag = uma_date_has_snack
+	remove_character_flag = uma_date_gift_opened_afterward
+	remove_character_flag = uma_date_bought_gift
+	remove_character_flag = uma_date_bought_for_self
+	remove_character_flag = uma_date_last_gift_for_self
+	remove_character_flag = uma_date_final_summary
+	remove_character_flag = uma_date_private_hand_accepted
+	remove_character_flag = uma_date_fish_companion
+	remove_character_flag = uma_standard_date_seen_44
+	remove_character_flag = uma_standard_date_seen_45
+	remove_character_flag = uma_standard_date_seen_46
+	remove_character_flag = uma_standard_date_seen_47
+	remove_character_flag = uma_standard_date_seen_48
+	remove_character_flag = uma_standard_date_seen_49
+	remove_character_flag = uma_standard_date_seen_50
+	remove_character_flag = uma_standard_date_seen_51
+	remove_character_flag = uma_standard_date_seen_52
+	remove_character_flag = uma_standard_date_seen_53
+	remove_character_flag = uma_standard_date_seen_54
+	remove_character_flag = uma_standard_date_seen_55
+	remove_character_flag = uma_standard_date_seen_56
+	remove_character_flag = uma_standard_date_seen_57
+	remove_character_flag = uma_standard_date_seen_58
+	remove_character_flag = uma_standard_date_seen_59
+	remove_character_flag = uma_standard_date_seen_62
+	remove_character_flag = uma_standard_date_seen_63
+	remove_character_flag = uma_standard_date_seen_64
+	remove_character_flag = uma_standard_date_seen_65
+	remove_character_flag = uma_standard_date_seen_66
+	remove_character_flag = uma_standard_date_seen_67
+	remove_character_flag = uma_standard_date_seen_68
+	remove_character_flag = uma_standard_date_seen_69
+	remove_character_flag = uma_standard_date_seen_70
+	remove_character_flag = uma_standard_date_seen_71
+	remove_character_flag = uma_standard_date_seen_72
+	remove_character_flag = uma_standard_date_seen_73
+	remove_character_flag = uma_standard_date_seen_74
+	remove_character_flag = uma_date_rite_crowd_unsettled
+	remove_character_flag = uma_date_solo_browsed_stalls
+	remove_character_flag = uma_standard_date_inside
+	remove_character_flag = uma_standard_date_solo
+	remove_character_flag = uma_standard_date_seen_1
+	remove_character_flag = uma_standard_date_seen_2
+	remove_character_flag = uma_standard_date_seen_3
+	remove_character_flag = uma_standard_date_seen_4
+	remove_character_flag = uma_standard_date_seen_5
+	remove_character_flag = uma_standard_date_seen_6
+	remove_character_flag = uma_standard_date_seen_7
+	remove_character_flag = uma_standard_date_seen_8
+	remove_character_flag = uma_standard_date_birds_flew
+}

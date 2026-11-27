@@ -278,3 +278,10 @@ uma_show_host_available_trigger = {
 	NOT = { is_activity_type_on_cooldown = activity_uma_association_show }
 	NOT = { has_character_flag = uma_association_show_invited }
 }
+
+uma_racehorse_eligible_trigger = {
+	is_alive = yes
+	is_adult = yes
+	has_trait = uma_horse_girl
+	NOT = { has_character_modifier = uma_heart_fixation }
+}

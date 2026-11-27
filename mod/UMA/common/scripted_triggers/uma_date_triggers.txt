@@ -1,0 +1,95 @@
+﻿uma_standard_date_target_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	has_trait = uma_horse_girl
+	employer ?= $TRAINER$
+	OR = {
+		is_adult = yes
+		AND = {
+			exists = $TRAINER$.var:uma_designated_trainee
+			uma_is_designated_trainee_trigger = { TRAINER = $TRAINER$ }
+		}
+	}
+}
+
+uma_quick_date_target_trigger = {
+	is_alive = yes
+	employer ?= scope:host
+	OR = {
+		has_court_position = uma_teacher_court_position
+		has_court_position = uma_breeding_mare_court_position
+		AND = {
+			exists = scope:host.var:uma_designated_trainee
+			uma_is_designated_trainee_trigger = { TRAINER = scope:host }
+		}
+	}
+}
+
+uma_uses_quick_date_mode_trigger = {
+	trigger_if = {
+		limit = { exists = global_var:uma_date_mode }
+		global_var:uma_date_mode = 2
+	}
+	trigger_else = { any_player = { has_character_flag = uma_quick_date_mode } }
+}
+
+uma_date_has_candidate_trigger = {
+	trigger_if = {
+		limit = { uma_uses_quick_date_mode_trigger = yes }
+		OR = {
+			exists = court_position:uma_teacher_court_position
+			exists = court_position:uma_breeding_mare_court_position
+			AND = {
+				exists = var:uma_designated_trainee
+				uma_has_designated_trainee_trigger = yes
+			}
+		}
+	}
+	trigger_else = {
+		any_courtier = { uma_standard_date_target_trigger = { TRAINER = prev } }
+	}
+}
+
+uma_booked_date_uses_quick_mode_trigger = {
+	trigger_if = {
+		limit = { exists = scope:activity.var:uma_date_booked_mode }
+		scope:activity.var:uma_date_booked_mode = 2
+	}
+	trigger_else = { uma_uses_quick_date_mode_trigger = yes }
+}
+
+uma_date_guest_picker_trigger = {
+	trigger_if = {
+		limit = { uma_booked_date_uses_quick_mode_trigger = yes }
+		uma_quick_date_target_trigger = yes
+	}
+	trigger_else = {
+		uma_standard_date_target_trigger = { TRAINER = scope:host }
+	}
+}
+
+uma_has_ongoing_date_activity_trigger = {
+	involved_activity ?= {
+		has_activity_type = activity_uma_date
+		activity_host = prev
+		is_activity_complete = no
+	}
+}
+
+uma_can_change_date_mode_trigger = {
+	NOT = { any_player = { uma_has_ongoing_date_activity_trigger = yes } }
+}
+
+uma_standard_date_companion_available_trigger = {
+	var:uma_standard_date_companion ?= {
+		uma_standard_date_target_trigger = { TRAINER = prev }
+		is_participant_in_activity = scope:activity
+	}
+}
+
+uma_standard_date_current_event_trigger = {
+	var:uma_standard_date_activity ?= scope:activity
+	scope:activity ?= { is_activity_complete = no is_current_phase_active = yes }
+	exists = scope:uma_standard_date_event_revision
+	var:uma_standard_date_revision = scope:uma_standard_date_event_revision
+}

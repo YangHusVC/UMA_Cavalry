@@ -4,6 +4,18 @@
 	decaying = yes
 }
 
+uma_date_gift_appreciated_opinion = {
+	opinion = 5
+	years = 1
+	decaying = yes
+}
+
+uma_missed_date_request_opinion = {
+	opinion = -5
+	months = 6
+	decaying = yes
+}
+
 uma_horse_lover_human_disapproval_1 = {
 	opinion = -5
 	years = 2
@@ -27,4 +39,20 @@ uma_horse_lover_human_disapproval_4 = {
 uma_horse_lover_human_disapproval_5 = {
 	opinion = -25
 	years = 2
+}
+
+uma_heart_boundary_opinion = {
+	opinion = -35
+	years = 5
+	decaying = yes
+}
+
+uma_heart_fixation_opinion = {
+	opinion = 15
+	years = 5
+}
+
+uma_heart_conflict_opinion = {
+	opinion = -30
+	years = 10
 }

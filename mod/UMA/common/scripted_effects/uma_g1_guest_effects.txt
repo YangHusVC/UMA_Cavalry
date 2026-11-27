@@ -35,13 +35,11 @@ uma_select_named_g1_guest_effect = {
 				random_in_list = {
 					variable = uma_named_g1_guests
 					limit = {
-						is_alive = yes
-						is_adult = yes
+						uma_racehorse_eligible_trigger = yes
 						is_ai = yes
 						is_landed = no
 						is_imprisoned = no
 						is_travelling = no
-						has_trait = uma_horse_girl
 						var:uma_named_g1_guest_race_id = scope:activity.var:uma_activity_g1_id
 						var:uma_named_g1_guest_trainer ?= { is_alive = yes is_ai = yes is_imprisoned = no has_trait = uma_trainer }
 						NOR = {

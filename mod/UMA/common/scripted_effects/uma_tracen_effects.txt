@@ -44,6 +44,9 @@ uma_refresh_tracen_protector_effect = {
 				if = { limit = { is_alive = yes } remove_character_modifier = uma_tracen_main_patron_modifier }
 			}
 			set_variable = { name = uma_tracen_main_patron value = scope:uma_new_tracen_protector }
+			# 保护权含保留名额。同一人晋为保护人后释放原合作席位。
+			remove_list_variable = { name = uma_tracen_cooperators target = scope:uma_new_tracen_protector }
+			scope:uma_new_tracen_protector = { remove_character_modifier = uma_tracen_cooperation_modifier }
 		}
 		scope:uma_new_tracen_protector = {
 			if = {

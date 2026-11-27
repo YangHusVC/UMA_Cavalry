@@ -1,0 +1,153 @@
+﻿uma_start_date_road_leg_effect = {
+	set_variable = { name = uma_date_road_destination value = $PLACE$ }
+	set_variable = { name = uma_date_road_remaining value = 60 }
+	uma_advance_date_road_leg_effect = { MINUTES = 10 DISTANCE = 10 ENERGY = -2 NOTE = 0 }
+}
+
+uma_advance_date_road_leg_effect = {
+	if = {
+		limit = { uma_date_movement_exposed_trigger = { MINUTES = $MINUTES$ } }
+		add_character_flag = uma_date_road_got_wet
+	}
+	uma_spend_standard_date_time_effect = { MINUTES = $MINUTES$ ENERGY = $ENERGY$ }
+	change_variable = { name = uma_date_road_remaining subtract = $DISTANCE$ }
+	set_variable = { name = uma_date_road_note value = $NOTE$ }
+	if = {
+		limit = { var:uma_date_road_remaining <= 0 }
+		if = {
+			limit = { has_character_flag = uma_date_road_got_wet }
+			change_variable = { name = uma_standard_date_mood subtract = 4 }
+			clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+		}
+		set_variable = { name = uma_standard_date_place value = var:uma_date_road_destination }
+		remove_variable = uma_date_road_remaining
+		remove_variable = uma_date_road_destination
+		remove_character_flag = uma_date_road_got_wet
+	}
+	set_variable = { name = uma_standard_date_scene value = 0 }
+	uma_open_standard_date_effect = yes
+}
+
+uma_talk_on_date_road_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = uma_date_road_talked } }
+		add_character_flag = uma_date_road_talked
+		change_variable = { name = uma_standard_date_mood add = 5 }
+		clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+	}
+	random_list = {
+		47 = { uma_advance_date_road_leg_effect = { MINUTES = 10 DISTANCE = 10 ENERGY = -2 NOTE = 1 } }
+		47 = { uma_advance_date_road_leg_effect = { MINUTES = 10 DISTANCE = 10 ENERGY = -2 NOTE = 2 } }
+		6 = {
+			change_variable = { name = uma_standard_date_mood add = 1 }
+			clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+			uma_advance_date_road_leg_effect = { MINUTES = 10 DISTANCE = 10 ENERGY = -2 NOTE = 5 }
+		}
+	}
+}
+
+uma_explore_date_alley_effect = {
+	random_list = {
+		28 = {
+			set_variable = { name = uma_date_alley_encounter value = 1 }
+			uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -3 MOOD = 0 SCENE = 35 }
+		}
+		27 = {
+			set_variable = { name = uma_date_alley_encounter value = 2 }
+			uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -3 MOOD = 0 SCENE = 35 }
+		}
+		15 = {
+			set_variable = { name = uma_date_alley_encounter value = 3 }
+			uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -3 MOOD = 0 SCENE = 35 }
+		}
+		30 = {
+			set_variable = { name = uma_date_alley_encounter value = 4 }
+			uma_play_standard_date_scene_effect = { MINUTES = 30 ENERGY = -5 MOOD = 0 SCENE = 35 }
+		}
+	}
+}
+
+uma_play_date_alley_dice_effect = {
+	remove_short_term_gold = 3
+	remove_variable = uma_date_alley_encounter
+	set_variable = { name = uma_date_alley_reaction value = 1 }
+	if = {
+		limit = { var:uma_standard_date_companion ?= { OR = { has_trait = generous has_trait = content } } }
+		set_variable = { name = uma_date_alley_reaction value = -2 }
+	}
+	else_if = {
+		limit = { var:uma_standard_date_companion ?= { OR = { has_trait = greedy has_trait = brave } } }
+		set_variable = { name = uma_date_alley_reaction value = 4 }
+	}
+	random_list = {
+		45 = {
+			add_gold = 6
+			add_character_flag = uma_date_alley_won_dice
+		}
+		55 = { remove_character_flag = uma_date_alley_won_dice }
+	}
+	uma_play_standard_date_scene_effect = { MINUTES = 15 ENERGY = 0 MOOD = var:uma_date_alley_reaction SCENE = 36 }
+	remove_variable = uma_date_alley_reaction
+}
+
+uma_resolve_date_alley_dispute_effect = {
+	remove_variable = uma_date_alley_encounter
+	remove_character_flag = uma_date_alley_stood_firm
+	if = {
+		limit = { OR = { diplomacy >= 9 prowess >= 10 } }
+		add_character_flag = uma_date_alley_stood_firm
+	}
+	uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -7 MOOD = 4 SCENE = 37 }
+}
+
+uma_prepare_date_view_request_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = uma_date_view_visited }
+			var:uma_standard_date_elapsed < 600
+		}
+		add_character_flag = uma_date_view_visited
+		random_list = {
+			52 = {
+				modifier = {
+					factor = 0.6
+					var:uma_standard_date_companion ?= { OR = { has_trait = greedy has_trait = gluttonous } }
+				}
+				remove_variable = uma_date_view_request
+			}
+			26 = { set_variable = { name = uma_date_view_request value = 1 } }
+			22 = { set_variable = { name = uma_date_view_request value = 2 } }
+		}
+	}
+}
+
+uma_buy_date_view_specialty_effect = {
+	remove_short_term_gold = $COST$
+	if = {
+		limit = { exists = var:uma_date_view_request var:uma_date_view_request = $ITEM$ }
+		remove_variable = uma_date_view_request
+		change_variable = { name = uma_standard_date_mood add = 3 }
+	}
+	uma_play_standard_date_scene_effect = { MINUTES = $MINUTES$ ENERGY = $ENERGY$ MOOD = 7 SCENE = $SCENE$ }
+}
+
+uma_decline_date_view_request_effect = {
+	if = {
+		limit = { exists = var:uma_date_view_request }
+		remove_variable = uma_date_view_request
+		add_character_flag = uma_date_view_request_declined
+		change_variable = { name = uma_standard_date_mood subtract = 4 }
+		clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+	}
+}
+
+uma_settle_date_rite_crowd_effect = {
+	if = {
+		limit = { OR = { diplomacy >= 10 prestige_level >= 3 } }
+		uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -3 MOOD = 6 SCENE = 70 }
+	}
+	else = {
+		add_character_flag = uma_date_rite_crowd_unsettled
+		uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = -5 MOOD = -3 SCENE = 70 }
+	}
+}

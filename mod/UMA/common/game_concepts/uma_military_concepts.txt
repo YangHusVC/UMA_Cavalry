@@ -1,0 +1,19 @@
+﻿uma_light_cavalry = {
+	texture = "gfx/interface/icons/regimenttypes/light_cavalry.dds"
+	parent = men_at_arms
+}
+
+uma_archer_cavalry = {
+	texture = "gfx/interface/icons/regimenttypes/horse_archers.dds"
+	parent = men_at_arms
+}
+
+uma_heavy_cavalry = {
+	texture = "gfx/interface/icons/regimenttypes/heavy_cavalry.dds"
+	parent = men_at_arms
+}
+
+uma_gunpowder = {
+	texture = "gfx/interface/icons/regimenttypes/gunpowder.dds"
+	parent = men_at_arms
+}

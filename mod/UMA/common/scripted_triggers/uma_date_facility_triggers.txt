@@ -1,0 +1,30 @@
+﻿uma_date_square_shop_open_trigger = {
+	var:uma_standard_date_place = 3
+	var:uma_standard_date_elapsed >= 60
+	var:uma_standard_date_elapsed < 600
+}
+
+uma_date_adult_companion_trigger = {
+	var:uma_standard_date_companion ?= { is_adult = yes }
+}
+
+uma_date_partner_companion_trigger = {
+	var:uma_standard_date_companion ?= {
+		is_adult = yes
+		OR = { has_relation_lover = prev has_relation_soulmate = prev }
+	}
+}
+
+uma_date_can_offer_hand_trigger = {
+	uma_date_adult_companion_trigger = yes
+	OR = {
+		uma_date_partner_companion_trigger = yes
+		AND = {
+			uma_date_has_familiarity_trigger = { LEVEL = trusted }
+			uma_date_relationship_mutually_eligible_trigger = yes
+		}
+	}
+	OR = { var:uma_standard_date_place = 1 var:uma_standard_date_place = 9 }
+	var:uma_standard_date_elapsed <= 710
+	NOT = { has_character_flag = uma_standard_date_seen_59 }
+}

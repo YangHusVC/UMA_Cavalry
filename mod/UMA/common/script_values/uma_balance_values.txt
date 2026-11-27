@@ -1,10 +1,29 @@
 ﻿# UMA Cavalry 的暂定平衡参数集中在此文件。
 # 未经用户确认的数值优先参考《赛马娘 Pretty Derby》的成长节奏，后续可独立调整。
 
-uma_recruit_cost_c = 60
-uma_recruit_cost_b = 250
-uma_recruit_cost_a = 600
+uma_recruit_cost_c = 50
+uma_recruit_cost_b = 100
+uma_recruit_cost_a = 200
 uma_recruit_cost_s = 1000
+
+# 相对于原基础权重1的倍率。没有局势时使用黑暗时代的权重。
+uma_ai_trainer_recruitment_weight = {
+	value = 0.2
+	situation:uma_breeders_association ?= {
+		if = {
+			limit = { situation_current_phase = uma_association_phase_friendly }
+			add = 1.3
+		}
+		else_if = {
+			limit = { situation_current_phase = uma_association_phase_balance }
+			add = 0.55
+		}
+		else_if = {
+			limit = { situation_current_phase = uma_association_phase_conflict }
+			add = 0.3
+		}
+	}
+}
 
 # UMA-014：暂定为每次召来萨满鉴定一个目标；最终平衡阶段再统一校准。
 uma_shaman_appraisal_piety_cost = 150
@@ -14,10 +33,10 @@ uma_divine_breeding_piety_cost = 250
 uma_divine_breeding_cooldown_years = 3
 
 # UMA-080：跨宫廷配种市场。只有请求获准后才发生等额转账。
-uma_cross_court_breeding_base_price = 500
-uma_cross_court_breeding_price_b = 4000
-uma_cross_court_breeding_price_a = 8000
-uma_cross_court_breeding_price_s = 12000
+uma_cross_court_breeding_base_price = 100
+uma_cross_court_breeding_price_b = 300
+uma_cross_court_breeding_price_a = 500
+uma_cross_court_breeding_price_s = 650
 uma_cross_court_breeding_double_winner_multiplier = 1.5
 uma_cross_court_breeding_cooldown_years = 3
 
@@ -32,8 +51,36 @@ uma_tracen_cooperation_slot_limit = 2
 # UMA-060：担当进修第一版。委派期间不解除担当职位，避免中断玩家的可见故事循环。
 uma_tracen_study_years = 1
 uma_tracen_study_cleanup_months = 13
-uma_tracen_study_birthday_growth = 10
-uma_tracen_study_completion_growth = 15
+uma_tracen_study_birthday_growth = {
+	value = 10
+	if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_03 } }
+		add = 6
+	}
+	else_if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_02 } }
+		add = 4
+	}
+	else_if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_01 } }
+		add = 2
+	}
+}
+uma_tracen_study_completion_growth = {
+	value = 15
+	if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_03 } }
+		add = 15
+	}
+	else_if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_02 } }
+		add = 10
+	}
+	else_if = {
+		limit = { global_var:uma_tracen_academy_title.holder.domicile ?= { has_domicile_building = uma_breeder_training_ground_01 } }
+		add = 5
+	}
+}
 uma_tracen_study_motivation_gain = 10
 uma_tracen_study_teacher_route_xp = 10
 
@@ -55,6 +102,20 @@ uma_initial_motivation = 70
 uma_yearly_motivation_recovery = 20
 uma_personal_training_gain = 30
 uma_personal_training_motivation_cost = 20
+uma_heart_boundary_cap = 60
+uma_youth_training_efficiency = {
+	value = 1
+	if = {
+		limit = { is_adult = no has_character_flag = uma_heart_boundaries }
+		multiply = 0.6
+	}
+}
+uma_personal_training_success_chance = {
+	value = var:uma_motivation
+	add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
+	add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
+	multiply = uma_youth_training_efficiency
+}
 uma_outing_motivation_gain = 10
 uma_outing_heart_gain = 8
 uma_rest_small_gain = 15
@@ -65,6 +126,27 @@ uma_rest_large_gain = 50
 uma_teacher_base_growth = 5
 uma_teacher_focus_bonus = 15
 
+# AI训练员额外育成。只在已经登记的学员成年时读取宫廷的资源和性格。
+uma_ai_training_general_growth = {
+	value = 5
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		add = 15
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		add = 10
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		add = 5
+	}
+	if = { limit = { has_trait = diligent } add = 5 }
+	else_if = { limit = { has_trait = lazy } subtract = 5 }
+}
+
+uma_ai_training_focus_growth = 5
+
 # UMA-034—UMA-037：三路线等级与毕业结算暂定值。
 uma_route_level_1_threshold = 25
 uma_route_level_2_threshold = 75
@@ -74,10 +156,57 @@ uma_route_level_5_threshold = 400
 uma_graduation_good_total = 1200
 uma_graduation_excellent_total = 1800
 uma_summer_training_cost = 200
-uma_summer_training_all_stat_gain = 25
-uma_summer_training_focus_gain = 50
+uma_summer_training_all_stat_gain = { value = 25 multiply = uma_youth_training_efficiency }
+uma_summer_training_focus_gain = { value = 50 multiply = uma_youth_training_efficiency }
 uma_date_activity_cost = 50
+uma_date_booking_cost = {
+	value = 0
+	if = {
+		limit = { uma_uses_quick_date_mode_trigger = yes }
+		add = uma_date_activity_cost
+	}
+}
 uma_date_heart_gain = 10
+
+uma_date_road_rickshaw_cost = 8
+uma_date_road_rickshaw_time = {
+	value = 10
+	if = {
+		limit = { var:uma_date_road_remaining >= 40 }
+		add = 10
+	}
+}
+uma_date_road_walk_energy = {
+	value = var:uma_date_road_remaining
+	divide = -5
+}
+uma_date_view_food_cost = 12
+uma_date_view_craft_cost = 20
+
+uma_date_snack_cost = 2
+uma_date_shop_gift_cost = 15
+uma_date_market_gift_cost = 40
+uma_date_restaurant_cost = 5
+uma_date_tavern_cost = 3
+uma_date_bath_cost = 4
+uma_date_inn_cost = 8
+uma_date_minutes_until_midnight = {
+	value = 900
+	subtract = var:uma_standard_date_elapsed
+}
+uma_date_livestock_cost = 30
+
+uma_date_reading_mood = {
+	value = 6
+	if = {
+		limit = { var:uma_standard_date_companion ?= { OR = { has_trait = diligent has_trait = patient has_trait = curious } } }
+		add = 4
+	}
+	else_if = {
+		limit = { var:uma_standard_date_companion ?= { OR = { has_trait = impatient has_trait = rowdy } } }
+		subtract = 8
+	}
+}
 
 # UMA-058：马娘文化宣传活动。宣传侧重会在结算时调整这两组基础概率。
 uma_cultural_promotion_cost = 250
@@ -89,9 +218,9 @@ uma_cultural_promotion_wisdom_gain = 20
 
 # UMA-049—UMA-052、UMA-090/095：赛事等级在活动规划阶段选择，费用按等级独立。
 # G3/G2/G1 暂定基础经费为300/600/1200；补贴政策只保存比例，不保存固定金额。
-uma_race_base_cost_g3 = 300
-uma_race_base_cost_g2 = 600
-uma_race_base_cost_g1 = 1200
+uma_race_base_cost_g3 = 200
+uma_race_base_cost_g2 = 500
+uma_race_base_cost_g1 = 1000
 
 # 基准费用与主席选择的百分比独立。开赛时按当时阶段和实付金额补差。
 uma_association_activity_cost_factor = {
@@ -251,6 +380,47 @@ uma_race_hp_mile = 800
 uma_race_hp_medium = 1050
 uma_race_hp_long = 1400
 uma_race_gold_trainer_points_per_level = 25
+
+# UMA 三赛段近似。达到目标速度取决于力量，短距离可用于加速的时间更少。
+uma_race_acceleration_fraction = {
+	value = var:uma_power
+	divide = { value = var:uma_power add = 300 }
+}
+uma_race_skill_chance = {
+	value = var:uma_wisdom
+	divide = { value = var:uma_wisdom add = 240 }
+	multiply = 90
+	add = 5
+}
+
+uma_race_mid_rank_order = {
+	value = 0
+	subtract = var:uma_race_rank
+}
+uma_race_clear_path = {
+	value = var:uma_power
+	multiply = 0.75
+	add = { value = var:uma_wisdom multiply = 0.25 }
+}
+uma_race_style_effort = {
+	value = 1
+	if = { limit = { var:uma_race_style = 1 } add = 0.12 }
+	else_if = { limit = { var:uma_race_style = 2 } add = 0.17 }
+	else_if = { limit = { var:uma_race_style = 3 } subtract = 0.05 }
+	else_if = { limit = { var:uma_race_style = 4 } subtract = 0.02 }
+}
+uma_race_spurt_cost = {
+	value = var:uma_race_required_hp
+	multiply = 0.5
+	multiply = {
+		value = 1
+		subtract = {
+			value = var:uma_guts
+			divide = { value = var:uma_guts add = 400 }
+			multiply = 0.25
+		}
+	}
+}
 
 # 每场大赛固定十二席；真实到场者优先，不足部分按赛事等级生成训练员—马娘组合。
 uma_race_field_size = 12

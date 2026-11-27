@@ -1,0 +1,187 @@
+﻿uma_enter_date_facility_effect = {
+	set_variable = { name = uma_date_facility value = $FACILITY$ }
+	uma_spend_standard_date_time_effect = { MINUTES = 5 ENERGY = 0 }
+	if = {
+		limit = { var:uma_date_facility = 2 NOT = { exists = var:uma_date_shop_stock } }
+		random_list = {
+			1 = { set_variable = { name = uma_date_shop_stock value = 1 } }
+			1 = { set_variable = { name = uma_date_shop_stock value = 2 } }
+			1 = { set_variable = { name = uma_date_shop_stock value = 3 } }
+			1 = { set_variable = { name = uma_date_shop_stock value = 4 } }
+			1 = { set_variable = { name = uma_date_shop_stock value = 5 } }
+			1 = { set_variable = { name = uma_date_shop_stock value = 6 } }
+		}
+	}
+	else_if = {
+		limit = { var:uma_date_facility = 7 NOT = { exists = var:uma_date_market_stock } }
+		random_list = {
+			1 = { set_variable = { name = uma_date_market_stock value = 7 } }
+			1 = { set_variable = { name = uma_date_market_stock value = 8 } }
+			1 = { set_variable = { name = uma_date_market_stock value = 9 } }
+			1 = { set_variable = { name = uma_date_market_stock value = 10 } }
+			1 = { set_variable = { name = uma_date_market_stock value = 11 } }
+			1 = { set_variable = { name = uma_date_market_stock value = 12 } }
+		}
+	}
+	set_variable = { name = uma_standard_date_scene value = 0 }
+	uma_open_standard_date_effect = yes
+}
+
+uma_leave_date_facility_effect = {
+	remove_variable = uma_date_facility
+	set_variable = { name = uma_standard_date_scene value = 0 }
+	uma_spend_standard_date_time_effect = { MINUTES = 5 ENERGY = 0 }
+	uma_open_standard_date_effect = yes
+}
+
+uma_buy_date_gift_effect = {
+	remove_short_term_gold = $COST$
+	set_variable = { name = uma_date_purchase_kind value = $STOCK$ }
+	save_scope_as = uma_date_giver
+	remove_character_flag = uma_date_last_gift_for_self
+	if = {
+		limit = { always = $FOR_COMPANION$ }
+		add_character_flag = uma_date_bought_gift
+		var:uma_standard_date_companion ?= {
+			uma_create_date_gift_effect = { RARITY = $RARITY$ MODIFIER = $MODIFIER$ }
+		}
+		if = {
+			limit = { uma_date_east_asian_venue_trigger = yes }
+			set_variable = { name = uma_date_pending_gift value = var:uma_date_purchase_kind }
+		}
+		else = { uma_apply_date_gift_reaction_effect = yes }
+	}
+	else = {
+		add_character_flag = uma_date_bought_for_self
+		add_character_flag = uma_date_last_gift_for_self
+		uma_create_date_gift_effect = { RARITY = $RARITY$ MODIFIER = $MODIFIER$ }
+	}
+	remove_variable = uma_date_purchase_kind
+	uma_play_standard_date_scene_effect = { MINUTES = 15 ENERGY = 0 MOOD = 0 SCENE = 50 }
+}
+
+uma_apply_date_gift_reaction_effect = {
+	# Books and inkstone, ornaments, or games and keepsakes.
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					OR = { var:uma_date_purchase_kind = 1 var:uma_date_purchase_kind = 7 var:uma_date_purchase_kind = 10 }
+					var:uma_standard_date_companion ?= { OR = { has_trait = diligent has_trait = patient } }
+				}
+				AND = {
+					OR = { var:uma_date_purchase_kind = 2 var:uma_date_purchase_kind = 5 var:uma_date_purchase_kind = 8 var:uma_date_purchase_kind = 11 }
+					var:uma_standard_date_companion ?= { OR = { has_trait = generous has_trait = gregarious } }
+				}
+				AND = {
+					OR = { var:uma_date_purchase_kind = 3 var:uma_date_purchase_kind = 4 var:uma_date_purchase_kind = 6 var:uma_date_purchase_kind = 9 var:uma_date_purchase_kind = 12 }
+					var:uma_standard_date_companion ?= { OR = { has_trait = rowdy has_trait = curious has_trait = content } }
+				}
+			}
+		}
+		set_variable = { name = uma_date_gift_reaction value = 2 }
+		change_variable = { name = uma_standard_date_mood add = 9 }
+	}
+	else_if = {
+		limit = { var:uma_standard_date_companion ?= { OR = { has_trait = cynical has_trait = fickle } } }
+		set_variable = { name = uma_date_gift_reaction value = -1 }
+		change_variable = { name = uma_standard_date_mood subtract = 2 }
+	}
+	else = {
+		set_variable = { name = uma_date_gift_reaction value = 1 }
+		change_variable = { name = uma_standard_date_mood add = 4 }
+	}
+	clamp_variable = { name = uma_standard_date_mood min = 0 max = 100 }
+}
+
+uma_open_deferred_date_gift_effect = {
+	if = {
+		limit = { exists = var:uma_date_pending_gift }
+		set_variable = { name = uma_date_purchase_kind value = var:uma_date_pending_gift }
+		remove_variable = uma_date_pending_gift
+		uma_apply_date_gift_reaction_effect = yes
+		remove_variable = uma_date_purchase_kind
+		add_character_flag = uma_date_gift_opened_afterward
+	}
+}
+
+uma_eat_carried_date_snack_effect = {
+	remove_character_flag = uma_date_has_snack
+	uma_change_date_composure_effect = { DELTA = -5 }
+	uma_play_standard_date_scene_effect = { MINUTES = 15 ENERGY = 14 MOOD = 5 SCENE = 48 }
+}
+
+uma_offer_hand_on_date_effect = {
+	if = {
+		limit = {
+			uma_date_can_offer_hand_trigger = yes
+			var:uma_standard_date_companion ?= { opinion = { target = prev value >= 35 } }
+			var:uma_standard_date_mood >= 37
+		}
+		add_character_flag = uma_date_private_hand_accepted
+		uma_change_date_composure_effect = { DELTA = -5 }
+		uma_play_standard_date_scene_effect = { MINUTES = 10 ENERGY = 0 MOOD = 5 SCENE = 59 }
+	}
+	else = {
+		uma_play_standard_date_scene_effect = { MINUTES = 10 ENERGY = 0 MOOD = 0 SCENE = 59 }
+	}
+}
+
+uma_create_date_gift_effect = {
+	create_artifact = {
+		name = {
+			first_valid = {
+			triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 1 }
+					desc = uma_date_gift_1
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 2 }
+					desc = uma_date_gift_2
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 3 }
+					desc = uma_date_gift_3
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 4 }
+					desc = uma_date_gift_4
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 5 }
+					desc = uma_date_gift_5
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 6 }
+					desc = uma_date_gift_6
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 7 }
+					desc = uma_date_gift_7
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 8 }
+					desc = uma_date_gift_8
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 9 }
+					desc = uma_date_gift_9
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 10 }
+					desc = uma_date_gift_10
+				}
+				triggered_desc = {
+					trigger = { scope:uma_date_giver.var:uma_date_purchase_kind = 11 }
+					desc = uma_date_gift_11
+				}
+				desc = uma_date_gift_12
+			}
+		}
+		description = uma_date_gift_description
+		type = miscellaneous
+		visuals = pouch
+		rarity = $RARITY$
+		modifier = $MODIFIER$
+	}
+}

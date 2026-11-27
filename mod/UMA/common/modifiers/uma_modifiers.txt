@@ -55,6 +55,14 @@ uma_early_heart_crisis = {
 	diplomacy = -1
 }
 
+uma_heart_boundaries_modifier = {
+	icon = stress_level_2
+}
+
+uma_heart_fixation = {
+	icon = stress_level_2
+}
+
 uma_teacher_route_level_1 = { icon = learning_positive learning = 1 }
 uma_teacher_route_level_2 = { icon = learning_positive learning = 2 }
 uma_teacher_route_level_3 = { icon = learning_positive learning = 3 }
@@ -85,6 +93,10 @@ uma_race_victory_stage = {
 
 # 主资助者的第一版基础反馈。合作席位和设施分成会在后续脚本中叠加，而不是塞进这里。
 uma_tracen_main_patron_modifier = {
+	uma_light_cavalry_toughness_mult = 0.05
+	uma_archer_cavalry_toughness_mult = 0.05
+	uma_heavy_cavalry_toughness_mult = 0.05
+	uma_gunpowder_toughness_mult = 0.05
 	icon = prestige_positive
 	monthly_prestige = 0.5
 	learning = 1
@@ -93,6 +105,10 @@ uma_tracen_main_patron_modifier = {
 
 # 五年合作席位只提供基础机构反馈；担当赴学园的直接培育收益另由 UMA-060 后续活动处理。
 uma_tracen_cooperation_modifier = {
+	uma_light_cavalry_toughness_mult = 0.025
+	uma_archer_cavalry_toughness_mult = 0.025
+	uma_heavy_cavalry_toughness_mult = 0.025
+	uma_gunpowder_toughness_mult = 0.025
 	icon = learning_positive
 	monthly_prestige = 0.25
 	learning = 1

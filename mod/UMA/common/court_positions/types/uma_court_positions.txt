@@ -119,17 +119,13 @@ uma_racehorse_court_position = {
 
 	is_shown_character = {
 		scope:employee = {
-			is_alive = yes
-			is_adult = yes
-			has_trait = uma_horse_girl
+			uma_racehorse_eligible_trigger = yes
 			court_position_employee_shown_trigger = yes
 		}
 	}
 	valid_character = {
 		scope:employee = {
-			is_alive = yes
-			is_adult = yes
-			has_trait = uma_horse_girl
+			uma_racehorse_eligible_trigger = yes
 		}
 	}
 
@@ -144,7 +140,6 @@ uma_racehorse_court_position = {
 }
 
 # UMA-028：轻装跑者军事顾问。
-# 不在这里使用 light_cavalry_* 修正，否则会同时强化雇主的原版轻骑兵。
 # 专属战斗收益需要在逐兵种接口确定后接入。
 uma_light_runner_advisor_court_position = {
 	sort_order = 174
@@ -187,6 +182,13 @@ uma_light_runner_advisor_court_position = {
 	revoke_cost = { prestige = { value = 0 } }
 	salary = { gold = { value = 0 } }
 	custom_employer_modifier_description = uma_light_runner_advisor_employer_custom_effect_description
+	scaling_employer_modifiers = {
+		terrible = { uma_light_cavalry_damage_mult = 0.05 uma_archer_cavalry_damage_mult = 0.05 }
+		poor = { uma_light_cavalry_damage_mult = 0.10 uma_archer_cavalry_damage_mult = 0.10 }
+		average = { uma_light_cavalry_damage_mult = 0.20 uma_archer_cavalry_damage_mult = 0.20 }
+		good = { uma_light_cavalry_damage_mult = 0.35 uma_archer_cavalry_damage_mult = 0.35 }
+		excellent = { uma_light_cavalry_damage_mult = 0.50 uma_archer_cavalry_damage_mult = 0.50 }
+	}
 
 	ai_position_score = { value = 50 }
 	ai_candidate_score = {
@@ -238,6 +240,13 @@ uma_heavy_runner_advisor_court_position = {
 	revoke_cost = { prestige = { value = 0 } }
 	salary = { gold = { value = 0 } }
 	custom_employer_modifier_description = uma_heavy_runner_advisor_employer_custom_effect_description
+	scaling_employer_modifiers = {
+		terrible = { uma_heavy_cavalry_toughness_mult = 0.05 }
+		poor = { uma_heavy_cavalry_toughness_mult = 0.10 }
+		average = { uma_heavy_cavalry_toughness_mult = 0.20 }
+		good = { uma_heavy_cavalry_toughness_mult = 0.35 }
+		excellent = { uma_heavy_cavalry_toughness_mult = 0.50 }
+	}
 
 	ai_position_score = { value = 50 }
 	ai_candidate_score = {

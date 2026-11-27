@@ -1,0 +1,132 @@
+﻿uma_progress_adult_date_familiarity_effect = {
+	if = {
+		limit = {
+			uma_date_adult_companion_trigger = yes
+			exists = var:uma_date_farewell_elapsed
+			var:uma_date_farewell_elapsed >= 120
+			var:uma_standard_date_result >= 2
+			NOT = { uma_date_has_familiarity_trigger = { LEVEL = close } }
+		}
+		# A completed date can advance the pair by one stage.
+		if = {
+			limit = { NOT = { uma_date_has_familiarity_trigger = { LEVEL = familiar } } }
+			add_to_variable_list = { name = uma_date_familiar_companions target = var:uma_standard_date_companion }
+			var:uma_standard_date_companion ?= {
+				add_to_variable_list = { name = uma_date_familiar_companions target = prev }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { uma_date_has_familiarity_trigger = { LEVEL = trusted } }
+				var:uma_standard_date_result >= 3
+			}
+			add_to_variable_list = { name = uma_date_trusted_companions target = var:uma_standard_date_companion }
+			var:uma_standard_date_companion ?= {
+				add_to_variable_list = { name = uma_date_trusted_companions target = prev }
+			}
+		}
+		else_if = {
+			limit = {
+				uma_date_has_familiarity_trigger = { LEVEL = trusted }
+				var:uma_standard_date_result = 4
+				var:uma_standard_date_companion ?= { opinion = { target = prev value >= 50 } }
+			}
+			add_to_variable_list = { name = uma_date_close_companions target = var:uma_standard_date_companion }
+			var:uma_standard_date_companion ?= {
+				add_to_variable_list = { name = uma_date_close_companions target = prev }
+			}
+		}
+	}
+}
+
+uma_discuss_date_relationship_effect = {
+	if = {
+		limit = {
+			uma_date_can_discuss_relationship_trigger = yes
+			var:uma_standard_date_mood >= 55
+			var:uma_standard_date_companion ?= { opinion = { target = prev value >= 65 } }
+		}
+		add_character_flag = uma_date_relationship_agreed
+		uma_play_standard_date_scene_effect = { MINUTES = 15 ENERGY = 0 MOOD = 6 SCENE = 66 }
+	}
+	else = {
+		uma_play_standard_date_scene_effect = { MINUTES = 15 ENERGY = 0 MOOD = 0 SCENE = 66 }
+	}
+}
+
+uma_discuss_date_soulmate_effect = {
+	if = {
+		limit = {
+			uma_date_can_discuss_soulmate_trigger = yes
+			var:uma_standard_date_mood >= 70
+			var:uma_standard_date_companion ?= { opinion = { target = prev value >= 75 } }
+		}
+		add_character_flag = uma_date_soulmate_agreed
+		uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = 0 MOOD = 5 SCENE = 69 }
+	}
+	else = {
+		uma_play_standard_date_scene_effect = { MINUTES = 20 ENERGY = 0 MOOD = 0 SCENE = 69 }
+	}
+}
+
+uma_apply_agreed_date_relationship_effect = {
+	if = {
+		limit = { uma_date_soulmate_can_settle_trigger = yes }
+		remove_character_flag = uma_date_soulmate_agreed
+		set_relation_soulmate = { reason = soulmate_gifting_flowers target = var:uma_standard_date_companion }
+	}
+	if = {
+		limit = {
+			has_character_flag = uma_date_relationship_agreed
+			uma_date_relationship_mutually_eligible_trigger = yes
+		}
+		remove_character_flag = uma_date_relationship_agreed
+		set_relation_lover = { reason = lover_encouraged target = var:uma_standard_date_companion }
+	}
+}
+
+uma_plan_date_companion_departure_effect = {
+	# The plan is chosen once at farewell and observed against the existing elapsed minutes.
+	set_variable = { name = uma_date_departure_plan value = 1 }
+	if = {
+		limit = {
+			var:uma_date_farewell_elapsed < 510
+			has_character_flag = uma_date_castle_access
+			var:uma_standard_date_companion ?= {
+				OR = { is_adult = no has_trait = diligent has_trait = patient }
+			}
+		}
+		set_variable = { name = uma_date_departure_plan value = 2 }
+	}
+	else_if = {
+		limit = {
+			var:uma_date_farewell_elapsed < 535
+			var:uma_standard_date_companion ?= { is_adult = yes has_trait = zealous }
+		}
+		set_variable = { name = uma_date_departure_plan value = 3 }
+	}
+	else_if = {
+		limit = {
+			var:uma_date_farewell_elapsed < 470
+			uma_date_market_open_trigger = yes
+			var:uma_standard_date_companion ?= {
+				is_adult = yes
+				OR = { has_trait = gregarious has_trait = greedy has_trait = curious }
+			}
+		}
+		set_variable = { name = uma_date_departure_plan value = 4 }
+	}
+	else_if = {
+		limit = {
+			var:uma_date_farewell_elapsed >= 470
+			var:uma_date_farewell_elapsed <= 720
+			has_character_flag = uma_date_market_day
+			uma_standard_date_severe_weather_trigger = no
+			var:uma_standard_date_companion ?= {
+				is_adult = yes
+				OR = { has_trait = gregarious has_trait = greedy has_trait = curious }
+			}
+		}
+		set_variable = { name = uma_date_departure_plan value = 5 }
+	}
+}

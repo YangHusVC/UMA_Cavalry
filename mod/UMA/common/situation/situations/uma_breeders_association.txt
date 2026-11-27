@@ -21,10 +21,31 @@ uma_breeders_association = {
 			require_realm_in_sub_region = no
 			is_character_valid = { uma_breeders_association_participant_trigger = yes }
 		}
+		uma_association_military_rulers = {
+			require_realm_in_sub_region = no
+			is_character_valid = {
+				is_landed = yes
+				culture = culture:uma
+				uma_breeders_association_participant_trigger = no
+			}
+		}
 	}
 	situation_decisions = { uma_found_breeders_association_decision uma_apply_to_host_g3_decision }
 	phases = {
 		uma_association_phase_dark = {
+			modifier_sets = {
+				uma_association_wartime_runners = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							uma_light_cavalry_damage_mult = 0.30
+							uma_archer_cavalry_damage_mult = 0.30
+							uma_heavy_cavalry_damage_mult = 0.30
+							uma_gunpowder_damage_mult = 0.30
+						}
+					}
+				}
+			}
 			on_start = {
 				uma_dissolve_association_effect = yes
 			}
@@ -47,6 +68,19 @@ uma_breeders_association = {
 			}
 		}
 		uma_association_phase_conflict = {
+			modifier_sets = {
+				uma_association_wartime_runners = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							uma_light_cavalry_damage_mult = 0.20
+							uma_archer_cavalry_damage_mult = 0.20
+							uma_heavy_cavalry_damage_mult = 0.20
+							uma_gunpowder_damage_mult = 0.20
+						}
+					}
+				}
+			}
 			on_start = {
 				uma_naturally_rebuild_association_effect = yes
 				uma_set_association_phase_effect = { PHASE = 1 }
@@ -84,6 +118,19 @@ uma_breeders_association = {
 			}
 		}
 		uma_association_phase_balance = {
+			modifier_sets = {
+				uma_association_wartime_runners = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							uma_light_cavalry_damage_mult = 0.10
+							uma_archer_cavalry_damage_mult = 0.10
+							uma_heavy_cavalry_damage_mult = 0.10
+							uma_gunpowder_damage_mult = 0.10
+						}
+					}
+				}
+			}
 			on_start = {
 				uma_set_association_phase_effect = { PHASE = 2 }
 			}
@@ -121,6 +168,19 @@ uma_breeders_association = {
 			}
 		}
 		uma_association_phase_friendly = {
+			modifier_sets = {
+				uma_association_wartime_runners = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							uma_light_cavalry_damage_mult = 0.05
+							uma_archer_cavalry_damage_mult = 0.05
+							uma_heavy_cavalry_damage_mult = 0.05
+							uma_gunpowder_damage_mult = 0.05
+						}
+					}
+				}
+			}
 			on_start = {
 				uma_set_association_phase_effect = { PHASE = 3 }
 			}

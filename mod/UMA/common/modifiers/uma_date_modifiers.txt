@@ -1,0 +1,19 @@
+﻿uma_date_fatigue_modifier = {
+	prowess = -2
+}
+
+uma_date_livestock_modifier = {
+	agricultural_tax_mult = 0.05
+}
+
+uma_date_reading_modifier = {
+	learning = 1
+}
+
+uma_date_small_gift_modifier = {
+	monthly_prestige = 0.04
+}
+
+uma_date_fine_gift_modifier = {
+	monthly_prestige = 0.12
+}

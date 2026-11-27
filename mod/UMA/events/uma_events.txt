@@ -107,6 +107,11 @@ uma.101 = {
 	}
 
 	option = { name = uma.101.a }
+	option = {
+		name = uma.343.open
+		trigger = { is_ai = no NOT = { has_character_flag = uma_training_guide_seen } }
+		trigger_event = uma.343
+	}
 }
 
 uma.102 = {
@@ -120,6 +125,11 @@ uma.102 = {
 	}
 
 	option = { name = uma.102.a }
+	option = {
+		name = uma.343.open
+		trigger = { is_ai = no NOT = { has_character_flag = uma_training_guide_seen } }
+		trigger_event = uma.343
+	}
 }
 
 uma.103 = {
@@ -489,11 +499,7 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = {
-					value = var:uma_motivation
-					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
-					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
-				}
+				chance = uma_personal_training_success_chance
 				change_variable = { name = uma_speed add = uma_personal_training_gain }
 				scope:uma_training_actor = {
 					add_character_flag = { flag = uma_last_training_success days = 2 }
@@ -510,11 +516,7 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = {
-					value = var:uma_motivation
-					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
-					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
-				}
+				chance = uma_personal_training_success_chance
 				change_variable = { name = uma_stamina add = uma_personal_training_gain }
 				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
@@ -528,11 +530,7 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = {
-					value = var:uma_motivation
-					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
-					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
-				}
+				chance = uma_personal_training_success_chance
 				change_variable = { name = uma_power add = uma_personal_training_gain }
 				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
@@ -546,11 +544,7 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = {
-					value = var:uma_motivation
-					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
-					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
-				}
+				chance = uma_personal_training_success_chance
 				change_variable = { name = uma_guts add = uma_personal_training_gain }
 				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
@@ -564,11 +558,7 @@ uma.300 = {
 			add_character_flag = { flag = uma_personal_training_cooldown months = 3 }
 			change_variable = { name = uma_motivation subtract = uma_personal_training_motivation_cost }
 			random = {
-				chance = {
-					value = var:uma_motivation
-					add = { value = scope:uma_training_actor.var:uma_teacher_route_level multiply = 5 }
-					add = { value = scope:uma_training_actor.var:uma_horse_lover_route_level multiply = 3 }
-				}
+				chance = uma_personal_training_success_chance
 				change_variable = { name = uma_wisdom add = uma_personal_training_gain }
 				scope:uma_training_actor = { add_character_flag = { flag = uma_last_training_success days = 2 } uma_gain_teacher_training_point_effect = yes }
 			}
@@ -801,27 +791,68 @@ uma.310 = {
 	desc = uma.310.desc
 	theme = mental_break
 	left_portrait = { character = scope:uma_early_heart_trainee animation = personality_sad }
+	trigger = { uma_youth_heart_crisis_unresolved_trigger = yes }
 
 	option = {
 		name = uma.310.distance
-		scope:uma_early_heart_trainee = {
-			set_variable = { name = uma_heart value = 50 }
-			change_variable = { name = uma_motivation subtract = 20 }
-			add_character_modifier = { modifier = uma_early_heart_crisis years = 2 }
-			uma_clamp_training_state_effect = yes
+		if = {
+			limit = { uma_youth_heart_crisis_unresolved_trigger = yes }
+			scope:uma_early_heart_trainee = {
+				add_character_flag = uma_heart_crisis_resolved
+				add_character_flag = uma_heart_boundaries
+				add_character_modifier = uma_heart_boundaries_modifier
+				add_opinion = { modifier = uma_heart_boundary_opinion target = root }
+				set_variable = { name = uma_heart value = 50 }
+				change_variable = { name = uma_motivation subtract = 20 }
+				uma_clamp_training_state_effect = yes
+			}
 		}
 	}
 	option = {
-		name = uma.310.guidance
-		trigger = { gold >= 100 }
-		remove_short_term_gold = 100
-		scope:uma_early_heart_trainee = {
-			set_variable = { name = uma_heart value = 60 }
-			change_variable = { name = uma_motivation subtract = 10 }
-			add_character_modifier = { modifier = uma_early_heart_crisis years = 1 }
-			uma_clamp_training_state_effect = yes
+		name = uma.310.silence
+		if = {
+			limit = { uma_youth_heart_crisis_unresolved_trigger = yes }
+			primary_spouse ?= {
+				if = {
+					limit = { is_alive = yes is_adult = yes }
+					save_scope_as = uma_heart_crisis_partner
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:uma_heart_crisis_partner } }
+				random_relation = {
+					type = soulmate
+					type = lover
+					limit = { is_alive = yes is_adult = yes }
+					save_scope_as = uma_heart_crisis_partner
+				}
+			}
+			scope:uma_early_heart_trainee = {
+				add_character_flag = uma_heart_crisis_resolved
+				add_character_modifier = uma_heart_fixation
+				add_opinion = { modifier = uma_heart_fixation_opinion target = root }
+				set_variable = { name = uma_heart_crisis_trainer value = root }
+				if = {
+					limit = { exists = scope:uma_heart_crisis_partner }
+					add_opinion = { modifier = uma_heart_conflict_opinion target = scope:uma_heart_crisis_partner }
+					if = {
+						limit = { can_set_relation_rival_even_if_teen_trigger = { CHARACTER = scope:uma_heart_crisis_partner } }
+						set_relation_rival = scope:uma_heart_crisis_partner
+					}
+					else = { set_variable = { name = uma_heart_crisis_rival value = scope:uma_heart_crisis_partner } }
+				}
+			}
 		}
 	}
+}
+
+uma.311 = {
+	type = character_event
+	title = uma.311.title
+	desc = uma.311.desc
+	theme = realm
+	left_portrait = { character = scope:uma_heart_crisis_graduate animation = personality_bold }
+	option = { name = uma.311.a }
 }
 
 uma.320 = {
@@ -1035,6 +1066,10 @@ uma.340 = {
 		triggered_desc = { trigger = { var:uma_training_manual_tip = 4 } desc = uma.340.tip.4 }
 		triggered_desc = { trigger = { var:uma_training_manual_tip = 5 } desc = uma.340.tip.5 }
 		triggered_desc = { trigger = { var:uma_training_manual_tip = 6 } desc = uma.340.tip.6 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 7 } desc = uma.340.tip.7 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 8 } desc = uma.340.tip.8 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 9 } desc = uma.340.tip.9 }
+		triggered_desc = { trigger = { var:uma_training_manual_tip = 10 } desc = uma.340.tip.10 }
 	}
 	theme = education
 	immediate = {
@@ -1045,6 +1080,10 @@ uma.340 = {
 			1 = { set_variable = { name = uma_training_manual_tip value = 4 } }
 			1 = { set_variable = { name = uma_training_manual_tip value = 5 } }
 			1 = { set_variable = { name = uma_training_manual_tip value = 6 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 7 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 8 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 9 } }
+			1 = { set_variable = { name = uma_training_manual_tip value = 10 } }
 		}
 	}
 	option = { name = uma.340.a remove_variable = uma_training_manual_tip }
@@ -1071,6 +1110,31 @@ uma.342 = {
 		change_variable = { name = uma_gold_trainer_route_points add = 10 }
 		change_variable = { name = uma_horse_lover_route_points add = 10 }
 		uma_update_trainer_route_levels_effect = yes
+	}
+}
+
+uma.343 = {
+	type = character_event
+	title = uma.343.title
+	desc = uma.343.desc
+	theme = education
+	trigger = { is_ai = no has_trait = uma_trainer }
+	immediate = { add_character_flag = uma_training_guide_seen }
+
+	option = { name = uma.343.a }
+	option = {
+		name = uma.343.advanced
+		trigger = {
+			is_available = yes
+			NOT = { has_character_flag = uma_training_manual_cooldown }
+			OR = {
+				var:uma_teacher_route_level > 0
+				var:uma_gold_trainer_route_level > 0
+				var:uma_horse_lover_route_level > 0
+			}
+		}
+		add_character_flag = { flag = uma_training_manual_cooldown years = 1 }
+		trigger_event = uma.340
 	}
 }
 
@@ -1249,38 +1313,51 @@ uma.353 = {
 	title = uma.353.title
 	desc = uma.353.desc
 	theme = martial
+	trigger = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
 	left_portrait = { character = scope:uma_racehorse animation = personality_rational }
 	option = {
 		name = uma.353.sprint
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_distance value = 1 }
-			set_variable = { name = uma_race_required_hp value = uma_race_hp_sprint }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = {
+				set_variable = { name = uma_race_distance value = 1 }
+				set_variable = { name = uma_race_required_hp value = uma_race_hp_sprint }
+			}
+			trigger_event = uma.354
 		}
-		trigger_event = uma.354
 	}
 	option = {
 		name = uma.353.mile
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_distance value = 2 }
-			set_variable = { name = uma_race_required_hp value = uma_race_hp_mile }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = {
+				set_variable = { name = uma_race_distance value = 2 }
+				set_variable = { name = uma_race_required_hp value = uma_race_hp_mile }
+			}
+			trigger_event = uma.354
 		}
-		trigger_event = uma.354
 	}
 	option = {
 		name = uma.353.medium
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_distance value = 3 }
-			set_variable = { name = uma_race_required_hp value = uma_race_hp_medium }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = {
+				set_variable = { name = uma_race_distance value = 3 }
+				set_variable = { name = uma_race_required_hp value = uma_race_hp_medium }
+			}
+			trigger_event = uma.354
 		}
-		trigger_event = uma.354
 	}
 	option = {
 		name = uma.353.long
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_distance value = 4 }
-			set_variable = { name = uma_race_required_hp value = uma_race_hp_long }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = {
+				set_variable = { name = uma_race_distance value = 4 }
+				set_variable = { name = uma_race_required_hp value = uma_race_hp_long }
+			}
+			trigger_event = uma.354
 		}
-		trigger_event = uma.354
 	}
 }
 
@@ -1289,22 +1366,35 @@ uma.354 = {
 	title = uma.354.title
 	desc = uma.354.desc
 	theme = martial
+	trigger = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
 	left_portrait = { character = scope:uma_racehorse animation = personality_rational }
 	option = {
 		name = uma.354.front
-		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 1 } }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = { set_variable = { name = uma_race_style value = 1 } }
+		}
 	}
 	option = {
 		name = uma.354.pace
-		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 2 } }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = { set_variable = { name = uma_race_style value = 2 } }
+		}
 	}
 	option = {
 		name = uma.354.late
-		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 3 } }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = { set_variable = { name = uma_race_style value = 3 } }
+		}
 	}
 	option = {
 		name = uma.354.close
-		scope:uma_racehorse = { set_variable = { name = uma_race_style value = 4 } }
+		if = {
+			limit = { scope:activity ?= { NOT = { exists = var:uma_race_entry_count } } }
+			scope:uma_racehorse = { set_variable = { name = uma_race_style value = 4 } }
+		}
 	}
 }
 
@@ -1315,6 +1405,8 @@ uma.351 = {
 		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 3 } } desc = uma.351.leading }
 		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 2 } } desc = uma.351.contending }
 		triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_report_state = 1 } } desc = uma.351.trailing }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { exists = var:uma_race_acceleration_used } } desc = uma.351.skill.acceleration }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { exists = var:uma_race_pace_used } } desc = uma.351.skill.pace }
 	}
 	theme = martial
 	left_portrait = { character = scope:uma_racehorse animation = personality_bold }
@@ -1323,11 +1415,22 @@ uma.351 = {
 			exists = var:uma_race_finances_settled
 			NOT = { exists = var:uma_race_entry_count }
 		}
-		scope:uma_racehorse ?= { is_alive = yes }
+		scope:uma_racehorse ?= { uma_racehorse_eligible_trigger = yes }
 	}
 	immediate = {
 		# 参赛阵容在中盘结算时锁定：主办者的赛马，以及每名到场训练员的当前赛马。
-		scope:uma_racehorse = { set_variable = { name = uma_race_trainer value = root } }
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_trainer value = root }
+			if = {
+				limit = { NOT = { exists = var:uma_race_distance } }
+				set_variable = { name = uma_race_distance value = 3 }
+				set_variable = { name = uma_race_required_hp value = uma_race_hp_medium }
+			}
+			if = {
+				limit = { NOT = { exists = var:uma_race_style } }
+				set_variable = { name = uma_race_style value = 2 }
+			}
+		}
 		scope:activity = {
 			clear_variable_list = uma_race_entries
 			add_to_variable_list = { name = uma_race_entries target = scope:uma_racehorse }
@@ -1339,9 +1442,7 @@ uma.351 = {
 					has_trait = uma_trainer
 					exists = court_position:uma_racehorse_court_position
 					court_position:uma_racehorse_court_position = {
-						is_alive = yes
-						is_adult = yes
-						has_trait = uma_horse_girl
+						uma_racehorse_eligible_trigger = yes
 						NOT = { has_character_flag = uma_race_entry_reserved }
 					}
 				}
@@ -1361,9 +1462,7 @@ uma.351 = {
 					variable = uma_recurring_racehorses
 					limit = {
 						scope:activity.var:uma_race_entry_count < uma_race_field_size
-						is_alive = yes
-						is_adult = yes
-						has_trait = uma_horse_girl
+						uma_racehorse_eligible_trigger = yes
 						is_imprisoned = no
 						this != scope:uma_racehorse
 						var:uma_reserve_race_grade = scope:uma_racehorse.var:uma_race_grade
@@ -1440,20 +1539,20 @@ uma.351 = {
 			}
 		}
 
-		# 赛中报道改为比较真实对手，而不是对照抽象目标分数。
-		scope:uma_racehorse = {
-			set_variable = { name = uma_race_rank value = 1 }
-			set_variable = { name = uma_race_entry_count value = scope:activity.var:uma_race_entry_count }
-		}
+		# 全场共享同一套中盘位置。排名也供终盘的超越空间使用。
+		set_variable = { name = uma_race_mid_place_counter value = 0 }
 		scope:activity = {
-			every_in_list = {
+			ordered_in_list = {
 				variable = uma_race_entries
-				limit = {
-					this != scope:uma_racehorse
-					var:uma_race_score > scope:uma_racehorse.var:uma_race_score
-				}
-				scope:uma_racehorse = { change_variable = { name = uma_race_rank add = 1 } }
+				order_by = var:uma_race_score
+				max = uma_race_field_size
+				root = { change_variable = { name = uma_race_mid_place_counter add = 1 } }
+				set_variable = { name = uma_race_rank value = root.var:uma_race_mid_place_counter }
 			}
+		}
+		remove_variable = uma_race_mid_place_counter
+		scope:uma_racehorse = {
+			set_variable = { name = uma_race_entry_count value = scope:activity.var:uma_race_entry_count }
 		}
 		scope:uma_racehorse = {
 			if = {
@@ -1493,7 +1592,7 @@ uma.355 = {
 		scope:activity = {
 			ordered_in_list = {
 				variable = uma_race_entries
-				order_by = var:uma_race_score
+				order_by = uma_race_mid_rank_order
 				max = uma_race_field_size
 				root = { change_variable = { name = uma_race_odds_counter add = 1 } }
 				if = {
@@ -1656,6 +1755,12 @@ uma.352 = {
 			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank = 3 } } desc = uma.352.third }
 			triggered_desc = { trigger = { scope:uma_racehorse = { var:uma_race_rank >= 4 } } desc = uma.352.fourth }
 		}
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { var:uma_race_spurt_state = 0 } } desc = uma.352.spurt.0 }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { var:uma_race_spurt_state = 1 } } desc = uma.352.spurt.1 }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { var:uma_race_spurt_state = 2 } } desc = uma.352.spurt.2 }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { var:uma_race_spurt_state = 3 } } desc = uma.352.spurt.3 }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { exists = var:uma_race_finisher_used } } desc = uma.352.skill.finisher }
+		triggered_desc = { trigger = { scope:uma_racehorse ?= { exists = var:uma_race_blocked } } desc = uma.352.blocked }
 		desc = uma.352.leaderboard
 		triggered_desc = { trigger = { var:uma_race_bet_outcome = 1 } desc = uma.352.bet.win }
 		triggered_desc = { trigger = { var:uma_race_bet_outcome = 0 } desc = uma.352.bet.lose }
@@ -2006,6 +2111,97 @@ uma.431 = {
 			}
 			desc = uma.431.seats.empty
 		}
+		desc = uma.431.facilities
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_training_ground_03 } }
+				desc = uma.431.facility.training_ground.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_training_ground_02 } }
+				desc = uma.431.facility.training_ground.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_training_ground_01 } }
+				desc = uma.431.facility.training_ground.1
+			}
+			desc = uma.431.facility.training_ground.0
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_stable_03 } }
+				desc = uma.431.facility.stable.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_stable_02 } }
+				desc = uma.431.facility.stable.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_stable_01 } }
+				desc = uma.431.facility.stable.1
+			}
+			desc = uma.431.facility.stable.0
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_dormitory_03 } }
+				desc = uma.431.facility.dormitory.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_dormitory_02 } }
+				desc = uma.431.facility.dormitory.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_dormitory_01 } }
+				desc = uma.431.facility.dormitory.1
+			}
+			desc = uma.431.facility.dormitory.0
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_infirmary_03 } }
+				desc = uma.431.facility.infirmary.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_infirmary_02 } }
+				desc = uma.431.facility.infirmary.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_infirmary_01 } }
+				desc = uma.431.facility.infirmary.1
+			}
+			desc = uma.431.facility.infirmary.0
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_race_office_03 } }
+				desc = uma.431.facility.race_office.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_race_office_02 } }
+				desc = uma.431.facility.race_office.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_race_office_01 } }
+				desc = uma.431.facility.race_office.1
+			}
+			desc = uma.431.facility.race_office.0
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_pedigree_archive_03 } }
+				desc = uma.431.facility.pedigree_archive.3
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_pedigree_archive_02 } }
+				desc = uma.431.facility.pedigree_archive.2
+			}
+			triggered_desc = {
+				trigger = { scope:uma_tracen_headmaster.domicile ?= { has_domicile_building = uma_breeder_pedigree_archive_01 } }
+				desc = uma.431.facility.pedigree_archive.1
+			}
+			desc = uma.431.facility.pedigree_archive.0
+		}
 	}
 	theme = realm
 	left_portrait = { character = scope:uma_tracen_headmaster animation = idle }
@@ -2260,10 +2456,20 @@ uma.470 = {
 			}
 			desc = uma.470.desc.reports_enabled
 		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { uma_uses_quick_date_mode_trigger = yes }
+				desc = uma.470.desc.date_quick
+			}
+			desc = uma.470.desc.date_standard
+		}
 	}
 	theme = realm
 	left_portrait = root
-	immediate = { uma_refresh_horse_girl_population_count_effect = yes }
+	immediate = {
+		uma_refresh_horse_girl_population_count_effect = yes
+		uma_initialize_date_mode_effect = yes
+	}
 
 	option = {
 		name = uma.470.population
@@ -2297,6 +2503,30 @@ uma.470 = {
 		trigger = { has_character_flag = uma_training_reports_disabled }
 		remove_character_flag = uma_training_reports_disabled
 		trigger_event = uma.470
+	}
+	option = {
+		name = uma.470.date_standard
+		trigger = {
+			uma_uses_quick_date_mode_trigger = yes
+			uma_can_change_date_mode_trigger = yes
+		}
+		if = {
+			limit = { uma_can_change_date_mode_trigger = yes }
+			set_global_variable = { name = uma_date_mode value = 1 }
+			trigger_event = uma.470
+		}
+	}
+	option = {
+		name = uma.470.date_quick
+		trigger = {
+			uma_uses_quick_date_mode_trigger = no
+			uma_can_change_date_mode_trigger = yes
+		}
+		if = {
+			limit = { uma_can_change_date_mode_trigger = yes }
+			set_global_variable = { name = uma_date_mode value = 2 }
+			trigger_event = uma.470
+		}
 	}
 	option = { name = uma.470.close }
 }

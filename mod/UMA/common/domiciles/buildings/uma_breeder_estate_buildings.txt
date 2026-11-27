@@ -79,8 +79,10 @@ uma_breeder_stable_01 = {
 	cost = { gold = 400 }
 	character_modifier = { movement_speed = 0.02 }
 	province_modifier = {
-		stationed_light_cavalry_damage_mult = 0.05
-		stationed_heavy_cavalry_damage_mult = 0.05
+		stationed_uma_light_cavalry_damage_mult = 0.05
+		stationed_uma_archer_cavalry_damage_mult = 0.05
+		stationed_uma_heavy_cavalry_damage_mult = 0.05
+		stationed_uma_gunpowder_damage_mult = 0.05
 	}
 	ai_value = { value = 20 }
 	asset = {
@@ -145,6 +147,232 @@ uma_breeder_pedigree_archive_01 = {
 	construction_time = @uma_breeder_estate_build_time
 	allowed_domicile_types = { uma_breeder_estate }
 	cost = { gold = 500 }
+	character_modifier = {
+		learning = 1
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	province_modifier = { prosperity_growth = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_training_ground_02 = {
+	previous_building = uma_breeder_training_ground_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 600 }
+	character_modifier = { knight_effectiveness_mult = 0.05 }
+	province_modifier = { stationed_maa_damage_mult = 0.075 }
+	ai_value = { value = 20 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_barracks.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine_mask.png"
+	}
+}
+
+uma_breeder_training_ground_03 = {
+	previous_building = uma_breeder_training_ground_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 800 }
+	character_modifier = { knight_effectiveness_mult = 0.05 }
+	province_modifier = { stationed_maa_damage_mult = 0.10 }
+	ai_value = { value = 20 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_barracks.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine_mask.png"
+	}
+}
+
+uma_breeder_stable_02 = {
+	previous_building = uma_breeder_stable_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 600 }
+	character_modifier = { movement_speed = 0.02 }
+	province_modifier = {
+		stationed_uma_light_cavalry_damage_mult = 0.10
+		stationed_uma_archer_cavalry_damage_mult = 0.10
+		stationed_uma_heavy_cavalry_damage_mult = 0.10
+		stationed_uma_gunpowder_damage_mult = 0.10
+	}
+	ai_value = { value = 20 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_stable.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine_mask.png"
+	}
+}
+
+uma_breeder_stable_03 = {
+	previous_building = uma_breeder_stable_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 800 }
+	character_modifier = { movement_speed = 0.02 }
+	province_modifier = {
+		stationed_uma_light_cavalry_damage_mult = 0.15
+		stationed_uma_archer_cavalry_damage_mult = 0.15
+		stationed_uma_heavy_cavalry_damage_mult = 0.15
+		stationed_uma_gunpowder_damage_mult = 0.15
+	}
+	ai_value = { value = 20 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_stable.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_stable_byzantine_mask.png"
+	}
+}
+
+uma_breeder_dormitory_02 = {
+	previous_building = uma_breeder_dormitory_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 525 }
+	character_modifier = {
+		court_grandeur_baseline_add = 1
+		stress_gain_mult = -0.05
+	}
+	province_modifier = { supply_limit_mult = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_dormitory_03 = {
+	previous_building = uma_breeder_dormitory_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 700 }
+	character_modifier = {
+		court_grandeur_baseline_add = 1
+		stress_gain_mult = -0.05
+	}
+	province_modifier = { supply_limit_mult = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_infirmary_02 = {
+	previous_building = uma_breeder_infirmary_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 675 }
+	character_modifier = {
+		health = 0.1
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	province_modifier = { garrison_size = 0.1 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_infirmary_03 = {
+	previous_building = uma_breeder_infirmary_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 900 }
+	character_modifier = {
+		health = 0.1
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	province_modifier = { garrison_size = 0.1 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_race_office_02 = {
+	previous_building = uma_breeder_race_office_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 750 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.25
+		monthly_prestige = 0.25
+	}
+	province_modifier = { prosperity_growth_factor = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_race_office_03 = {
+	previous_building = uma_breeder_race_office_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 1000 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.25
+		monthly_prestige = 0.25
+	}
+	province_modifier = { prosperity_growth_factor = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_pedigree_archive_02 = {
+	previous_building = uma_breeder_pedigree_archive_01
+	can_construct = { domicile ?= { OR = { has_domicile_building = uma_breeder_estate_main_02 has_domicile_building = uma_breeder_estate_main_03 } } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 750 }
+	character_modifier = {
+		learning = 1
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	province_modifier = { prosperity_growth = 0.05 }
+	ai_value = { value = 15 }
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+	}
+}
+
+uma_breeder_pedigree_archive_03 = {
+	previous_building = uma_breeder_pedigree_archive_02
+	can_construct = { domicile ?= { has_domicile_building = uma_breeder_estate_main_03 } }
+	construction_time = @uma_breeder_estate_build_time
+	allowed_domicile_types = { uma_breeder_estate }
+	cost = { gold = 1000 }
 	character_modifier = {
 		learning = 1
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
